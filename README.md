@@ -1,7 +1,7 @@
 <h1 align="center">NablaMimic · OpenSprite on Apple silicon</h1>
 
 <p align="center"><b>One policy completed all 40 LAFAN1 motions in MuJoCo.</b><br>
-Trained on a MacBook Pro with NablaEngine Metal. Replayed with ONNX Runtime.</p>
+We trained the policy in the video from scratch in <b>7 h 14 min</b> on a <b>MacBook Pro (M4 Pro, 48 GB)</b>.</p>
 
 <p align="center">
   <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-lafan40-v1/opensprite-lafan40.mp4">
@@ -18,16 +18,24 @@ Trained on a MacBook Pro with NablaEngine Metal. Replayed with ONNX Runtime.</p>
 
 The video shows real-time excerpts from every recording. Jump to **1:20** for six falls and recoveries or **2:24** for sprints. The blue robot follows the reference. The white robot runs the policy in closed-loop simulation. Each camera follows its own robot at the same angle and scale. The readout tracks their actual separation in world coordinates.
 
+### How long does training take on a MacBook Pro?
+
+**Try one motion in about 4 minutes.** Once the [Mac setup](docs/opensprite-mac.md#setup) and motion data were ready, the smaller [Pocket Funk experiment](docs/opensprite-mac.md#reproduce-the-small-models) took 3 min 58 s for 900 updates, including compilation and the final save. You can use it to try training a simulated robot on a laptop before committing to an overnight run.
+
+**For all 40 motions, budget about 10 hours on this Mac.** The full run took **9 h 45 min** of training and just under 10 hours from launch through final ONNX replay, including one [restart](docs/opensprite-mac.md#run-notes). Allow extra time for setup, motion retargeting and video rendering.
+
+We used an Apple M4 Pro with a 14-core CPU, 20-core GPU and 48 GB of unified memory. JAX ran the networks on the CPU. NablaEngine ran physics and gradients on the integrated GPU through Metal. No external GPU or cloud instance was needed.
+
 ### The 40-motion run
 
-We retargeted all 2.45 hours of LAFAN1 from the 29-joint G1 to the 31-joint OpenSprite v5. Training started from scratch with 2,048 parallel environments and 64-step differentiable rollouts. NablaEngine ran physics and gradients on Metal, with JAX on the CPU for the networks.
+We retargeted all 2.45 hours of LAFAN1 from the 29-joint G1 to the 31-joint OpenSprite v5. Training used 2,048 parallel environments and 64-step differentiable rollouts. Times below are cumulative training times recorded at each checkpoint, rounded to the nearest minute.
 
-| Update | EMA completion | ONNX completion | Mean EMA return |
-| ---: | ---: | ---: | ---: |
-| 400 | 32/40 | — | 0.670 |
-| 1,000 | 40/40 | 39/40 | **0.781** |
-| **1,500 · video** | **40/40** | **40/40** | 0.757 |
-| 2,000 | 39/40 | 38/40 | 0.771 |
+| Update | Training time | EMA completion | ONNX completion | Mean EMA return |
+| ---: | ---: | ---: | ---: | ---: |
+| 400 | 1 h 55 min | 32/40 | — | 0.670 |
+| 1,000 | 4 h 46 min | 40/40 | 39/40 | **0.781** |
+| **1,500 · video** | **7 h 14 min** | **40/40** | **40/40** | 0.757 |
+| 2,000 | 9 h 45 min | 39/40 | 38/40 | 0.771 |
 
 We selected update 1,500 for the video because its exported policy finished all 441,080 control steps. Across the 40 full ONNX rollouts, the mean joint error was **9.24°** and the median final pelvis error was **1.41 m**. Completion means the rollout reached the last frame without crossing the height or tilt thresholds. These tests cover training motions in simulation only.
 
