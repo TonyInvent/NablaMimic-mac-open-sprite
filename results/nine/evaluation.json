@@ -1,0 +1,87 @@
+{
+  "completed": 4,
+  "mean_return": 0.5446555794075658,
+  "clips": [
+    {
+      "clip": "v5_straight",
+      "completed": false,
+      "steps": 189,
+      "total": 399,
+      "normalized_return": 0.251918884468636,
+      "joint_mae_deg": 10.606282250221366,
+      "pelvis_final_error_m": 0.6013262196169226
+    },
+    {
+      "clip": "v5_left",
+      "completed": false,
+      "steps": 105,
+      "total": 399,
+      "normalized_return": 0.17467307973709095,
+      "joint_mae_deg": 7.832325776935273,
+      "pelvis_final_error_m": 0.5615577690024722
+    },
+    {
+      "clip": "v5_right",
+      "completed": false,
+      "steps": 54,
+      "total": 399,
+      "normalized_return": 0.056991740966532,
+      "joint_mae_deg": 9.036064083896253,
+      "pelvis_final_error_m": 0.8713162965465302
+    },
+    {
+      "clip": "v5_start",
+      "completed": false,
+      "steps": 375,
+      "total": 399,
+      "normalized_return": 0.4559887807149869,
+      "joint_mae_deg": 10.255690856280191,
+      "pelvis_final_error_m": 1.025849391642038
+    },
+    {
+      "clip": "v5_stop",
+      "completed": false,
+      "steps": 116,
+      "total": 399,
+      "normalized_return": 0.110666484829916,
+      "joint_mae_deg": 10.440551512885813,
+      "pelvis_final_error_m": 1.3038150791643737
+    },
+    {
+      "clip": "pm01_clearance_walk",
+      "completed": true,
+      "steps": 571,
+      "total": 571,
+      "normalized_return": 0.9106354872107297,
+      "joint_mae_deg": 4.735657719120851,
+      "pelvis_final_error_m": 0.21969762118147274
+    },
+    {
+      "clip": "Neutral_ID_001135_001495_stand",
+      "completed": true,
+      "steps": 299,
+      "total": 299,
+      "normalized_return": 0.9907323094614373,
+      "joint_mae_deg": 2.4104300450762426,
+      "pelvis_final_error_m": 0.009959828659710363
+    },
+    {
+      "clip": "standing_groove",
+      "completed": true,
+      "steps": 615,
+      "total": 615,
+      "normalized_return": 0.9790995175518641,
+      "joint_mae_deg": 4.04135329283588,
+      "pelvis_final_error_m": 0.0029801647620633577
+    },
+    {
+      "clip": "disco_point",
+      "completed": true,
+      "steps": 1651,
+      "total": 1651,
+      "normalized_return": 0.9711939297268998,
+      "joint_mae_deg": 4.308728105523784,
+      "pelvis_final_error_m": 0.008509461186532605
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+base = "lafan1_tracking.toml"
+[task]
+engine = "forest"
+data_dir = "funk"
+ref_vel_point = "origin"
+[task.dr]
+com_range = [0.00588, 0.01225, 0.01102]
+friction_range = [0.35, 1.2]
+[learner]
+num_envs = 64
+[learner.window]
+horizon = 16
+act_noise = 0.04
+[learner.actor]
+precision = "fp32"
+hidden = [256,128]
+[learner.critic]
+hidden = [128,64]
+epochs = 2
+[learner.targets]
+steps = 4
+batch = 256
+[learner.collector]
+replay_steps = 128
+envs = 64
+noise = 0.04
+[learner.schedule]
+warmup_steps = 20
+[sampler]
+probe_share = 0.0
+[run]
+seed = 49
+updates = 500
+ckpt_every = 50

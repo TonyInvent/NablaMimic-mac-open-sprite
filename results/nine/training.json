@@ -1,0 +1,99 @@
+{
+  "gpu": "cpu",
+  "task": {
+    "physics": {
+      "backend": "NablaEngine Metal forest"
+    },
+    "clips": 9,
+    "frames": 5140,
+    "data_sha256": "a8592508204fb5cce1ac1c5b4a5a2c8f019b58ee047c1e9b3655586240056fb4"
+  },
+  "start": "2026-12-16T22:37:45",
+  "resume": null,
+  "budget": {
+    "updates": 1200,
+    "hours": 0.0
+  },
+  "total_seconds": 417.259944624966,
+  "selected_update": 1200,
+  "evaluations": [
+    {
+      "update": 0,
+      "loop_seconds": 3.0994415283203125e-06,
+      "completed": 0,
+      "mean_return": 0.0761353021149454
+    },
+    {
+      "update": 100,
+      "loop_seconds": 32.69405722618103,
+      "completed": 2,
+      "mean_return": 0.32020765640524584
+    },
+    {
+      "update": 200,
+      "loop_seconds": 64.56844782829285,
+      "completed": 4,
+      "mean_return": 0.47739998031174685
+    },
+    {
+      "update": 300,
+      "loop_seconds": 95.97800421714783,
+      "completed": 4,
+      "mean_return": 0.4699402286416326
+    },
+    {
+      "update": 400,
+      "loop_seconds": 128.7970871925354,
+      "completed": 4,
+      "mean_return": 0.47460843834320887
+    },
+    {
+      "update": 500,
+      "loop_seconds": 163.07171297073364,
+      "completed": 4,
+      "mean_return": 0.47528808108700943
+    },
+    {
+      "update": 600,
+      "loop_seconds": 198.81879210472107,
+      "completed": 4,
+      "mean_return": 0.4884640722778742
+    },
+    {
+      "update": 700,
+      "loop_seconds": 233.12967801094055,
+      "completed": 4,
+      "mean_return": 0.5269304573524634
+    },
+    {
+      "update": 800,
+      "loop_seconds": 266.4327220916748,
+      "completed": 4,
+      "mean_return": 0.5072616080288795
+    },
+    {
+      "update": 900,
+      "loop_seconds": 299.65777802467346,
+      "completed": 4,
+      "mean_return": 0.497730176489029
+    },
+    {
+      "update": 1000,
+      "loop_seconds": 333.29005098342896,
+      "completed": 4,
+      "mean_return": 0.531667958637654
+    },
+    {
+      "update": 1100,
+      "loop_seconds": 371.5425901412964,
+      "completed": 4,
+      "mean_return": 0.5295136737230097
+    },
+    {
+      "update": 1200,
+      "loop_seconds": 405.2264380455017,
+      "completed": 4,
+      "mean_return": 0.5446555794075658
+    }
+  ]
+}

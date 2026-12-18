@@ -1,0 +1,11 @@
+[
+  {
+    "clip": "pocket_funk",
+    "completed": true,
+    "steps": 975,
+    "total": 975,
+    "joint_mae_deg": 3.97918752641767,
+    "pelvis_final_error_m": 0.0067136201958652875,
+    "pelvis_max_error_m": 0.022354765000588972
+  }
+]

@@ -1,0 +1,15 @@
+# Inherit the full upstream recipe, including the sampler and learning rate schedule.
+base = "lafan1_tracking.toml"
+
+[task]
+data_dir = "lafan40"
+engine = "forest"
+
+[learner.window]
+remat = true
+
+[run]
+updates = 2000
+log_every = 1
+ckpt_every = 10
+full_ckpt_every = 20

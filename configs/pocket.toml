@@ -1,0 +1,20 @@
+base = "opensprite.toml"
+[task.dr]
+reset_noise = "off"
+com = "off"
+[learner.targets]
+step_rms = 0.008
+lr = 0.0003
+[learner.schedule]
+boost = []
+decay_start = 350
+decay_steps = 850
+[learner.window]
+horizon = 24
+act_noise = 0.02
+[learner.collector]
+noise = 0.02
+replay_steps = 24
+[run]
+updates = 900
+ckpt_every = 100

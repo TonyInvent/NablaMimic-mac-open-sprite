@@ -1,3 +1,44 @@
+<h1 align="center">NablaMimic · OpenSprite on Apple silicon</h1>
+
+<p align="center"><b>One policy completed all 40 LAFAN1 motions in MuJoCo.</b><br>
+Trained on a MacBook Pro with NablaEngine Metal. Replayed with ONNX Runtime.</p>
+
+<p align="center">
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-lafan40-v1/opensprite-lafan40.mp4">
+    <img src="results/lafan40/preview.gif" width="940" alt="OpenSprite dances, falls and stands back up, then sprints. Blue shows the reference. White shows a closed-loop ONNX rollout. Click to download all 40 excerpts.">
+  </a>
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-lafan40-v1/opensprite-lafan40.mp4">▶ Download the full video · 3:20 · 1080p at 50 fps</a></b><br>
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-lafan40-v1">Chapters &amp; release notes</a> ·
+  <a href="docs/opensprite-mac.md">Run on a Mac</a> ·
+  <a href="results/lafan40/comparison.csv">Per-motion results</a>
+</p>
+
+The video shows real-time excerpts from every recording. Jump to **1:20** for six falls and recoveries or **2:24** for sprints. The blue robot follows the reference. The white robot runs the policy in closed-loop simulation. Each camera follows its own robot at the same angle and scale. The readout tracks their actual separation in world coordinates.
+
+### The 40-motion run
+
+We retargeted all 2.45 hours of LAFAN1 from the 29-joint G1 to the 31-joint OpenSprite v5. Training started from scratch with 2,048 parallel environments and 64-step differentiable rollouts. NablaEngine ran physics and gradients on Metal, with JAX on the CPU for the networks.
+
+| Update | EMA completion | ONNX completion | Mean EMA return |
+| ---: | ---: | ---: | ---: |
+| 400 | 32/40 | — | 0.670 |
+| 1,000 | 40/40 | 39/40 | **0.781** |
+| **1,500 · video** | **40/40** | **40/40** | 0.757 |
+| 2,000 | 39/40 | 38/40 | 0.771 |
+
+We selected update 1,500 for the video because its exported policy finished all 441,080 control steps. Across the 40 full ONNX rollouts, the mean joint error was **9.24°** and the median final pelvis error was **1.41 m**. Completion means the rollout reached the last frame without crossing the height or tilt thresholds. These tests cover training motions in simulation only.
+
+[Training configuration](configs/opensprite_lafan40.toml) · [ONNX rollout metrics](results/lafan40/replay.json) · [Video excerpt index](results/lafan40/excerpts.json) · [Data and credits](THIRD_PARTY_NOTICES.md)
+
+This fork builds on [SAIL Lab’s NablaMimic](https://github.com/sailab-ai/NablaMimic). The original G1 results and NVIDIA setup follow below.
+
+---
+
+## Upstream NablaMimic on NVIDIA GPUs
+
 <h1 align="center">∇Mimic: Ultra-Efficient Humanoid Control<br>with Differentiable Simulation</h1>
 
 <p align="center"><b>Humanoid motion tracking in minutes, learned from exact simulator gradients.</b></p>

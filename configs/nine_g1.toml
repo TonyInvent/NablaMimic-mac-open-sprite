@@ -1,0 +1,16 @@
+# Use the shipped NablaMimic 0.3.1 recipe directly, without the small Mac presets.
+base = "lafan1_tracking.toml"
+
+[task]
+data_dir = "nine"
+engine = "forest"
+
+[learner.window]
+# Recompute intermediates during the reverse sweep to bound unified memory.
+remat = true
+
+[run]
+updates = 2000
+log_every = 1
+ckpt_every = 10
+full_ckpt_every = 20

@@ -1,10 +1,28 @@
 # Third-party notices
 
-This repository is licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`). It holds configurations, scripts and
+The upstream NablaMimic distribution is licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`). It holds configurations, scripts and
 documentation; the code is the `nablapo` library (<https://github.com/sailab-ai/NablaPO>, pinned to 0.1.0), whose own
 `THIRD_PARTY_NOTICES.md` lists the third-party code it contains, adapts or re-implements (MuJoCo Warp patches, mjlab
 constants, BeyondMimic's tracking reward terms and observations, and others). The setup scripts fetch the third-party
 code and data below, which are not part of the repository.
+
+## OpenSprite Mac port
+
+The Mac port uses [MacMimic](https://github.com/TonyInvent/MacMimic) and
+[OpenSprite-SuperMimic](https://github.com/BeijingDynamics/OpenSprite-SuperMimic) as external dependencies.
+The inverse kinematics in [retarget_lafan40.py](scripts/retarget_lafan40.py) adapts TonyInvent’s
+[MacMimic solver](https://github.com/TonyInvent/MacMimic/blob/8b3b06bd76daf5848f8d8e398f7a33373b6f5a18/tools/retarget_bones_g1.py)
+for the full LAFAN1 recordings, adding per-clip floor alignment and contact penalties.
+The adapted solver retains the [GNU Affero General Public License v3](docs/licenses/MacMimic-AGPL-3.0.txt).
+See the [Mac guide](docs/opensprite-mac.md) for the XMimic and XSoma adapters.
+
+The comparison video and animated preview show OpenSprite v5 by
+[Beijing Dynamics](https://github.com/BeijingDynamics/open_sprite) tracking motions from
+[LAFAN1 by Ubisoft La Forge](https://github.com/ubisoft/ubisoft-laforge-animation-dataset)
+([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)), via the
+[G1 retargets](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset).
+The blue side visualizes the reference after conversion to OpenSprite. The white side shows policy simulation.
+The release omits the source recordings, motion banks, robot assets and ONNX files with embedded references.
 
 ## Code and models
 

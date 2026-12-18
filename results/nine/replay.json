@@ -1,0 +1,83 @@
+[
+  {
+    "clip": "v5_straight",
+    "completed": false,
+    "steps": 189,
+    "total": 399,
+    "joint_mae_deg": 10.606191126559246,
+    "pelvis_final_error_m": 0.601350750212726,
+    "pelvis_max_error_m": 0.601350750212726
+  },
+  {
+    "clip": "v5_left",
+    "completed": false,
+    "steps": 105,
+    "total": 399,
+    "joint_mae_deg": 7.832327595839886,
+    "pelvis_final_error_m": 0.5615592875553963,
+    "pelvis_max_error_m": 0.5615592875553963
+  },
+  {
+    "clip": "v5_right",
+    "completed": false,
+    "steps": 54,
+    "total": 399,
+    "joint_mae_deg": 9.036064870223715,
+    "pelvis_final_error_m": 0.8713167585760554,
+    "pelvis_max_error_m": 0.8713167585760554
+  },
+  {
+    "clip": "v5_start",
+    "completed": false,
+    "steps": 337,
+    "total": 399,
+    "joint_mae_deg": 10.093636662493504,
+    "pelvis_final_error_m": 1.0914542411709054,
+    "pelvis_max_error_m": 1.0914542411709054
+  },
+  {
+    "clip": "v5_stop",
+    "completed": false,
+    "steps": 116,
+    "total": 399,
+    "joint_mae_deg": 10.440543781366893,
+    "pelvis_final_error_m": 1.3038151424221207,
+    "pelvis_max_error_m": 1.3038151424221207
+  },
+  {
+    "clip": "pm01_clearance_walk",
+    "completed": true,
+    "steps": 571,
+    "total": 571,
+    "joint_mae_deg": 4.735658735983354,
+    "pelvis_final_error_m": 0.21969856822282896,
+    "pelvis_max_error_m": 0.2510290956439625
+  },
+  {
+    "clip": "Neutral_ID_001135_001495_stand",
+    "completed": true,
+    "steps": 299,
+    "total": 299,
+    "joint_mae_deg": 2.410430117227704,
+    "pelvis_final_error_m": 0.009959822496468186,
+    "pelvis_max_error_m": 0.019982712204507314
+  },
+  {
+    "clip": "standing_groove",
+    "completed": true,
+    "steps": 615,
+    "total": 615,
+    "joint_mae_deg": 4.041352982084879,
+    "pelvis_final_error_m": 0.0029801587278020614,
+    "pelvis_max_error_m": 0.05035417110213859
+  },
+  {
+    "clip": "disco_point",
+    "completed": true,
+    "steps": 1651,
+    "total": 1651,
+    "joint_mae_deg": 4.3087026438481315,
+    "pelvis_final_error_m": 0.008511574906281115,
+    "pelvis_max_error_m": 0.05369436095072296
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "gpu": "cpu",
+  "task": {
+    "physics": {
+      "backend": "NablaEngine Metal forest"
+    },
+    "clips": 1,
+    "frames": 976,
+    "data_sha256": "5e00dec9aed41c2bcc438ab66410dc9e05245db4d900d231bec4ad98f39ab247"
+  },
+  "start": "2026-12-16T22:35:52",
+  "resume": null,
+  "budget": {
+    "updates": 900,
+    "hours": 0.0
+  },
+  "total_seconds": 237.5625410421053,
+  "selected_update": 700,
+  "evaluations": [
+    {
+      "update": 0,
+      "loop_seconds": 4.0531158447265625e-06,
+      "completed": 0,
+      "mean_return": 0.044900853435198465
+    },
+    {
+      "update": 100,
+      "loop_seconds": 25.481266975402832,
+      "completed": 0,
+      "mean_return": 0.2717803817206564
+    },
+    {
+      "update": 200,
+      "loop_seconds": 50.24989700317383,
+      "completed": 1,
+      "mean_return": 0.9561961908371021
+    },
+    {
+      "update": 300,
+      "loop_seconds": 74.02413702011108,
+      "completed": 1,
+      "mean_return": 0.9583486357560524
+    },
+    {
+      "update": 400,
+      "loop_seconds": 97.4944338798523,
+      "completed": 1,
+      "mean_return": 0.9630470701517203
+    },
+    {
+      "update": 500,
+      "loop_seconds": 125.33061289787292,
+      "completed": 1,
+      "mean_return": 0.9729335310367437
+    },
+    {
+      "update": 600,
+      "loop_seconds": 150.09389781951904,
+      "completed": 1,
+      "mean_return": 0.9747204103530982
+    },
+    {
+      "update": 700,
+      "loop_seconds": 174.35401892662048,
+      "completed": 1,
+      "mean_return": 0.9778057410930976
+    },
+    {
+      "update": 800,
+      "loop_seconds": 198.97790503501892,
+      "completed": 1,
+      "mean_return": 0.9759740840166043
+    },
+    {
+      "update": 900,
+      "loop_seconds": 223.69052004814148,
+      "completed": 1,
+      "mean_return": 0.976231056986711
+    }
+  ]
+}

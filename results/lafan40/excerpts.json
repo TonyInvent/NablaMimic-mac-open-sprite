@@ -1,0 +1,286 @@
+{
+  "update": 1500,
+  "fps": 50,
+  "clips": [
+    {
+      "clip": "dance1_subject1",
+      "offset": 0,
+      "start": 2020,
+      "n": 250,
+      "angle": 260.3449401855469
+    },
+    {
+      "clip": "dance1_subject2",
+      "offset": 250,
+      "start": 3565,
+      "n": 250,
+      "angle": 302.0673828125
+    },
+    {
+      "clip": "dance1_subject3",
+      "offset": 500,
+      "start": 5375,
+      "n": 250,
+      "angle": 135.24807739257812
+    },
+    {
+      "clip": "dance2_subject1",
+      "offset": 750,
+      "start": 6695,
+      "n": 250,
+      "angle": 236.32342529296875
+    },
+    {
+      "clip": "dance2_subject2",
+      "offset": 1000,
+      "start": 8075,
+      "n": 250,
+      "angle": 130.40847778320312
+    },
+    {
+      "clip": "dance2_subject3",
+      "offset": 1250,
+      "start": 9740,
+      "n": 250,
+      "angle": 268.56396484375
+    },
+    {
+      "clip": "dance2_subject4",
+      "offset": 1500,
+      "start": 9915,
+      "n": 250,
+      "angle": 123.02286529541016
+    },
+    {
+      "clip": "dance2_subject5",
+      "offset": 1750,
+      "start": 5535,
+      "n": 250,
+      "angle": 208.72593688964844
+    },
+    {
+      "clip": "jumps1_subject1",
+      "offset": 2000,
+      "start": 2830,
+      "n": 250,
+      "angle": 286.8637390136719
+    },
+    {
+      "clip": "jumps1_subject2",
+      "offset": 2250,
+      "start": 5290,
+      "n": 250,
+      "angle": 135.21531677246094
+    },
+    {
+      "clip": "jumps1_subject5",
+      "offset": 2500,
+      "start": 4550,
+      "n": 250,
+      "angle": 195.63949584960938
+    },
+    {
+      "clip": "fight1_subject2",
+      "offset": 2750,
+      "start": 11085,
+      "n": 250,
+      "angle": 295.552978515625
+    },
+    {
+      "clip": "fight1_subject3",
+      "offset": 3000,
+      "start": 7670,
+      "n": 250,
+      "angle": 236.21371459960938
+    },
+    {
+      "clip": "fight1_subject5",
+      "offset": 3250,
+      "start": 7530,
+      "n": 250,
+      "angle": -5.787078857421875
+    },
+    {
+      "clip": "fightAndSports1_subject1",
+      "offset": 3500,
+      "start": 3140,
+      "n": 250,
+      "angle": 289.07464599609375
+    },
+    {
+      "clip": "fightAndSports1_subject4",
+      "offset": 3750,
+      "start": 11620,
+      "n": 250,
+      "angle": 28.030715942382812
+    },
+    {
+      "clip": "fallAndGetUp1_subject1",
+      "offset": 4000,
+      "start": 5210,
+      "n": 400,
+      "angle": 236.64979553222656
+    },
+    {
+      "clip": "fallAndGetUp1_subject4",
+      "offset": 4400,
+      "start": 4765,
+      "n": 400,
+      "angle": 67.18336486816406
+    },
+    {
+      "clip": "fallAndGetUp1_subject5",
+      "offset": 4800,
+      "start": 7610,
+      "n": 400,
+      "angle": 70.54159545898438
+    },
+    {
+      "clip": "fallAndGetUp2_subject2",
+      "offset": 5200,
+      "start": 6780,
+      "n": 400,
+      "angle": 133.6609649658203
+    },
+    {
+      "clip": "fallAndGetUp2_subject3",
+      "offset": 5600,
+      "start": 3595,
+      "n": 400,
+      "angle": 132.36459350585938
+    },
+    {
+      "clip": "fallAndGetUp3_subject1",
+      "offset": 6000,
+      "start": 3510,
+      "n": 400,
+      "angle": 34.14940643310547
+    },
+    {
+      "clip": "run1_subject2",
+      "offset": 6400,
+      "start": 9475,
+      "n": 200,
+      "angle": 240.60194396972656
+    },
+    {
+      "clip": "run1_subject5",
+      "offset": 6600,
+      "start": 855,
+      "n": 200,
+      "angle": 20.66705322265625
+    },
+    {
+      "clip": "run2_subject1",
+      "offset": 6800,
+      "start": 3475,
+      "n": 200,
+      "angle": 234.07266235351562
+    },
+    {
+      "clip": "run2_subject4",
+      "offset": 7000,
+      "start": 9910,
+      "n": 200,
+      "angle": 50.6080322265625
+    },
+    {
+      "clip": "sprint1_subject2",
+      "offset": 7200,
+      "start": 3700,
+      "n": 200,
+      "angle": 231.799072265625
+    },
+    {
+      "clip": "sprint1_subject4",
+      "offset": 7400,
+      "start": 5210,
+      "n": 200,
+      "angle": 48.785888671875
+    },
+    {
+      "clip": "walk1_subject1",
+      "offset": 7600,
+      "start": 5105,
+      "n": 175,
+      "angle": 124.34188842773438
+    },
+    {
+      "clip": "walk1_subject2",
+      "offset": 7775,
+      "start": 11210,
+      "n": 175,
+      "angle": 287.3759765625
+    },
+    {
+      "clip": "walk1_subject5",
+      "offset": 7950,
+      "start": 8985,
+      "n": 175,
+      "angle": 208.72804260253906
+    },
+    {
+      "clip": "walk2_subject1",
+      "offset": 8125,
+      "start": 5920,
+      "n": 175,
+      "angle": 26.00689697265625
+    },
+    {
+      "clip": "walk2_subject3",
+      "offset": 8300,
+      "start": 10105,
+      "n": 175,
+      "angle": 251.3306427001953
+    },
+    {
+      "clip": "walk2_subject4",
+      "offset": 8475,
+      "start": 9985,
+      "n": 175,
+      "angle": 291.98101806640625
+    },
+    {
+      "clip": "walk3_subject1",
+      "offset": 8650,
+      "start": 6050,
+      "n": 175,
+      "angle": 283.76226806640625
+    },
+    {
+      "clip": "walk3_subject2",
+      "offset": 8825,
+      "start": 11915,
+      "n": 175,
+      "angle": 105.93815612792969
+    },
+    {
+      "clip": "walk3_subject3",
+      "offset": 9000,
+      "start": 1680,
+      "n": 175,
+      "angle": 352.09100341796875
+    },
+    {
+      "clip": "walk3_subject4",
+      "offset": 9175,
+      "start": 4765,
+      "n": 175,
+      "angle": 121.187744140625
+    },
+    {
+      "clip": "walk3_subject5",
+      "offset": 9350,
+      "start": 1655,
+      "n": 175,
+      "angle": 218.1688232421875
+    },
+    {
+      "clip": "walk4_subject1",
+      "offset": 9525,
+      "start": 7740,
+      "n": 175,
+      "angle": 93.80561828613281
+    }
+  ]
+}

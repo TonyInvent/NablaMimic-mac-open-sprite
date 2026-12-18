@@ -1,0 +1,15 @@
+{
+  "completed": 1,
+  "mean_return": 0.9778057410930976,
+  "clips": [
+    {
+      "clip": "pocket_funk",
+      "completed": true,
+      "steps": 975,
+      "total": 975,
+      "normalized_return": 0.9778057410930976,
+      "joint_mae_deg": 3.979187938113779,
+      "pelvis_final_error_m": 0.006713613903807549
+    }
+  ]
+}

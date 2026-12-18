@@ -10,3 +10,12 @@ __pycache__/
 *.npy
 *.so
 *.csv
+
+MUJOCO_LOG.TXT
+.pytest_cache/
+
+# Keep earlier local demonstrations, weights and motion banks out of Git.
+/results/*/*.onnx
+/results/*/*.mp4
+/results/*/*.png
+!results/lafan40/comparison.csv

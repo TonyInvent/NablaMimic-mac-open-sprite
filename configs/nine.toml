@@ -1,0 +1,15 @@
+base = "pocket.toml"
+[task]
+data_dir = "nine"
+[learner]
+num_envs = 96
+[learner.collector]
+envs = 96
+[learner.targets]
+batch = 512
+step_rms = 0.012
+[learner.schedule]
+decay_start = 650
+decay_steps = 1200
+[run]
+updates = 1200
