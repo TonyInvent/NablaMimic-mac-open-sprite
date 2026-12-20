@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Stage a pinned offline test in a fresh directory. No device access or service changes.
+set -euo pipefail
+umask 077
+tag=opensprite-motion-v1
+asset=opensprite-motion-253.tar.gz
+sha=bb9b68c03b4fce35af7f90cc66bd3db01e1dbba5f47b50df2f17c2e2d79b1a9e
+url="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/$tag/$asset"
+root="${SPRITE_STAGE_ROOT:-$HOME/opensprite-motion/releases}"
+export SPRITE_PYTHON="${SPRITE_PYTHON:-$HOME/open_sprite_runtime/.venv/bin/python}"
+unset SPRITE_BUNDLE PYTHONPATH
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+if (( $# != 0 )) && [[ $# != 2 || $1 != --archive ]]; then
+    echo "Usage: bash scripts/stage-motion-253.sh [--archive FILE]" >&2
+    exit 2
+fi
+if [[ "$SPRITE_PYTHON" != /* || ! -x "$SPRITE_PYTHON" ]]; then
+    echo "Set SPRITE_PYTHON to the absolute path of a prepared Python interpreter." >&2
+    exit 1
+fi
+"$SPRITE_PYTHON" -I - <<'PY'
+import platform, sys
+if sys.version_info < (3, 10):
+    sys.exit("Python 3.10 or newer required")
+import numpy, onnxruntime
+print(platform.machine(), platform.python_version(), "NumPy", numpy.__version__, "ORT", onnxruntime.__version__)
+if "CPUExecutionProvider" not in onnxruntime.get_available_providers():
+    sys.exit("ONNX Runtime CPU provider required")
+PY
+hash=(sha256sum)
+if ! command -v sha256sum >/dev/null; then hash=(shasum -a 256); fi
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+if (( $# == 2 )); then
+    cp -- "$2" "$scratch/$asset"
+else
+    curl -fLsS --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 20 "$url" -o "$scratch/$asset"
+fi
+(cd "$scratch"; printf '%s  %s\n' "$sha" "$asset" | "${hash[@]}" -c -)
+mkdir -p "$root"
+release=$(mktemp -d "$root/$tag-XXXXXXXX")
+echo "Staging at $release"
+tar -xzf "$scratch/$asset" -C "$release"
+cd "$release"
+"${hash[@]}" -c SHA256SUMS
+bash opensprite-motion.sh --replay | tee replay.json
+echo "Offline replay passed in $PWD"

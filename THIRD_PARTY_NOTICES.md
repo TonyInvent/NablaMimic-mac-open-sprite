@@ -22,7 +22,21 @@ The comparison video and animated preview show OpenSprite v5 by
 ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)), via the
 [G1 retargets](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset).
 The blue side visualizes the reference after conversion to OpenSprite. The white side shows policy simulation.
-The release omits the source recordings, motion banks, robot assets and ONNX files with embedded references.
+The 40-motion comparison release omits the source recordings, motion banks, robot assets and ONNX files with embedded references.
+
+## Motion Controller lab release
+
+The [Motion Controller release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1)
+uses the OpenSprite v5 model from Beijing Dynamics and the LAFAN1 sources credited above.
+Use these artifacts for noncommercial lab evaluation. The package includes the compiled
+simulation scene, policy outputs and a rise decoder specialized to 350 time steps of
+Supine A. The other 40-motion lookup rows and the source motion recordings are omitted.
+The walking policy comes from [XSoma Arm Swing](https://github.com/TonyInvent/xsoma-opensprite/tree/main/results/opensprite/arm-swing).
+The dance policy and the video's backing track come from
+[XMimic Pocket Funk Floor](https://github.com/TonyInvent/xmimic-mac-open-sprite/tree/main/policies/pocket-funk-floor).
+See the [XSoma license](https://github.com/TonyInvent/xsoma-opensprite/blob/main/LICENSE)
+and [XMimic notices](https://github.com/TonyInvent/xmimic-mac-open-sprite/blob/main/THIRD_PARTY_NOTICES.md).
+The repository software license does not replace the terms of the source datasets or robot assets.
 
 ## Code and models
 

@@ -1,4 +1,31 @@
-<h1 align="center">NablaMimic · OpenSprite on Apple silicon</h1>
+<h1 align="center">OpenSprite Motion Controller</h1>
+
+<p align="center"><b>Stand up from the floor. Walk with Xbox. Hold A to dance. Walk again.</b><br>
+One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
+
+<p align="center">
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-en.mp4">
+    <img src="results/controller/preview.gif" width="940" alt="English preview of OpenSprite rising, walking, holding A for two seconds, dancing to Pocket Funk and resuming walking. Click to download the full video with sound.">
+  </a>
+</p>
+<p align="center">
+  <b><a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-en.mp4">▶ Full English video with music · 1:10 · 1080p</a></b><br>
+  <a href="docs/jetson-253.md">Stage on Jetson 253 with Codex</a> ·
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1">Download the three models</a> ·
+  <a href="docs/opensprite-motion.md">Controller guide</a>
+</p>
+
+At **0:00**, NablaMimic lifts OpenSprite from a face-up start. At **0:14**, XSoma takes walking commands. Pressing A while moving does nothing. At **0:31**, a two-second hold at rest starts XMimic’s **Pocket Funk**. At **0:52**, the controller blends back to XSoma. A fresh LT press enables walking again.
+
+[![English control flow for the three policies and the Xbox transitions](results/controller/architecture.svg)](results/controller/architecture.svg)
+
+**Lab status** · The packaged policies completed [120 of 120 accepted simulated starts](results/controller/trials.jsonl) and a [378-second test with two dances](results/controller/endurance.json) on a Mac. The [Jetson package](docs/jetson-253.md) runs offline replay, simulation and shadow inference. It has no CAN or motor output. Board validation is pending.
+
+[Supervisor code](motion_controller/core.py) · [Rise study](docs/opensprite-rise.md) · [Earlier handoff experiment](docs/opensprite-handoff.md) · [Release checksums](results/controller/SHA256SUMS) · [Credits](THIRD_PARTY_NOTICES.md)
+
+---
+
+<h2 align="center">NablaMimic · OpenSprite on Apple silicon</h2>
 
 <p align="center"><b>One policy completed all 40 LAFAN1 motions in MuJoCo.</b><br>
 We trained the policy in the video from scratch in <b>7 h 14 min</b> on a <b>MacBook Pro (M4 Pro, 48 GB)</b>.</p>

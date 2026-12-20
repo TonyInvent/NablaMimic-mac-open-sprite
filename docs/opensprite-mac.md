@@ -2,6 +2,10 @@
 
 [Download the 40-motion video](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-lafan40-v1/opensprite-lafan40.mp4) · [Checkpoint comparison](../results/lafan40/comparison.csv) · [Resolved run configuration](../results/lafan40/config.resolved.toml)
 
+For a simulated floor start with the same export, see [OpenSprite from supine to dance](opensprite-rise.md) or [handoff to the MacMimic velocity policy](opensprite-handoff.md).
+
+See the [OpenSprite Motion Controller](opensprite-motion.md) for the combined NablaMimic, XSoma and XMimic application, simulation and Jetson offline replay.
+
 ## Setup
 
 Use Python 3.12 on an Apple silicon Mac with Metal, Xcode Command Line Tools and uv. Run the commands from this checkout. The Mac scripts use the source tree directly. The upstream Python package installs NablaPO separately.

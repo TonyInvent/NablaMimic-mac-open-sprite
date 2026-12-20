@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSprite Motion Controller</title>
+  <desc id="desc">In simulation, NablaMimic stands up from a face-up start. XSoma balances and walks. Hold A while stationary for two seconds to play XMimic Pocket Funk once. Control then returns to XSoma. No motor output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92b5cf"/></marker>
+    <style>
+      text { font-family: 'Helvetica Neue',Arial,sans-serif; fill:#eff6ff; font-size:23px }
+      .tag { font-size:18px; letter-spacing:2px; font-weight:700; fill:#9eb3c9 }
+      .head { font-size:34px; font-weight:700 }
+      .small { font-size:21px; fill:#b6c8db }
+      .mint { fill:#70efce } .blue { fill:#83ceff } .gold { fill:#ffc48a }
+      .card { fill:#142236; stroke:#30445a; stroke-width:2 }
+      .flow { stroke:#92b5cf; stroke-width:3; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1440" height="860" rx="24" fill="#0b1422"/>
+  <text x="52" y="74" style="font-size:46px;font-weight:700"><tspan class="mint">OpenSprite</tspan> Motion Controller</text>
+  <text x="1388" y="70" class="tag" text-anchor="end">JETSON 253   /   OFFLINE LAB BUILD</text>
+  <path d="M52 107H1388" stroke="#354458" stroke-width="2"/>
+  <text x="52" y="152" class="tag">ONE SUPERVISOR   /   50 HZ</text>
+  <text x="1388" y="152" text-anchor="end" class="small">Three ONNX policies   ·   31 joints   ·   Separate histories   ·   Blended targets</text>
+  <rect x="52" y="186" width="381" height="188" rx="20" class="card"/>
+  <text x="80" y="225" class="tag">01   /   START</text>
+  <text x="80" y="271" class="head">Face-up check</text>
+  <text x="80" y="313">Check pose and support.</text>
+  <text x="80" y="348" class="small">Reject an invalid start.</text>
+  <path class="flow" d="M433 279H480"/>
+  <rect x="488" y="186" width="427" height="188" rx="20" class="card"/>
+  <text x="516" y="225" class="tag blue">02   /   NABLAMIMIC</text>
+  <text x="516" y="271" class="head">Rise from supine</text>
+  <text x="516" y="313">Confirm upright for 1 s.</text>
+  <text x="516" y="348" class="small">Hold 3 s, then blend for 1 s.</text>
+  <path class="flow" d="M915 279H962"/>
+  <rect x="970" y="186" width="418" height="188" rx="20" fill="#112c41" stroke="#83ceff" stroke-width="2"/>
+  <text x="999" y="225" class="tag blue">03   /   XSOMA</text>
+  <text x="999" y="271" class="head">Stand by</text>
+  <text x="999" y="313">Balance at zero velocity.</text>
+  <text x="999" y="348" class="small">Verify support before input.</text>
+  <path class="flow" d="M1044 374V421H248V485"/>
+  <path class="flow" d="M1148 374V485"/>
+  <path class="flow" d="M592 493V457H1096V382"/>
+  <path class="flow" d="M1321 493V382"/>
+  <text x="329" y="411" class="small blue">Center sticks, then engage LT</text>
+  <text x="698" y="483" class="small">Release LT to brake</text>
+  <text x="1172" y="440" class="small mint">A for 2 s</text>
+  <rect x="52" y="493" width="638" height="190" rx="20" class="card"/>
+  <text x="80" y="533" class="tag blue">XBOX   /   XSOMA ARM SWING</text>
+  <text x="80" y="578" class="head">Walk and turn</text>
+  <text x="80" y="619">Left stick to move. Right stick to turn.</text>
+  <text x="80" y="655" class="small">A is ignored while moving. Link loss triggers braking.</text>
+  <rect x="747" y="493" width="641" height="190" rx="20" fill="#102b31" stroke="#70efce" stroke-width="2"/>
+  <text x="775" y="533" class="tag mint">STATIONARY ONLY   /   XMIMIC</text>
+  <text x="775" y="578" class="head">Dance to Pocket Funk</text>
+  <text x="775" y="619">Play 960 frames once over 19.2 s.</text>
+  <text x="775" y="655" class="small">Blend back in 0.2 s. Re-arm LT to walk again.</text>
+  <path d="M52 730H1388" stroke="#354458" stroke-width="2"/>
+  <text x="52" y="776" class="tag gold">STOP OR FAULT</text>
+  <text x="290" y="776">End the simulation or shadow session. No automatic restart.</text>
+  <text x="52" y="820" class="small">Replay, MuJoCo and shadow inference only. This build has no CAN or motor output.</text>
+</svg>
