@@ -1,0 +1,83 @@
+{
+  "actors": {
+    "rise.onnx": "b6e09eda23b6bb226574b9b198fab0939d9bf76aa36ec7530ce6d114ba83e80f",
+    "velocity.onnx": "eaa9c5e0578b2da2565a95b50b71f60ae47b9e16e1ac9853158443d0388571b5",
+    "dance.onnx": "f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700"
+  },
+  "batches": [
+    {
+      "seed": 17732,
+      "development": true,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 47
+    },
+    {
+      "seed": 39126,
+      "development": true,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 54
+    },
+    {
+      "seed": 91247,
+      "development": true,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 51
+    },
+    {
+      "seed": 81276,
+      "development": true,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 52
+    },
+    {
+      "seed": 27182,
+      "development": false,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 47
+    },
+    {
+      "seed": 31415,
+      "development": false,
+      "trials": 120,
+      "complete": 120,
+      "passed": 120,
+      "initial_wrist_excess": 50
+    }
+  ],
+  "total": 720,
+  "completed": 720,
+  "passed": 720,
+  "newly_outside": 3,
+  "new_peak_deg": 0.00964566377142673,
+  "wrist_initial_excess_count": 301,
+  "wrist_after_entry_excess_count": 0,
+  "wrist_target_excess_count": 0,
+  "joint_after_entry_excess_count": 720,
+  "maxima": {
+    "wrist_initial_deg": 1.0835334274477808,
+    "wrist_peak_deg": 1.0835334274477808,
+    "wrist_target_deg": 0.0,
+    "wrist_after_entry_deg": 0.0,
+    "joint_after_entry_deg": 2.103219506835105,
+    "depth": 0.0,
+    "peak": 0.9638763479963804
+  },
+  "worst_joints": [
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint"
+  ],
+  "median_mps": {
+    "forward": 0.3316213370386607,
+    "after": 0.3311678407386178
+  }
+}

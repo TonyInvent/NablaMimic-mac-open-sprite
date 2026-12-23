@@ -19,3 +19,4 @@ MUJOCO_LOG.TXT
 /results/*/*.mp4
 /results/*/*.png
 !results/lafan40/comparison.csv
+!results/controller-v2/wrist-comparison.png

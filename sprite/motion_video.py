@@ -1,6 +1,7 @@
 """Render the English, continuous 70 s Motion Controller demo on macOS."""
 
 import argparse
+import json
 from pathlib import Path
 import subprocess
 
@@ -35,6 +36,13 @@ def render(folder, beat):
     q = z["qpos"]
     if len(q) != 3500 or np.flatnonzero(z["mode"] == "DANCE").tolist() != list(range(1650, 2610)):
         raise ValueError("Expected the standard 70 s controller replay")
+    transfer = int(np.flatnonzero(z["mode"] == "TRANSFER")[0])
+    ready = int(np.flatnonzero(z["mode"] == "VELOCITY")[0])
+    manifest = folder / "bundle/manifest.json"
+
+    v2 = manifest.exists() and json.loads(manifest.read_text()).get("adjustment") is not None
+    root = z["root"][700]
+    orientation = np.rad2deg(np.arctan2(root[1, 0], root[0, 0])) - 85.3 if v2 else 0.0
     m = studio()
     m.vis.global_.offwidth, m.vis.global_.offheight = W, STAGE
     d = mj.MjData(m)
@@ -49,9 +57,9 @@ def render(folder, beat):
     centers[:, 2] += 0.015
     stages = [
         (0, "Standing up"),
-        (331, "Holding balance"),
-        (481, "Switching to XSoma"),
-        (631, "Waiting for LT"),
+        (transfer - 150, "Holding balance"),
+        (transfer, "Switching to XSoma"),
+        (ready, "Waiting for LT"),
         (700, "LT engaged"),
         (715, "Walk"),
         (740, "Moving · A ignored"),
@@ -69,7 +77,7 @@ def render(folder, beat):
         (3200, "Braking"),
         (3410, "Standing by"),
     ]
-    ticks = [0, 481, 715, 1000, 1550, 1650, 2610, 2915, 3200, 3500]
+    ticks = [0, transfer, 715, 1000, 1550, 1650, 2610, 2915, 3200, 3500]
     phases = ["Rise", "Handoff", "Walk", "Brake", "Hold A", "Dance", "Return", "Walk", "Stand"]
 
     def frame(i):
@@ -78,7 +86,7 @@ def render(folder, beat):
         dance = mode == "DANCE"
         color = MINT if dance else GOLD if mode == "TRANSFER" else BLUE
         im = Image.new("RGB", (W, H), BG)
-        cam.azimuth = np.interp(
+        cam.azimuth = orientation + np.interp(
             t, [0, 6, 18, 30, 35, 44, 52, 59, 70], [155, 187, 210, 255, 267, 284, 261, 222, 193]
         )
         cam.elevation = np.interp(t, [0, 5, 14, 26, 35, 52, 65], [-36, -15, -14, -16, -11, -12, -17])
@@ -97,7 +105,7 @@ def render(folder, beat):
             g.text((x, y), v, font=f, fill=c, anchor=anchor)
 
         put(44, 47, "OpenSprite", BRAND, MINT)
-        put(285, 47, "Motion Controller", BRAND)
+        put(285, 47, "Motion Controller v2" if v2 else "Motion Controller", BRAND)
         put(960, 47, [txt for a, txt in stages if i >= a][-1], TITLE, color, "mm")
         put(1872, 47, "MUJOCO   /   VIRTUAL XBOX", DIGITS, FAINT, "rm")
         put(56, 185, "Active policy", SMALL, FAINT)
@@ -107,6 +115,9 @@ def render(folder, beat):
         put(56, 467, f"{t:05.2f} s", BRAND)
         put(56, 598, "Pelvis height", SMALL, FAINT)
         put(56, 645, f"{q[i,2]*100:.1f} cm", BRAND)
+        if v2:
+            put(56, 777, "Left wrist roll", SMALL, FAINT)
+            put(56, 824, f"{np.rad2deg(q[i,27]):+.1f}°", BRAND, MINT)
         put(1470, 185, "Xbox input", LABEL)
         for j, (key, val) in enumerate([("LT", bool(z["armed"][i])), ("A", bool(z["a"][i]))]):
             x = 1512 + j * 121

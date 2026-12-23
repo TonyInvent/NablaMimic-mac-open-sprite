@@ -82,6 +82,13 @@ def run(
     events = []
     phase = None
     peak = depth = torque = 0.0
+    # Record each axis separately. Passive settling can already exceed a soft limit.
+    lo, hi = m.jnt_range[1:].T
+    initial = np.maximum(0, np.maximum(d.qpos[7:] - hi, lo - d.qpos[7:]))
+    maximum = initial.copy()
+    after_entry = np.zeros(m.nu)
+    commanded = np.zeros(m.nu)
+    wrist = [18, 19, 20, 25, 26, 27]
     walked = []
     second = []
     late = []
@@ -128,9 +135,15 @@ def run(
             walked.append(vx)
         if 3150 <= t < 3200:
             second.append(vx)
+        np.maximum(commanded, np.maximum(cmd - hi, lo - cmd), out=commanded)
         for j in range(10):
             d.ctrl[:] = c.inner(prev if j < delay else cmd, d.qpos[7:], d.qvel[6:])
             mj.mj_step(m, d)
+            angles = d.qpos[7:]
+            outside = np.maximum(angles - hi, lo - angles)
+            np.maximum(maximum, outside, out=maximum)
+            if t >= 50:
+                np.maximum(after_entry, outside, out=after_entry)
             peak = max(peak, float(np.max(abs(d.qvel[6:]) / models.p["speed"])))
             torque = max(torque, float(max(abs(d.actuator_force))))
             for contact in d.contact:
@@ -147,6 +160,13 @@ def run(
         events=events,
         dance=dance,
         peak=peak,
+        wrist_initial_deg=float(np.rad2deg(initial[wrist].max())),
+        wrist_peak_deg=float(np.rad2deg(maximum[wrist].max())),
+        wrist_after_entry_deg=float(np.rad2deg(after_entry[wrist].max())),
+        wrist_target_deg=float(np.rad2deg(commanded[wrist].max())),
+        joint_peak_deg=float(np.rad2deg(maximum.max())),
+        joint_after_entry_deg=float(np.rad2deg(after_entry.max())),
+        worst_joint=str(models.p["joints"][np.argmax(maximum)]) if maximum.max() else None,
         depth=depth,
         torque=torque,
         forward=float(np.mean(walked)) if walked else None,

@@ -1,4 +1,6 @@
-# OpenSprite Motion Controller for Jetson 253
+# OpenSprite Motion Controller v1 for Jetson 253
+
+For v2, use the [v2 guide](opensprite-motion-v2.md) and [Jetson 253 offline replay](jetson-253.md).
 
 This build runs three ONNX policies with one 50 Hz supervisor. It provides recording replay, a closed-loop MuJoCo robot, Xbox input on Linux and a shadow interface for an estimator. It does not open CAN, enable motors, rewrite the lab runtime or install a boot service. A powered Jetson backend has not been integrated or qualified.
 

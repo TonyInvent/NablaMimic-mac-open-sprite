@@ -17,6 +17,14 @@ COMPACT_DIGESTS = {
     "rise.onnx": "a39f9785dd64c42734495774b5ada97ac8d1fb0539420404b30bb8cd9d61b3ff",
 }
 
+# Only a locally built candidate package contains these separate release pins.
+try:
+    from .candidate_pins import ACTORS as CANDIDATE, PROFILE as CANDIDATE_PROFILE
+except ModuleNotFoundError as exc:
+    if exc.name != __package__ + ".candidate_pins":
+        raise
+    CANDIDATE = CANDIDATE_PROFILE = None
+
 HZ = 50
 DANCE_FRAMES = 960
 WRISTS = np.array([19, 20, 26, 27])
@@ -118,7 +126,10 @@ class Models:
     def __init__(self, path):
         manifest = json.loads((path / "manifest.json").read_text())
         actors = manifest["actors"]
-        if actors not in (DIGESTS, COMPACT_DIGESTS):
+        if CANDIDATE is not None:
+            if actors != CANDIDATE or manifest["control_profile_sha256"] != CANDIDATE_PROFILE:
+                raise ValueError("Unexpected candidate manifest")
+        elif actors not in (DIGESTS, COMPACT_DIGESTS):
             raise ValueError("Unexpected model manifest")
         for file in [*DIGESTS, "profile.npz", "scene.mjb", "starts.npy"]:
             digest = actors[file] if file in DIGESTS else manifest["hashes"][file]
@@ -126,6 +137,7 @@ class Models:
                 raise ValueError(file)
         with np.load(path / "profile.npz") as data:
             self.p = dict(data)
+        self.limit_wrist_yaw = CANDIDATE is not None and manifest.get("adjustment") is not None
         if actors == COMPACT_DIGESTS:
             if int(self.p["entry"]) != 103368:
                 raise ValueError("Unexpected rise entry")
@@ -219,6 +231,10 @@ class Controller:
         lo, hi = self.p["ranges"][WRISTS].T
         margin = np.deg2rad(self.p["gains"][5])
         cmd[WRISTS] = np.clip(cmd[WRISTS] * self.p["gains"][4], lo + margin, hi - margin)
+        if getattr(self.models, "limit_wrist_yaw", False):
+            # Settling before the first tick can put yaw just outside its nominal range.
+            yaw_ids = [18, 25]
+            cmd[yaw_ids] = np.clip(cmd[yaw_ids], *self.p["ranges"][yaw_ids].T)
         return cmd
 
     def velocity(self, s):

@@ -1,12 +1,14 @@
-# Stage OpenSprite Motion Controller on Jetson 253
+# Stage OpenSprite Motion Controller v2 on Jetson 253
 
-[English video](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-en.mp4) · [Architecture](../results/controller/architecture.svg) · [Release files](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1) · [Controller contract](opensprite-motion.md)
+[English video](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-en.mp4) · [Architecture](../results/controller/architecture.svg) · [Release files](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2) · [v2 training and validation](opensprite-motion-v2.md)
+
+Use **`--v2`** explicitly. Omitting the flag preserves the [v1 installation procedure](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/blob/opensprite-motion-v1/docs/jetson-253.md).
 
 This procedure tests CPU inference from recorded state. No robot, Xbox, training checkout, GPU or MuJoCo is required. The source tree and release archive serve different purposes. Use the tagged source for the installer and the archive for the trained models.
 
 ## Give Codex this prompt at the lab
 
-> On Jetson 253, verify the short hostname is tony-jetson and the architecture is aarch64. Stop on a mismatch. Use a fresh directory and clone https://github.com/TonyInvent/NablaMimic-mac-open-sprite.git at tag opensprite-motion-v1. Read docs/jetson-253.md. Use the existing Python environment at ~/open_sprite_runtime/.venv/bin/python and run bash scripts/stage-motion-253.sh. Report the tag, commit, staged directory, checksums, Python and ONNX Runtime versions, ticks, maximum target error, policy timings, deadline misses and motor_io. Stop after offline replay. Do not use sudo, change the lab runtime, start services, open any device or enable motors. If a check fails, report the first error and stop.
+> On Jetson 253, verify the short hostname is tony-jetson and the architecture is aarch64. Stop on a mismatch. Use a fresh directory and clone https://github.com/TonyInvent/NablaMimic-mac-open-sprite.git at tag opensprite-motion-v2. Read docs/jetson-253.md. Use the existing Python environment at ~/open_sprite_runtime/.venv/bin/python and run bash scripts/stage-motion-253.sh --v2. Report the tag, commit, staged directory, checksums, Python and ONNX Runtime versions, ticks, maximum target error, policy timings, deadline misses and motor_io. Stop after offline replay. Do not use sudo, change the lab runtime, start services, open any device or enable motors. If a check fails, report the first error and stop.
 
 ## Run directly on the board
 
@@ -18,15 +20,15 @@ Use Bash, Git, curl, tar, sha256sum and Python 3.10+ with NumPy and ONNX Runtime
   test "$(hostname -s)" = tony-jetson
   test "$(uname -m)" = aarch64
   work=$(mktemp -d "$HOME/opensprite-lab-XXXXXXXX")
-  git clone --depth 1 --branch opensprite-motion-v1 \
+  git clone --depth 1 --branch opensprite-motion-v2 \
     https://github.com/TonyInvent/NablaMimic-mac-open-sprite.git "$work/source"
   cd "$work/source"
   git rev-parse HEAD
-  bash scripts/stage-motion-253.sh
+  bash scripts/stage-motion-253.sh --v2
 )
 ```
 
-The installer verifies the archive against a pinned SHA-256 **before extraction**, then checks individual files and runs the offline replay. Each run creates a new directory in `~/opensprite-motion/releases`. The final line gives its path. The installer leaves existing installations and services alone. If the board cannot download release assets, transfer the [archive](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-253.tar.gz) separately and run `bash scripts/stage-motion-253.sh --archive /absolute/path/opensprite-motion-253.tar.gz` from the same checkout.
+The installer verifies the archive against a pinned SHA-256 **before extraction**, then checks individual files and runs the offline replay. Each run creates a new directory in `~/opensprite-motion/releases`. The final line gives its path. The installer leaves existing installations and services alone. If the board cannot download release assets, transfer the [archive](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-v2.tar.gz) separately and run `bash scripts/stage-motion-253.sh --v2 --archive /absolute/path/opensprite-motion-v2.tar.gz` from the same checkout.
 
 ## Read the result
 

@@ -1,27 +1,33 @@
-<h1 align="center">OpenSprite Motion Controller</h1>
+<h1 align="center">OpenSprite Motion Controller v2</h1>
 
 <p align="center"><b>Stand up from the floor. Walk with Xbox. Hold A to dance. Walk again.</b><br>
 One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
 
 <p align="center">
-  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-en.mp4">
-    <img src="results/controller/preview.gif" width="940" alt="English preview of OpenSprite rising, walking, holding A for two seconds, dancing to Pocket Funk and resuming walking. Click to download the full video with sound.">
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-en.mp4">
+    <img src="results/controller-v2/preview.gif" width="940" alt="English preview of OpenSprite rising, walking, holding A for two seconds, dancing to Pocket Funk and resuming walking. Click to download the full video with sound.">
   </a>
 </p>
 <p align="center">
-  <b><a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v1/opensprite-motion-en.mp4">▶ Full English video with music · 1:10 · 1080p</a></b><br>
-  <a href="docs/jetson-253.md">Stage on Jetson 253 with Codex</a> ·
-  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1">Download the three models</a> ·
-  <a href="docs/opensprite-motion.md">Controller guide</a>
+  <b><a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-en.mp4">▶ Full English video with music · 1:10 · 1080p</a></b><br>
+  <a href="docs/jetson-253.md">Offline replay on Jetson 253</a> ·
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2">Download v2 models and runtime</a> ·
+  <a href="docs/opensprite-motion-v2.md">Training and validation</a>
 </p>
 
-At **0:00**, NablaMimic lifts OpenSprite from a face-up start. At **0:14**, XSoma takes walking commands. Pressing A while moving does nothing. At **0:31**, a two-second hold at rest starts XMimic’s **Pocket Funk**. At **0:52**, the controller blends back to XSoma. A fresh LT press enables walking again.
+The video follows a single **70-second simulation**. NablaMimic raises OpenSprite from a face-up start. XSoma takes walking commands at **0:14** and ignores A while moving. At **0:31**, a two-second hold at rest triggers XMimic’s **Pocket Funk**. At **0:52**, the controller returns to XSoma. A fresh LT press enables walking again.
+
+**Training on a MacBook Pro (M4 Pro, 48 GB)** took 10 h 8 min 20 s for 2,000 NablaMimic updates across all 40 LAFAN1 clips. The walking and dance runs took 2 min 6 s and 2 min 30 s. We selected the rise policy at update 1,000 after [comparing four checkpoints](docs/opensprite-motion-v2.md#training-and-selection).
+
+**What changed in v2?** We retrained all three policies with stronger arm and wrist settings and adjusted hand placement during the rise. In a [matched comparison](results/controller-v2/wrist-comparison.png), the left wrist roll spent **0 ms** against the lower stop, down from **1,490 ms** in v1. The joint limits are unchanged.
+
+**Simulation results** · [720/720 accepted starts](results/controller-v2/validation-summary.json) completed the sequence and passed self-contact and speed checks, including 240 held-out starts. The [378-second run](results/controller-v2/endurance.json) completed two dances. No wrist crossed its limit after the first second. **Angle checks are separate.** Some wrists started outside their limits and every run still had a joint excursion, largest at ankle pitch (up to 2.10°). Jetson validation is pending. This offline build has no CAN or motor output.
 
 [![English control flow for the three policies and the Xbox transitions](results/controller/architecture.svg)](results/controller/architecture.svg)
 
-**Lab status** · The packaged policies completed [120 of 120 accepted simulated starts](results/controller/trials.jsonl) and a [378-second test with two dances](results/controller/endurance.json) on a Mac. The [Jetson package](docs/jetson-253.md) runs offline replay, simulation and shadow inference. It has no CAN or motor output. Board validation is pending.
+[Supervisor](motion_controller/core.py) · [720 trial records](results/controller-v2/trials.jsonl) · [Package verification](results/controller-v2/package-verification.json) · [Release checksums](results/controller-v2/SHA256SUMS) · [Credits](THIRD_PARTY_NOTICES.md)
 
-[Supervisor code](motion_controller/core.py) · [Rise study](docs/opensprite-rise.md) · [Earlier handoff experiment](docs/opensprite-handoff.md) · [Release checksums](results/controller/SHA256SUMS) · [Credits](THIRD_PARTY_NOTICES.md)
+Earlier work · [Controller v1 video and package](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1) · [v1 guide](docs/opensprite-motion.md) · [Rise study](docs/opensprite-rise.md) · [Handoff experiment](docs/opensprite-handoff.md)
 
 ---
 

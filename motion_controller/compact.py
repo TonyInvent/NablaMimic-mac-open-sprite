@@ -14,9 +14,9 @@ START = 103368
 COUNT = 350
 
 
-def compact(source, output):
-    if hashlib.sha256(source.read_bytes()).hexdigest() != DIGESTS["rise.onnx"]:
-        raise ValueError("Expected the original update 1500 export")
+def compact(source, output, expected=DIGESTS["rise.onnx"]):
+    if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+        raise ValueError("Unexpected rise export")
     model = onnx.load(source)
     tables = {"embeddings", "setpoints", "orientations"}
     for tensor in model.graph.initializer:

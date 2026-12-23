@@ -26,7 +26,9 @@ The 40-motion comparison release omits the source recordings, motion banks, robo
 
 ## Motion Controller lab release
 
-The [Motion Controller release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1)
+The [v2 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2) retrains the rise, walk and dance policies with the same source projects and music credited below.
+
+The [v1 Motion Controller release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v1)
 uses the OpenSprite v5 model from Beijing Dynamics and the LAFAN1 sources credited above.
 Use these artifacts for noncommercial lab evaluation. The package includes the compiled
 simulation scene, policy outputs and a rise decoder specialized to 350 time steps of

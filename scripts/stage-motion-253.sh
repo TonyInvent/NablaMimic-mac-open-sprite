@@ -5,13 +5,20 @@ umask 077
 tag=opensprite-motion-v1
 asset=opensprite-motion-253.tar.gz
 sha=bb9b68c03b4fce35af7f90cc66bd3db01e1dbba5f47b50df2f17c2e2d79b1a9e
+if [[ ${1:-} == --v2 ]]; then
+    tag=opensprite-motion-v2
+    asset=opensprite-motion-v2.tar.gz
+    sha=185c782b98f303374d4bbe2a9219a4becd6d5b2d155dd084247906046feead9d
+    shift
+fi
+echo "Selected $tag ($asset)"
 url="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/$tag/$asset"
 root="${SPRITE_STAGE_ROOT:-$HOME/opensprite-motion/releases}"
 export SPRITE_PYTHON="${SPRITE_PYTHON:-$HOME/open_sprite_runtime/.venv/bin/python}"
 unset SPRITE_BUNDLE PYTHONPATH
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 if (( $# != 0 )) && [[ $# != 2 || $1 != --archive ]]; then
-    echo "Usage: bash scripts/stage-motion-253.sh [--archive FILE]" >&2
+    echo "Usage: bash scripts/stage-motion-253.sh [--v2] [--archive FILE]" >&2
     exit 2
 fi
 if [[ "$SPRITE_PYTHON" != /* || ! -x "$SPRITE_PYTHON" ]]; then

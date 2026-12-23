@@ -146,7 +146,7 @@ def offsets(p):
 
 
 class Simulator:
-    def __init__(self, path):
+    def __init__(self, path, expected_update=1500):
         spec = json.loads((path / "contract.json").read_text())
         for name, key in [("actor.onnx", "sha256"), ("reference.npz", "reference_sha256")]:
             if hashlib.sha256((path / name).read_bytes()).hexdigest() != spec["onnx"][key]:
@@ -155,9 +155,9 @@ class Simulator:
             spec["robot"]["asset_revision"] != robot.source.ASSET_REVISION
             or spec["robot"]["control_profile_sha256"] != robot.source.CONTROL_PROFILE_SHA256
             or spec["robot"]["joint_names"] != list(robot.JOINT_NAMES)
-            or spec["provenance"]["update"] != 1500
+            or spec["provenance"]["update"] != expected_update
         ):
-            raise ValueError("Expected the OpenSprite LAFAN1 update 1500 export")
+            raise ValueError(f"Expected the OpenSprite LAFAN1 update {expected_update} export")
         with np.load(path / "reference.npz") as z:
             self.refs = z["qpos"]
         self.clips = spec["clips"]

@@ -1,0 +1,218 @@
+{
+  "archive_sha256": "185c782b98f303374d4bbe2a9219a4becd6d5b2d155dd084247906046feead9d",
+  "device": "MacBook Pro, offline only",
+  "matched_compact_trials": 120,
+  "matched_frame_lookups": 350,
+  "lookup_test": "One random history per frame, seed 39126, identity waist",
+  "tests_passed": 30,
+  "scene_attachment_warnings": 5,
+  "replay_first_then_five_isolated_repeats": [
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.054208,
+        0.20754308999999996,
+        43.960625
+      ],
+      "policy_over_20ms": 1,
+      "motor_io": false
+    },
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.047458,
+        0.18608549999999993,
+        0.361375
+      ],
+      "policy_over_20ms": 0,
+      "motor_io": false
+    },
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.046625,
+        0.18466601,
+        0.348583
+      ],
+      "policy_over_20ms": 0,
+      "motor_io": false
+    },
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.045458,
+        0.18554101,
+        0.343417
+      ],
+      "policy_over_20ms": 0,
+      "motor_io": false
+    },
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.045125,
+        0.18954240999999997,
+        0.347917
+      ],
+      "policy_over_20ms": 0,
+      "motor_io": false
+    },
+    {
+      "mode": "offline",
+      "ticks": 3500,
+      "max_target_error_rad": 0.0,
+      "policy_ms_p50_p99_max": [
+        0.045291,
+        0.18129365999999997,
+        0.3395
+      ],
+      "policy_over_20ms": 0,
+      "motor_io": false
+    }
+  ],
+  "matched_start_v1_ablation": [
+    {
+      "case": "baseline",
+      "min_deg": -43.60346356811901,
+      "max_deg": 30.74561946727896,
+      "peak_motor_nm": 0.03,
+      "peak_limit_nm": 2.410959658018033,
+      "reaction_ms": 1490,
+      "at_330_deg": -43.18987996957487,
+      "transfer_tick": 481
+    },
+    {
+      "case": "cap_only",
+      "min_deg": -43.82823291847353,
+      "max_deg": 26.633976352375317,
+      "peak_motor_nm": 0.38233544994523694,
+      "peak_limit_nm": 2.134095586999599,
+      "reaction_ms": 1158,
+      "at_330_deg": -43.158090760050484,
+      "transfer_tick": 481
+    },
+    {
+      "case": "gains_only",
+      "min_deg": -43.795426261077935,
+      "max_deg": 44.30851065040126,
+      "peak_motor_nm": 0.03,
+      "peak_limit_nm": 2.527240974436755,
+      "reaction_ms": 1514,
+      "at_330_deg": -43.19330757420329,
+      "transfer_tick": 481
+    },
+    {
+      "case": "roll_only",
+      "min_deg": -40.707374288110614,
+      "max_deg": 28.479919132630258,
+      "peak_motor_nm": 2.0909734993388116,
+      "peak_limit_nm": 0.0,
+      "reaction_ms": 0,
+      "at_330_deg": -20.66027636616392,
+      "transfer_tick": 481
+    },
+    {
+      "case": "all",
+      "min_deg": -41.08894845563362,
+      "max_deg": 27.786332480119697,
+      "peak_motor_nm": 2.5157134433567556,
+      "peak_limit_nm": 0.0,
+      "reaction_ms": 0,
+      "at_330_deg": -21.027230234560374,
+      "transfer_tick": 481
+    }
+  ],
+  "simulation_summary": {
+    "actors": {
+      "rise.onnx": "b6e09eda23b6bb226574b9b198fab0939d9bf76aa36ec7530ce6d114ba83e80f",
+      "velocity.onnx": "eaa9c5e0578b2da2565a95b50b71f60ae47b9e16e1ac9853158443d0388571b5",
+      "dance.onnx": "f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700"
+    },
+    "batches": [
+      {
+        "seed": 17732,
+        "development": true,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 47
+      },
+      {
+        "seed": 39126,
+        "development": true,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 54
+      },
+      {
+        "seed": 91247,
+        "development": true,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 51
+      },
+      {
+        "seed": 81276,
+        "development": true,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 52
+      },
+      {
+        "seed": 27182,
+        "development": false,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 47
+      },
+      {
+        "seed": 31415,
+        "development": false,
+        "trials": 120,
+        "complete": 120,
+        "passed": 120,
+        "initial_wrist_excess": 50
+      }
+    ],
+    "total": 720,
+    "completed": 720,
+    "passed": 720,
+    "newly_outside": 3,
+    "new_peak_deg": 0.00964566377142673,
+    "wrist_initial_excess_count": 301,
+    "wrist_after_entry_excess_count": 0,
+    "wrist_target_excess_count": 0,
+    "joint_after_entry_excess_count": 720,
+    "maxima": {
+      "wrist_initial_deg": 1.0835334274477808,
+      "wrist_peak_deg": 1.0835334274477808,
+      "wrist_target_deg": 0.0,
+      "wrist_after_entry_deg": 0.0,
+      "joint_after_entry_deg": 2.103219506835105,
+      "depth": 0.0,
+      "peak": 0.9638763479963804
+    },
+    "worst_joints": [
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint"
+    ],
+    "median_mps": {
+      "forward": 0.3316213370386607,
+      "after": 0.3311678407386178
+    }
+  }
+}

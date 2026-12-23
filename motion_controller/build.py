@@ -11,8 +11,11 @@ from sprite.rise import Simulator, TUNED, offsets, sample_starts, ENTRY, heading
 from .core import DIGESTS
 
 
-def build(out, rise, walk, dance):
-    sim = Simulator(rise)
+def build(out, rise, walk, dance, *, digests=DIGESTS, update=1500, profile=TUNED, adjustment=None, seed=39126):
+    sim = Simulator(rise, expected_update=update)
+    # An MJCF joint may silently cap the summed actuator force a second time.
+    limited = sim.m.jnt_actfrclimited[1:].astype(bool)
+    np.testing.assert_allclose(sim.m.jnt_actfrcrange[1:][limited], sim.m.actuator_forcerange[limited])
     x = json.loads((walk / "contract.json").read_text())
     f = json.loads((dance / "contract.json").read_text())
     for meta in [x, f]:
@@ -58,13 +61,18 @@ def build(out, rise, walk, dance):
     ):
         raise ValueError("Unexpected policy")
     files = [rise / "actor.onnx", walk / "policy.onnx", dance / "pocket_funk_floor.onnx"]
-    for file, digest in zip(files, DIGESTS.values()):
+    for file, digest in zip(files, digests.values(), strict=True):
         if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
             raise ValueError(file)
     out.mkdir(parents=True, exist_ok=False)
-    for file, name in zip(files, DIGESTS):
+    for file, name in zip(files, digests, strict=True):
         shutil.copyfile(file, out / name)
-    p = TUNED
+    p = profile
+    delta = offsets(p)
+    if adjustment is not None:
+        from sprite.rise_adjust import adjust
+
+        adjust(delta, adjustment)
     np.savez(
         out / "profile.npz",
         q0=sim.q0,
@@ -73,7 +81,7 @@ def build(out, rise, walk, dance):
         speed=sim.speed,
         effort=sim.effort,
         ranges=sim.m.jnt_range[1:],
-        delta=offsets(p),
+        delta=delta,
         ref=heading(sim.refs[ENTRY]),
         entry=ENTRY,
         gains=[
@@ -88,14 +96,17 @@ def build(out, rise, walk, dance):
         joints=robot.JOINT_NAMES,
     )
     mj.mj_saveModel(sim.m, str(out / "scene.mjb"))
-    poses, skipped = sample_starts(sim, 39126, 120)
+    poses, skipped = sample_starts(sim, seed, 120)
     np.save(out / "starts.npy", poses)
     (out / "manifest.json").write_text(
         json.dumps(
             dict(
-                actors=DIGESTS,
+                actors=digests,
+                rise_update=update,
+                adjustment=adjustment,
+                control_profile_sha256=robot.source.CONTROL_PROFILE_SHA256,
                 mujoco=mj.__version__,
-                seed=39126,
+                seed=seed,
                 rejected=skipped,
                 hashes={
                     f.name: hashlib.sha256(f.read_bytes()).hexdigest()
