@@ -1,5 +1,21 @@
 # OpenSprite V2 rise training handoff | 00PvNakb
 
+## MacBook Pro training update for the next candidate
+
+**Use Kp = 8.0 Nm/rad and Kd = 0.35 Nm s/rad as the preferred training candidate for all six wrist joints** on both arms, covering Yaw, Pitch and Roll. Apply the candidate consistently to rise, walking and dance. Keep 10 / 0.50 as the original V2 baseline and 10 / 0.30 as a comparison. Preserve the recorded motor tables and deployed policies.
+
+The later 12-second powered trial `i7VbumvB` confirmed upright at 7.20 s, entered transfer at 11.22 s and stopped at 16.22 s with `Unstable transition`. Both wrist Roll motors were oscillating before the transfer. During the last four seconds, measured Roll speed RMS was 5.70 rad/s left and 5.54 rad/s right. These observations belong to the later trial. The raw data below is from the original eight-second trial `00PvNakb`.
+
+| Roll gains Kp / Kd | Stable simulated handoffs with V2 inertia | Limiter activations in the final 200 recorded samples, left / right |
+| --- | --- | --- |
+| 10 / 0.50 | 2 of 4 | 116 / 104 |
+| 10 / 0.30 | 3 of 4 | 0 / 0 |
+| 8 / 0.35 | 4 of 4 | 0 / 0 |
+
+Only Roll changed in this sweep. The four MuJoCo cases used first send, last receipt, their midpoint and fixed 12 ms timing. The limiter counts come from a separate native encoder replay with fixed measured feedback and requested angles. The baseline simulation missed the observed vibration. With the last-receipt timing and lower assumed Roll armature values of 0.001 and 0.0005 kg m², 8 / 0.35 failed both handoffs. V2 assumes 0.005 kg m².
+
+Compare the six-joint candidate with a Roll-only change under identical conditions. Report support during push-off, handoff success, wrist oscillation and tracking for each policy. Check the effective inertia and feedback timing before drawing hardware conclusions. The native wrist fault manager checks explicitly for 10 / 0.50, so flag that dependency for a separate runtime review. This request covers offline training and evaluation only.
+
 ## Training feedback
 
 Use this run as a held-out failure case for Supine A, update 1000. First reproduce the recorded failure and the successful MuJoCo baseline. Then identify which training-side changes improve the transition from crouch to stable standing. Leave deployed policy outputs, supervisor thresholds, CAN encoding and runtime guards unchanged. Keep the original V2 weights as a baseline. Evaluate new candidates offline. Walking and dance were never reached.
