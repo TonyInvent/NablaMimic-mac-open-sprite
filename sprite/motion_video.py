@@ -40,7 +40,15 @@ def render(folder, beat):
     ready = int(np.flatnonzero(z["mode"] == "VELOCITY")[0])
     manifest = folder / "bundle/manifest.json"
 
-    v2 = manifest.exists() and json.loads(manifest.read_text()).get("adjustment") is not None
+    meta = json.loads(manifest.read_text()) if manifest.exists() else {}
+    v2 = meta.get("adjustment") is not None
+    controller_title = "Motion Controller v2" if v2 else "Motion Controller"
+    if (
+        meta.get("training", {}).get("candidate") == "opt09"
+        and meta.get("control_profile_sha256")
+        == "157750910aa8da7698b1b6818bd51efc48338a8db2302350ddda800cad14d2fa"
+    ):
+        controller_title = "Motion Controller v2.1"
     root = z["root"][700]
     orientation = np.rad2deg(np.arctan2(root[1, 0], root[0, 0])) - 85.3 if v2 else 0.0
     m = studio()
@@ -105,7 +113,7 @@ def render(folder, beat):
             g.text((x, y), v, font=f, fill=c, anchor=anchor)
 
         put(44, 47, "OpenSprite", BRAND, MINT)
-        put(285, 47, "Motion Controller v2" if v2 else "Motion Controller", BRAND)
+        put(285, 47, controller_title, BRAND)
         put(960, 47, [txt for a, txt in stages if i >= a][-1], TITLE, color, "mm")
         put(1872, 47, "MUJOCO   /   VIRTUAL XBOX", DIGITS, FAINT, "rm")
         put(56, 185, "Active policy", SMALL, FAINT)

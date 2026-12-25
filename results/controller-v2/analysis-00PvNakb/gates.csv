@@ -1,0 +1,8 @@
+trace,first_geometric,native_first,longest_401,first_loss,cause,stationary_samples_401,transfer,velocity,status
+robot,363,,33,396,tilt,0,,,Rise timeout
+preflight_first_send,283,283,118,,,81,482,632,Stable handoff
+powered_timing_first_send,283,283,118,,,81,482,632,Stable handoff
+powered_pose_first_send,283,283,118,,,81,482,632,Stable handoff
+preflight_last_receipt,280,280,121,,,69,479,629,Stable handoff
+powered_timing_last_receipt,282,282,119,,,85,481,631,Stable handoff
+powered_pose_last_receipt,278,278,123,,,61,477,627,Stable handoff

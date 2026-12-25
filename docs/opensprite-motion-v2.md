@@ -1,6 +1,6 @@
 # OpenSprite Motion Controller v2
 
-[English demo](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-en.mp4) · [Download the v2 archive](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-v2.tar.gz) · [Jetson 253 offline replay](jetson-253.md) · [Checksums](../results/controller-v2/SHA256SUMS)
+[English demo](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-en.mp4) · [Download the v2 archive](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2/opensprite-motion-v2.tar.gz) · [Jetson 253 offline replay](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/blob/opensprite-motion-v2/docs/jetson-253.md) · [Checksums](../results/controller-v2/SHA256SUMS)
 
 The v2 profile is for simulation. It leaves the robot description, velocity thresholds, angular limits, position margins and v1 release untouched. The requested torque caps are training inputs. They have not been qualified as physical motor ratings or as permissible loads on the wrist stops.
 
