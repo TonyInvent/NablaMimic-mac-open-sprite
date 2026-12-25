@@ -1,0 +1,7358 @@
+{
+  "device_access": false,
+  "passed": true,
+  "cases": [
+    {
+      "model": "encoded_fractional_effort",
+      "delay_ms": null,
+      "events": [
+        [
+          0,
+          "RISE"
+        ],
+        [
+          482,
+          "TRANSFER"
+        ],
+        [
+          632,
+          "VELOCITY"
+        ]
+      ],
+      "passed": true,
+      "peak_speed_ratio": 0.8860938853516851,
+      "min_feedback_margin_rad": 0.10178562452302331,
+      "saturations": 73,
+      "steps": 7320,
+      "first_upright_tick": 283,
+      "near_limit": [
+        {
+          "step": 6750,
+          "wrist_motor_rad": -0.004355344299545671,
+          "wrist_motor_rad_s": -4.606936434654699e-06,
+          "target_motor_rad": -0.006233636289834976,
+          "decoded_joint_nm": 0.026821886926946318,
+          "actuator_joint_nm": 0.026821886926946318,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6800,
+          "wrist_motor_rad": -0.004350381462783361,
+          "wrist_motor_rad_s": 0.00021698971944081403,
+          "target_motor_rad": -0.006253005005419254,
+          "decoded_joint_nm": 0.026981632970936285,
+          "actuator_joint_nm": 0.026981632970936285,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6850,
+          "wrist_motor_rad": -0.004357048367960709,
+          "wrist_motor_rad_s": 5.324056365134522e-05,
+          "target_motor_rad": -0.00620174128562212,
+          "decoded_joint_nm": 0.02683392193717021,
+          "actuator_joint_nm": 0.02683392193717021,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6900,
+          "wrist_motor_rad": -0.004353761521123518,
+          "wrist_motor_rad_s": 0.0003157993437426585,
+          "target_motor_rad": -0.006193090230226517,
+          "decoded_joint_nm": 0.02699754831133211,
+          "actuator_joint_nm": 0.02699754831133211,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6950,
+          "wrist_motor_rad": -0.0043493089837316305,
+          "wrist_motor_rad_s": -5.0969784498838896e-05,
+          "target_motor_rad": -0.006152543239295483,
+          "decoded_joint_nm": 0.02685842374408365,
+          "actuator_joint_nm": 0.02685842374408365,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7000,
+          "wrist_motor_rad": -0.004355734984605026,
+          "wrist_motor_rad_s": -6.545634546787661e-05,
+          "target_motor_rad": -0.006129361689090729,
+          "decoded_joint_nm": 0.026787635452861627,
+          "actuator_joint_nm": 0.026787635452861627,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7050,
+          "wrist_motor_rad": -0.0043499990458806745,
+          "wrist_motor_rad_s": -0.00032424183656480464,
+          "target_motor_rad": -0.006114237941801548,
+          "decoded_joint_nm": 0.026715129760320238,
+          "actuator_joint_nm": 0.026715129760320238,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7100,
+          "wrist_motor_rad": -0.004346493165291501,
+          "wrist_motor_rad_s": -6.254276074548428e-05,
+          "target_motor_rad": -0.006116652861237526,
+          "decoded_joint_nm": 0.026880493075072873,
+          "actuator_joint_nm": 0.026880493075072873,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7150,
+          "wrist_motor_rad": -0.004355424151257246,
+          "wrist_motor_rad_s": 0.000487141685640985,
+          "target_motor_rad": -0.0060805873945355415,
+          "decoded_joint_nm": 0.027066671282947753,
+          "actuator_joint_nm": 0.027066671282947753,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7200,
+          "wrist_motor_rad": -0.004355665056284571,
+          "wrist_motor_rad_s": 4.461204066039551e-05,
+          "target_motor_rad": -0.0060892244800925255,
+          "decoded_joint_nm": 0.026843294047882566,
+          "actuator_joint_nm": 0.026843294047882566,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7250,
+          "wrist_motor_rad": -0.004355067100893468,
+          "wrist_motor_rad_s": -4.6561738933939757e-05,
+          "target_motor_rad": -0.006074545904994011,
+          "decoded_joint_nm": 0.026803676664260895,
+          "actuator_joint_nm": 0.026803676664260895,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7300,
+          "wrist_motor_rad": -0.00435816292596522,
+          "wrist_motor_rad_s": -6.824838269432732e-05,
+          "target_motor_rad": -0.006036151200532913,
+          "decoded_joint_nm": 0.02676222853192977,
+          "actuator_joint_nm": 0.02676222853192977,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        }
+      ],
+      "wrist_effort_clips": 0,
+      "joint_stops": {},
+      "final_stationary_ticks": 101,
+      "waist_adjustments": 2,
+      "waist_peak_rad_s": 4.527487361191219,
+      "groups_applied": 732,
+      "wrist_stops": {
+        "left_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "left_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        },
+        "right_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "right_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        }
+      },
+      "wrist_warnings": {
+        "left_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "left_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        }
+      },
+      "powered_authorization": false,
+      "delays_ms": [
+        14.407638,
+        12.933452,
+        12.380892,
+        12.402205,
+        12.351419,
+        12.4007,
+        12.338075,
+        11.842829,
+        11.883887,
+        11.406273,
+        11.365728,
+        11.342815,
+        11.358911,
+        10.841457,
+        11.314846,
+        11.340703,
+        11.343583,
+        11.332511,
+        10.903634,
+        10.840752,
+        11.398849,
+        11.336639,
+        11.397345,
+        11.356543,
+        11.362047,
+        11.354368,
+        11.440194,
+        11.331295,
+        11.427873,
+        11.332446,
+        11.327518,
+        11.347583,
+        11.330111,
+        11.320798,
+        11.433218,
+        11.373888,
+        11.390752,
+        11.328766,
+        11.324095,
+        11.414433,
+        11.350592,
+        11.411489,
+        11.350239,
+        11.406305,
+        11.351871,
+        11.383073,
+        11.36128,
+        11.914159,
+        11.320094,
+        11.409345,
+        10.843313,
+        11.418945,
+        11.348799,
+        11.410689,
+        11.862286,
+        11.404513,
+        11.318814,
+        10.855986,
+        11.335743,
+        11.309598,
+        11.410465,
+        11.315967,
+        11.413793,
+        11.358047,
+        11.433346,
+        11.357824,
+        11.412257,
+        10.798064,
+        11.413154,
+        11.347584,
+        11.412641,
+        11.337279,
+        11.389696,
+        11.344224,
+        11.33427,
+        11.364256,
+        11.354527,
+        11.405441,
+        11.349504,
+        11.397217,
+        11.331518,
+        11.346815,
+        11.350815,
+        11.429441,
+        11.350656,
+        11.869166,
+        11.354207,
+        11.372384,
+        11.352319,
+        11.424641,
+        11.332799,
+        11.424289,
+        11.355487,
+        11.422178,
+        10.813136,
+        11.392768,
+        11.350112,
+        11.411073,
+        11.314942,
+        11.911823,
+        11.350911,
+        11.421249,
+        10.810961,
+        11.417953,
+        11.338367,
+        11.397665,
+        11.347616,
+        11.411169,
+        11.341664,
+        11.342911,
+        11.412001,
+        11.346527,
+        11.408993,
+        11.353376,
+        10.908307,
+        10.848113,
+        11.402529,
+        11.346207,
+        10.912947,
+        10.848146,
+        11.402721,
+        11.330047,
+        11.389025,
+        11.306846,
+        11.348,
+        11.343807,
+        11.403777,
+        11.329631,
+        11.402305,
+        11.336415,
+        11.333343,
+        11.404705,
+        11.347935,
+        11.428194,
+        11.334207,
+        11.396993,
+        11.347584,
+        11.387392,
+        11.34752,
+        11.414369,
+        11.354336,
+        11.42589,
+        11.360095,
+        11.388129,
+        11.312478,
+        11.352415,
+        11.326495,
+        11.389921,
+        11.829037,
+        12.406782,
+        11.336831,
+        11.333951,
+        11.3584,
+        11.35104,
+        11.415809,
+        11.346463,
+        11.413409,
+        11.352479,
+        11.400161,
+        10.850705,
+        11.412642,
+        11.837357,
+        11.912623,
+        11.847246,
+        11.881422,
+        11.835405,
+        11.859598,
+        11.835438,
+        11.870542,
+        11.857229,
+        11.846445,
+        11.855982,
+        11.328351,
+        11.405473,
+        11.314655,
+        11.405122,
+        11.312606,
+        11.851182,
+        11.377953,
+        11.336639,
+        11.310558,
+        11.354144,
+        11.339135,
+        11.403969,
+        11.332927,
+        11.402657,
+        11.307294,
+        11.426306,
+        11.304478,
+        11.423298,
+        10.824817,
+        10.92402,
+        10.822832,
+        10.941012,
+        10.770831,
+        10.899923,
+        11.293502,
+        11.398273,
+        11.359647,
+        11.352639,
+        11.871759,
+        11.335391,
+        11.337311,
+        10.827216,
+        11.433378,
+        10.849521,
+        11.429474,
+        11.348095,
+        11.397537,
+        11.343199,
+        11.412097,
+        10.845361,
+        11.411809,
+        11.344768,
+        10.852658,
+        10.893971,
+        10.849746,
+        11.323135,
+        11.429218,
+        10.813457,
+        10.892243,
+        11.337248,
+        11.370752,
+        11.342336,
+        11.380448,
+        11.339967,
+        11.407906,
+        11.376352,
+        11.315902,
+        11.328511,
+        11.339584,
+        11.375905,
+        11.425505,
+        11.325727,
+        11.397441,
+        11.376896,
+        11.316606,
+        11.401953,
+        11.357887,
+        11.399041,
+        11.338624,
+        11.397921,
+        11.357728,
+        11.38368,
+        11.337919,
+        11.395617,
+        11.3648,
+        11.42685,
+        11.375648,
+        11.414721,
+        11.832685,
+        11.860398,
+        12.371356,
+        11.853806,
+        11.913168,
+        11.832621,
+        11.912943,
+        11.829485,
+        11.909231,
+        11.859758,
+        11.38752,
+        11.367872,
+        11.407522,
+        11.327839,
+        11.344671,
+        11.412129,
+        11.343775,
+        11.382016,
+        11.355456,
+        11.415969,
+        11.323103,
+        11.411298,
+        11.343071,
+        10.908723,
+        11.358175,
+        11.374144,
+        11.320607,
+        11.410018,
+        10.916916,
+        11.360191,
+        11.287838,
+        11.317247,
+        11.409826,
+        11.817708,
+        11.855246,
+        10.84597,
+        11.336607,
+        11.362496,
+        11.856045,
+        11.329504,
+        11.409441,
+        11.352608,
+        11.857966,
+        11.350655,
+        11.408961,
+        11.352096,
+        11.395968,
+        11.350592,
+        10.919796,
+        11.336064,
+        11.390272,
+        11.348416,
+        11.404705,
+        11.840366,
+        11.929936,
+        11.353632,
+        11.409697,
+        11.345375,
+        11.41517,
+        11.347296,
+        11.412385,
+        11.316799,
+        11.424866,
+        11.333407,
+        11.34032,
+        10.897555,
+        10.850994,
+        11.394657,
+        11.347903,
+        11.420129,
+        10.832881,
+        10.915444,
+        11.352927,
+        11.407777,
+        11.343616,
+        11.412418,
+        11.343903,
+        11.384,
+        11.339519,
+        11.351007,
+        11.369217,
+        11.406369,
+        11.346207,
+        11.409921,
+        11.339072,
+        11.374113,
+        11.333919,
+        11.347904,
+        11.85579,
+        11.349055,
+        11.406529,
+        11.321215,
+        11.384065,
+        11.349599,
+        11.406369,
+        11.322655,
+        11.423746,
+        11.336704,
+        11.321855,
+        11.364288,
+        11.349216,
+        11.342208,
+        11.344511,
+        11.401153,
+        11.89976,
+        11.373632,
+        11.333087,
+        11.395329,
+        11.349792,
+        11.399009,
+        11.348864,
+        11.398049,
+        11.347679,
+        11.891183,
+        11.34848,
+        11.397825,
+        11.349855,
+        11.394465,
+        11.347872,
+        11.393185,
+        11.334272,
+        11.392192,
+        11.349504,
+        11.388737,
+        11.344256,
+        10.861938,
+        11.351424,
+        11.331967,
+        11.357216,
+        11.332255,
+        11.414114,
+        11.347744,
+        11.86011,
+        11.380865,
+        11.34576,
+        11.346975,
+        11.340704,
+        11.344192,
+        11.881198,
+        11.311039,
+        11.383041,
+        11.341344,
+        11.37264,
+        11.308926,
+        11.409313,
+        11.30835,
+        11.909999,
+        11.307103,
+        10.903059,
+        11.305535,
+        15.942974,
+        11.379327,
+        11.959055,
+        11.392735,
+        11.963823,
+        11.884397,
+        11.954127,
+        11.882892,
+        11.955247,
+        11.853771,
+        11.933615,
+        11.873004,
+        11.977327,
+        11.367038,
+        12.462909,
+        12.348377,
+        11.952238,
+        12.391835,
+        12.451356,
+        12.360698,
+        11.962607,
+        11.887853,
+        11.95403,
+        11.881516,
+        11.941326,
+        11.868972,
+        11.956718,
+        11.836267,
+        11.951598,
+        11.884717,
+        11.945198,
+        11.857164,
+        12.41062,
+        12.374074,
+        11.955375,
+        11.874156,
+        11.957007,
+        11.86894,
+        11.958735,
+        11.871148,
+        11.933582,
+        11.862732,
+        11.945934,
+        11.867116,
+        11.943279,
+        11.858284,
+        11.91163,
+        11.847052,
+        11.450369,
+        11.366687,
+        10.894833,
+        11.355646,
+        10.879665,
+        11.386271,
+        12.440668,
+        11.87198,
+        11.946798,
+        11.881836,
+        11.961807,
+        11.858797,
+        11.961007,
+        11.885197,
+        11.957455,
+        12.377787,
+        11.970127,
+        11.884845,
+        11.954542,
+        11.869996,
+        11.931663,
+        11.850699,
+        11.451617,
+        10.870993,
+        11.454753,
+        11.375039,
+        11.947119,
+        11.376191,
+        11.451873,
+        11.854188,
+        11.972207,
+        11.858476,
+        11.940751,
+        11.862636,
+        12.42742,
+        12.91521,
+        12.472701,
+        11.871629,
+        11.910222,
+        11.873421,
+        11.942958,
+        11.364414,
+        11.950606,
+        11.872876,
+        11.953679,
+        11.847564,
+        11.940046,
+        11.851788,
+        11.961263,
+        11.872077,
+        11.456289,
+        11.352766,
+        11.950414,
+        11.8547,
+        11.940111,
+        11.357183,
+        11.459361,
+        11.877485,
+        12.438972,
+        12.350938,
+        12.439613,
+        12.357466,
+        11.932942,
+        12.367866,
+        11.93371,
+        11.880428,
+        11.961071,
+        12.381595,
+        11.947406,
+        11.876332,
+        11.45536,
+        11.362399,
+        11.963631,
+        11.850124,
+        11.927726,
+        11.859724,
+        11.960559,
+        11.873389,
+        11.955279,
+        11.875085,
+        11.958991,
+        11.869804,
+        11.956079,
+        11.871757,
+        11.955503,
+        11.869548,
+        12.475325,
+        11.874861,
+        11.947279,
+        11.870189,
+        11.934862,
+        11.813131,
+        11.952431,
+        11.363967,
+        11.949615,
+        11.866284,
+        11.941007,
+        11.864588,
+        11.946734,
+        11.833771,
+        11.950735,
+        11.83662,
+        11.962639,
+        11.859501,
+        11.909134,
+        11.835275,
+        11.91659,
+        11.83502,
+        11.444033,
+        11.859532,
+        11.941103,
+        11.884749,
+        11.912781,
+        11.821419,
+        11.962255,
+        11.819115,
+        11.966703,
+        11.879469,
+        11.898957,
+        11.875757,
+        11.931055,
+        11.8571,
+        11.979663,
+        11.359614,
+        10.8516,
+        11.869933,
+        11.926702,
+        11.841387,
+        11.473538,
+        10.877361,
+        11.900525,
+        11.339486,
+        11.885037,
+        11.939694,
+        11.857453,
+        11.954543,
+        11.840652,
+        12.015057,
+        12.371355,
+        11.925614,
+        11.846508,
+        11.929199,
+        11.848492,
+        11.951279,
+        11.870765,
+        11.927022,
+        11.838219,
+        11.950511,
+        11.867724,
+        11.950159,
+        11.891149,
+        11.976655,
+        11.892718,
+        11.945935,
+        11.87022,
+        11.918222,
+        11.842988,
+        11.947311,
+        11.863404,
+        11.962991,
+        11.867789,
+        11.966703,
+        11.883692,
+        11.964879,
+        11.861644,
+        11.944591,
+        11.862892,
+        11.935503,
+        11.861292,
+        11.956751,
+        11.862317,
+        11.910286,
+        11.902701,
+        11.981072,
+        11.881517,
+        11.96024,
+        11.85614,
+        11.930286,
+        11.89691,
+        11.964527,
+        11.850028,
+        11.956143,
+        11.836715,
+        11.955695,
+        11.871181,
+        11.92923,
+        11.882861,
+        11.952623,
+        11.871629,
+        11.950223,
+        11.378271,
+        11.951599,
+        11.866028,
+        11.950767,
+        11.868013,
+        11.951119,
+        11.844204,
+        11.957647,
+        11.842988,
+        11.448448,
+        11.383071,
+        11.959024,
+        11.871181,
+        11.943439,
+        11.841708,
+        11.95163,
+        11.382303,
+        11.965807,
+        11.839116,
+        11.958991,
+        11.8379,
+        11.939214,
+        11.837484,
+        11.972655,
+        11.836492,
+        11.953839,
+        11.873901,
+        11.950063,
+        11.871917,
+        11.939694,
+        11.861613,
+        11.929006,
+        11.355711,
+        11.456673,
+        11.348894,
+        11.455489,
+        11.873581,
+        11.974127,
+        11.860269,
+        10.888497,
+        11.859021,
+        11.905229,
+        11.881996,
+        12.435261,
+        12.36137,
+        12.473533,
+        12.378587,
+        12.442973,
+        12.369786,
+        11.93131,
+        12.927339,
+        11.941263,
+        11.873164,
+        11.962927,
+        11.869805,
+        11.937198,
+        11.880141,
+        11.954383,
+        11.867949,
+        11.9596,
+        11.872429,
+        11.964496,
+        11.808715,
+        11.953135,
+        11.84766,
+        11.956079,
+        11.859981,
+        11.954735,
+        11.869645,
+        11.942542,
+        11.858316,
+        11.955087,
+        11.873645,
+        11.952015,
+        11.875597,
+        11.954927,
+        11.857644,
+        11.949039,
+        11.849197,
+        11.957583,
+        11.860013,
+        11.947054,
+        11.852236,
+        11.949135,
+        11.856044,
+        11.929775,
+        11.863532,
+        11.947439,
+        11.863532,
+        11.945071,
+        11.857293,
+        11.960847,
+        11.871725,
+        11.956847,
+        11.874797,
+        11.971536,
+        11.880973,
+        11.937967,
+        11.882573,
+        11.958031,
+        11.843724,
+        12.480798,
+        12.351131,
+        12.469246,
+        12.34825,
+        12.454717,
+        12.379291,
+        12.458877,
+        12.377115,
+        11.960656,
+        11.877133,
+        11.951247,
+        11.356062,
+        11.955791,
+        11.873613,
+        11.955664,
+        11.871469,
+        11.946511,
+        11.877389,
+        11.937966,
+        11.85678,
+        11.952591,
+        11.874509,
+        11.879885,
+        11.873965,
+        11.922158,
+        11.356958,
+        11.950287,
+        11.807019,
+        11.954159,
+        11.859789,
+        11.949775,
+        11.841932,
+        11.928782,
+        11.858221,
+        11.416832,
+        11.835564,
+        11.949071,
+        11.881837,
+        11.417312,
+        11.345054,
+        11.94219,
+        11.85566,
+        11.915662,
+        11.861484,
+        11.969359,
+        11.877389,
+        11.917486,
+        11.876813,
+        11.938287,
+        11.852141,
+        11.963343,
+        12.414972,
+        11.960944,
+        11.852172,
+        11.931022,
+        11.848044,
+        11.961167,
+        11.841836,
+        11.956079,
+        11.876141,
+        11.933679
+      ],
+      "extra_pd_saturations": 8,
+      "time_s": 14.64,
+      "last": {
+        "fastest": "right_hip_roll_motor",
+        "speed_ratio": 0.00044697770899076013,
+        "speed_rad_s": 0.0041568926936140695,
+        "speed_limit_rad_s": 9.3,
+        "closest": "right_shoulder_roll_motor",
+        "hard_margin_rad": 0.2513534729619216,
+        "angle_rad": -0.07635347296192163,
+        "limits_rad": [
+          -2.792,
+          0.175
+        ]
+      },
+      "reason": "Stable handoff",
+      "timing": "first_send"
+    },
+    {
+      "model": "encoded_fractional_effort",
+      "delay_ms": null,
+      "events": [
+        [
+          0,
+          "RISE"
+        ],
+        [
+          479,
+          "TRANSFER"
+        ],
+        [
+          629,
+          "VELOCITY"
+        ]
+      ],
+      "passed": true,
+      "peak_speed_ratio": 0.873618615937838,
+      "min_feedback_margin_rad": 0.10279352280331011,
+      "saturations": 74,
+      "steps": 7290,
+      "first_upright_tick": 280,
+      "near_limit": [
+        {
+          "step": 6700,
+          "wrist_motor_rad": 0.0010056984017899043,
+          "wrist_motor_rad_s": -2.0233091095370272e-05,
+          "target_motor_rad": -0.0006059638690203428,
+          "decoded_joint_nm": 0.026736805745338113,
+          "actuator_joint_nm": 0.026736805745338113,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6750,
+          "wrist_motor_rad": 0.0010070288439277288,
+          "wrist_motor_rad_s": -5.044216028369638e-06,
+          "target_motor_rad": -0.0006263761315494776,
+          "decoded_joint_nm": 0.02675754912899963,
+          "actuator_joint_nm": 0.02675754912899963,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6800,
+          "wrist_motor_rad": 0.001008348613993439,
+          "wrist_motor_rad_s": -2.0556531035111166e-05,
+          "target_motor_rad": -0.0006382141727954149,
+          "decoded_joint_nm": 0.026762855112753586,
+          "actuator_joint_nm": 0.026762855112753586,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6850,
+          "wrist_motor_rad": 0.001007272921431417,
+          "wrist_motor_rad_s": 1.4933663326488002e-05,
+          "target_motor_rad": -0.0006559416651725769,
+          "decoded_joint_nm": 0.026769939825502694,
+          "actuator_joint_nm": 0.026769939825502694,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6900,
+          "wrist_motor_rad": 0.0010070160828684306,
+          "wrist_motor_rad_s": -1.770356877129111e-05,
+          "target_motor_rad": -0.0006675475742667913,
+          "decoded_joint_nm": 0.02675110097289197,
+          "actuator_joint_nm": 0.02675110097289197,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6950,
+          "wrist_motor_rad": 0.0010027077949608968,
+          "wrist_motor_rad_s": 0.00020007080530792516,
+          "target_motor_rad": -0.0006730502936989069,
+          "decoded_joint_nm": 0.02681724576769951,
+          "actuator_joint_nm": 0.02681724576769951,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7000,
+          "wrist_motor_rad": 0.0010080379928740799,
+          "wrist_motor_rad_s": -3.3467440342052694e-05,
+          "target_motor_rad": -0.0006743099074810743,
+          "decoded_joint_nm": 0.02675333546321348,
+          "actuator_joint_nm": 0.02675333546321348,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7050,
+          "wrist_motor_rad": 0.0010064267375552612,
+          "wrist_motor_rad_s": -0.00026186778432547544,
+          "target_motor_rad": -0.0006610124837607145,
+          "decoded_joint_nm": 0.026623339237607065,
+          "actuator_joint_nm": 0.026623339237607065,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7100,
+          "wrist_motor_rad": 0.0010121187032774944,
+          "wrist_motor_rad_s": -0.00010991961216947301,
+          "target_motor_rad": -0.00066761439666152,
+          "decoded_joint_nm": 0.02675551472571683,
+          "actuator_joint_nm": 0.02675551472571683,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7150,
+          "wrist_motor_rad": 0.001010323787536558,
+          "wrist_motor_rad_s": -0.00013633002728176126,
+          "target_motor_rad": -0.0006908876821398735,
+          "decoded_joint_nm": 0.026724573727813884,
+          "actuator_joint_nm": 0.026724573727813884,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7200,
+          "wrist_motor_rad": 0.0010060345937373994,
+          "wrist_motor_rad_s": 9.339464150563145e-07,
+          "target_motor_rad": -0.0007214841898530722,
+          "decoded_joint_nm": 0.0267507013169089,
+          "actuator_joint_nm": 0.0267507013169089,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7250,
+          "wrist_motor_rad": 0.0010116034574421744,
+          "wrist_motor_rad_s": 6.914863419652376e-05,
+          "target_motor_rad": -0.0007403530180454254,
+          "decoded_joint_nm": 0.026839843689694366,
+          "actuator_joint_nm": 0.026839843689694366,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        }
+      ],
+      "wrist_effort_clips": 0,
+      "joint_stops": {},
+      "final_stationary_ticks": 101,
+      "waist_adjustments": 4,
+      "waist_peak_rad_s": 4.09421799936912,
+      "groups_applied": 729,
+      "wrist_stops": {
+        "left_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "left_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        },
+        "right_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "right_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        }
+      },
+      "wrist_warnings": {
+        "left_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "left_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        }
+      },
+      "powered_authorization": false,
+      "delays_ms": [
+        15.449171,
+        13.838277,
+        13.383608,
+        13.416026,
+        13.352983,
+        13.395928,
+        13.354488,
+        12.835561,
+        12.84673,
+        12.38406,
+        12.369532,
+        12.358972,
+        12.352571,
+        11.8267,
+        12.312186,
+        12.376828,
+        12.341819,
+        12.359612,
+        11.81358,
+        11.800876,
+        12.347003,
+        12.360988,
+        12.341948,
+        12.389212,
+        12.366748,
+        12.345531,
+        12.413341,
+        12.326427,
+        12.400701,
+        12.321562,
+        12.349531,
+        12.341819,
+        12.359228,
+        12.31801,
+        12.417821,
+        12.359996,
+        12.382076,
+        12.313562,
+        12.343068,
+        12.35734,
+        12.372156,
+        12.354267,
+        12.377052,
+        12.340348,
+        12.374076,
+        12.371549,
+        12.351836,
+        12.858026,
+        12.311002,
+        12.79924,
+        11.809612,
+        12.360188,
+        12.381148,
+        12.380668,
+        12.85409,
+        12.391453,
+        12.311802,
+        11.845038,
+        12.329115,
+        12.332027,
+        12.363835,
+        12.351644,
+        12.361244,
+        12.356987,
+        12.380508,
+        12.353276,
+        12.396989,
+        11.765355,
+        12.392221,
+        12.34582,
+        12.390813,
+        12.330171,
+        12.367548,
+        12.341916,
+        12.36918,
+        12.361436,
+        12.389564,
+        12.349595,
+        12.372349,
+        12.346844,
+        12.358267,
+        12.349915,
+        12.383036,
+        12.377276,
+        12.375101,
+        12.836937,
+        12.37638,
+        12.37286,
+        12.37686,
+        12.375196,
+        12.357916,
+        12.359355,
+        12.355611,
+        12.405277,
+        11.779723,
+        12.38806,
+        12.335323,
+        12.401981,
+        12.348987,
+        12.834729,
+        12.351259,
+        12.396893,
+        11.774924,
+        12.404733,
+        12.329851,
+        12.375356,
+        12.346396,
+        12.388413,
+        12.334011,
+        12.367484,
+        12.354811,
+        12.378876,
+        12.356188,
+        12.381053,
+        11.855374,
+        11.806028,
+        12.386108,
+        12.343163,
+        11.854254,
+        11.815437,
+        12.393277,
+        12.325019,
+        12.373532,
+        12.305402,
+        12.379901,
+        12.346875,
+        12.381181,
+        12.324027,
+        12.386845,
+        12.329915,
+        12.367932,
+        12.348443,
+        12.37846,
+        12.375836,
+        12.320795,
+        12.354811,
+        12.349788,
+        12.370332,
+        12.331995,
+        12.402813,
+        12.340667,
+        12.411902,
+        12.361052,
+        12.367836,
+        12.29817,
+        12.376572,
+        12.312411,
+        12.366556,
+        12.79348,
+        13.424634,
+        12.319226,
+        12.36246,
+        12.297339,
+        12.373948,
+        12.353179,
+        12.332603,
+        12.370876,
+        12.339451,
+        12.376892,
+        11.814028,
+        12.401309,
+        12.80404,
+        12.865898,
+        12.809577,
+        12.828905,
+        12.79908,
+        12.816265,
+        12.798281,
+        12.813257,
+        12.822185,
+        12.839881,
+        12.820361,
+        12.360188,
+        12.356732,
+        12.339228,
+        12.356572,
+        12.336923,
+        12.828074,
+        12.361564,
+        12.334779,
+        12.335579,
+        12.348892,
+        12.378236,
+        12.347579,
+        12.36086,
+        12.354523,
+        12.332891,
+        12.400573,
+        12.304122,
+        12.400925,
+        11.79662,
+        11.865102,
+        11.778347,
+        11.884718,
+        11.734602,
+        11.841517,
+        12.28809,
+        12.372028,
+        12.360539,
+        12.374908,
+        12.82769,
+        12.358556,
+        12.323803,
+        11.814412,
+        12.374108,
+        11.811564,
+        12.382781,
+        12.378812,
+        12.369084,
+        12.326779,
+        12.394045,
+        11.807213,
+        12.399325,
+        12.339804,
+        11.840205,
+        11.808877,
+        11.829773,
+        12.313466,
+        12.41123,
+        11.778956,
+        11.845518,
+        12.322171,
+        12.348028,
+        12.3423,
+        12.372604,
+        12.331451,
+        12.388125,
+        12.368828,
+        12.352891,
+        12.321915,
+        12.362172,
+        12.3655,
+        12.417501,
+        12.319483,
+        12.38102,
+        12.370524,
+        12.341851,
+        12.347163,
+        12.385756,
+        12.344444,
+        12.370781,
+        12.352796,
+        12.347516,
+        12.358972,
+        12.337691,
+        12.372924,
+        12.360956,
+        12.401853,
+        12.374141,
+        12.387293,
+        12.804328,
+        12.816809,
+        13.3718,
+        12.840554,
+        12.828522,
+        12.826697,
+        12.837641,
+        12.822153,
+        12.825705,
+        12.84961,
+        12.365756,
+        12.353436,
+        12.388413,
+        12.317339,
+        12.374908,
+        12.36278,
+        12.374876,
+        12.327419,
+        12.343771,
+        12.369436,
+        12.319131,
+        12.387741,
+        12.337307,
+        11.853645,
+        12.347291,
+        12.346876,
+        12.324315,
+        12.394365,
+        11.828205,
+        12.393469,
+        12.28617,
+        12.349788,
+        12.352188,
+        12.810504,
+        12.821161,
+        11.841806,
+        12.334523,
+        12.390109,
+        12.822025,
+        12.366205,
+        12.35798,
+        12.385853,
+        12.821865,
+        12.382524,
+        12.347324,
+        12.381693,
+        12.340539,
+        12.345948,
+        11.839182,
+        12.328315,
+        12.385532,
+        12.344348,
+        12.377788,
+        12.837706,
+        12.854602,
+        12.3383,
+        12.387837,
+        12.328443,
+        12.389053,
+        12.350876,
+        12.397053,
+        12.307675,
+        12.412542,
+        12.319675,
+        12.360796,
+        11.808909,
+        11.818829,
+        12.332347,
+        12.38134,
+        12.370204,
+        11.798892,
+        11.863854,
+        12.339867,
+        12.398301,
+        12.335964,
+        12.404094,
+        12.340219,
+        12.358268,
+        12.337211,
+        12.38006,
+        12.3591,
+        12.389181,
+        12.339867,
+        12.387741,
+        12.335068,
+        12.35414,
+        12.33718,
+        12.377341,
+        12.818441,
+        12.377244,
+        12.353308,
+        12.359804,
+        12.371773,
+        12.352444,
+        12.391645,
+        12.321627,
+        12.420606,
+        12.333692,
+        12.352348,
+        12.359036,
+        12.386749,
+        12.337052,
+        12.3735,
+        12.341211,
+        12.84433,
+        12.375868,
+        12.372093,
+        12.348892,
+        12.390045,
+        12.344315,
+        12.385725,
+        12.337212,
+        12.390557,
+        12.811369,
+        12.371645,
+        12.332891,
+        12.380316,
+        12.331836,
+        12.375581,
+        12.329787,
+        12.362236,
+        12.359868,
+        12.33814,
+        12.362748,
+        12.332252,
+        11.836206,
+        12.34854,
+        12.351996,
+        12.343996,
+        12.372988,
+        12.350748,
+        12.379453,
+        12.822633,
+        12.366109,
+        12.331548,
+        12.387324,
+        12.327579,
+        12.364221,
+        12.816969,
+        12.333724,
+        12.375421,
+        12.331835,
+        12.340316,
+        12.328859,
+        12.353884,
+        12.301754,
+        12.822057,
+        12.300283,
+        11.853582,
+        12.307643,
+        16.810518,
+        12.389499,
+        12.833639,
+        12.35977,
+        12.845063,
+        12.857032,
+        12.865992,
+        12.827015,
+        12.865352,
+        12.801062,
+        12.835336,
+        12.819303,
+        12.887465,
+        12.331385,
+        13.481401,
+        13.39103,
+        12.856328,
+        13.41564,
+        13.35679,
+        13.382647,
+        12.872393,
+        12.832552,
+        12.866376,
+        12.826983,
+        12.85124,
+        12.809991,
+        12.86772,
+        12.778982,
+        12.832295,
+        12.859432,
+        12.821479,
+        12.79895,
+        13.322709,
+        13.401623,
+        12.863913,
+        12.819719,
+        12.872073,
+        12.815911,
+        12.866921,
+        12.811846,
+        12.84324,
+        12.812711,
+        12.852904,
+        12.813767,
+        12.851624,
+        12.805799,
+        12.820871,
+        12.793542,
+        12.41382,
+        12.346202,
+        11.865036,
+        12.329465,
+        11.849132,
+        12.35273,
+        13.360886,
+        12.819303,
+        12.851208,
+        12.826375,
+        12.870152,
+        12.807463,
+        12.866184,
+        12.828647,
+        12.861096,
+        13.409432,
+        12.885737,
+        12.83172,
+        12.86212,
+        12.819079,
+        12.839912,
+        12.798438,
+        12.433436,
+        11.817451,
+        12.367162,
+        12.398651,
+        12.824264,
+        12.346682,
+        12.398812,
+        12.800647,
+        12.882217,
+        12.804519,
+        12.84196,
+        12.808071,
+        13.337685,
+        13.788034,
+        13.366902,
+        12.84452,
+        12.784518,
+        12.853384,
+        12.814759,
+        12.342874,
+        12.861896,
+        12.84612,
+        12.86004,
+        12.790118,
+        12.844071,
+        12.795303,
+        12.859977,
+        12.816295,
+        12.43126,
+        12.328473,
+        12.857704,
+        12.802119,
+        12.84628,
+        12.336058,
+        12.420028,
+        12.822567,
+        13.394007,
+        13.374519,
+        13.453817,
+        13.388055,
+        12.814855,
+        13.393175,
+        12.838984,
+        12.826599,
+        12.871944,
+        13.405623,
+        12.85188,
+        12.822311,
+        12.407003,
+        12.331226,
+        12.866888,
+        12.795654,
+        12.836808,
+        12.805671,
+        12.836647,
+        12.822215,
+        12.871305,
+        12.822024,
+        12.866153,
+        12.815399,
+        12.866728,
+        12.815271,
+        12.869705,
+        12.814311,
+        13.388759,
+        12.813319,
+        12.853544,
+        12.816679,
+        12.808455,
+        12.752486,
+        12.869128,
+        12.339322,
+        12.861673,
+        12.816839,
+        12.847144,
+        12.812487,
+        12.861064,
+        12.780582,
+        12.865065,
+        12.783175,
+        12.870569,
+        12.806759,
+        12.782951,
+        12.77879,
+        12.827911,
+        12.78199,
+        12.41382,
+        12.802599,
+        12.84468,
+        12.830663,
+        12.826439,
+        12.76359,
+        12.874088,
+        12.764582,
+        12.870057,
+        12.822535,
+        12.805606,
+        12.824616,
+        12.844392,
+        12.799462,
+        12.893417,
+        12.335162,
+        11.817867,
+        12.813735,
+        12.84516,
+        12.785606,
+        12.425148,
+        11.820075,
+        12.847848,
+        12.34489,
+        12.830247,
+        12.85332,
+        12.799719,
+        12.873065,
+        12.786567,
+        12.92865,
+        13.415032,
+        12.827111,
+        12.786439,
+        12.844264,
+        12.793382,
+        12.864713,
+        12.810599,
+        13.339126,
+        12.784422,
+        12.851336,
+        12.812967,
+        12.851976,
+        12.833415,
+        12.886985,
+        12.83972,
+        12.853705,
+        12.812295,
+        12.83316,
+        12.782791,
+        12.85284,
+        12.80743,
+        12.872297,
+        12.809671,
+        12.852872,
+        12.828967,
+        12.888521,
+        12.810087,
+        12.851432,
+        12.810375,
+        12.808135,
+        12.804102,
+        12.870409,
+        12.809671,
+        12.823944,
+        12.847496,
+        12.895081,
+        12.826664,
+        12.842856,
+        12.802598,
+        12.839368,
+        12.842728,
+        12.872297,
+        12.794343,
+        12.86388,
+        12.786086,
+        12.872488,
+        12.815911,
+        12.839944,
+        12.828807,
+        12.869833,
+        12.85956,
+        12.860009,
+        12.345562,
+        12.867144,
+        12.809255,
+        12.852616,
+        12.809063,
+        12.851624,
+        12.791111,
+        12.866312,
+        12.78679,
+        12.386619,
+        12.411612,
+        12.840712,
+        12.840456,
+        12.814311,
+        12.812839,
+        12.867496,
+        12.35913,
+        12.876937,
+        12.78295,
+        12.869897,
+        12.778918,
+        12.845352,
+        12.780326,
+        12.882217,
+        12.77927,
+        12.869545,
+        12.824519,
+        12.852969,
+        12.815239,
+        12.854888,
+        12.809383,
+        12.847912,
+        12.323866,
+        12.425596,
+        12.324089,
+        12.411356,
+        12.816647,
+        12.884841,
+        12.807399,
+        11.857324,
+        12.809095,
+        12.807494,
+        12.825607,
+        13.352599,
+        13.399832,
+        13.50617,
+        13.415736,
+        13.406296,
+        13.400471,
+        12.838247,
+        13.83914,
+        12.853673,
+        12.817607,
+        12.882217,
+        12.819175,
+        12.844424,
+        12.830951,
+        12.865065,
+        12.841224,
+        12.83556,
+        12.843464,
+        12.847848,
+        12.75623,
+        12.866729,
+        12.792615,
+        12.858344,
+        12.805287,
+        12.862569,
+        12.814951,
+        12.854632,
+        12.805222,
+        12.864456,
+        12.81652,
+        12.860488,
+        12.82404,
+        12.85844,
+        12.800839,
+        12.84148,
+        12.794535,
+        12.869449,
+        12.803719,
+        12.851944,
+        12.796614,
+        12.863784,
+        12.79831,
+        12.841064,
+        12.809511,
+        12.848232,
+        12.808903,
+        12.854921,
+        12.807783,
+        12.845736,
+        12.816615,
+        12.868201,
+        12.823272,
+        12.876585,
+        12.825704,
+        12.84372,
+        12.830056,
+        12.872137,
+        12.790567,
+        13.393847,
+        13.370967,
+        13.406648,
+        13.341686,
+        13.556252,
+        13.405464,
+        13.358007,
+        13.405208,
+        12.869353,
+        12.824968,
+        12.85156,
+        12.332634,
+        12.867177,
+        12.814503,
+        12.858793,
+        12.81364,
+        12.85268,
+        12.820327,
+        12.844296,
+        12.807367,
+        12.863144,
+        12.818536,
+        12.82852,
+        12.820935,
+        12.836008,
+        12.328761,
+        12.872233,
+        12.756486,
+        12.866089,
+        12.802183,
+        12.855976,
+        12.786407,
+        12.805159,
+        12.805127,
+        12.376603,
+        12.777734,
+        12.856936,
+        12.82724,
+        12.373147,
+        12.320537,
+        12.85284,
+        12.797382,
+        12.825319,
+        12.811399,
+        12.876041,
+        12.819975,
+        12.824679,
+        12.82244,
+        12.84788,
+        12.796839,
+        12.859144,
+        13.439129,
+        12.869321,
+        12.797767,
+        12.83684,
+        12.792998,
+        12.868008,
+        12.786918,
+        12.866985,
+        12.821256,
+        12.841704
+      ],
+      "extra_pd_saturations": 8,
+      "time_s": 14.58,
+      "last": {
+        "fastest": "right_hip_pitch_motor",
+        "speed_ratio": 0.0005269298479787845,
+        "speed_rad_s": -0.004900447586202696,
+        "speed_limit_rad_s": 9.3,
+        "closest": "right_shoulder_roll_motor",
+        "hard_margin_rad": 0.25082749626984757,
+        "angle_rad": -0.07582749626984757,
+        "limits_rad": [
+          -2.792,
+          0.175
+        ]
+      },
+      "reason": "Stable handoff",
+      "timing": "last_receipt"
+    },
+    {
+      "model": "encoded",
+      "delay_ms": 0,
+      "events": [
+        [
+          0,
+          "RISE"
+        ],
+        [
+          481,
+          "TRANSFER"
+        ],
+        [
+          631,
+          "VELOCITY"
+        ]
+      ],
+      "passed": true,
+      "peak_speed_ratio": 0.8578459179915702,
+      "min_feedback_margin_rad": 0.10263094969657627,
+      "saturations": 120,
+      "steps": 7310,
+      "first_upright_tick": 282,
+      "near_limit": [
+        {
+          "step": 6750,
+          "wrist_motor_rad": -0.0032012438107202165,
+          "wrist_motor_rad_s": 0.0001670143135596157,
+          "target_motor_rad": -0.004847971256822348,
+          "decoded_joint_nm": 0.026943506488820428,
+          "actuator_joint_nm": 0.026943506488820428,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6800,
+          "wrist_motor_rad": -0.003195018507175277,
+          "wrist_motor_rad_s": -8.400248899393131e-05,
+          "target_motor_rad": -0.004925447516143322,
+          "decoded_joint_nm": 0.0268797202696136,
+          "actuator_joint_nm": 0.0268797202696136,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6850,
+          "wrist_motor_rad": -0.003201198045320296,
+          "wrist_motor_rad_s": 3.201220722538954e-05,
+          "target_motor_rad": -0.004892402794212103,
+          "decoded_joint_nm": 0.02687654047935603,
+          "actuator_joint_nm": 0.02687654047935603,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6900,
+          "wrist_motor_rad": -0.0032060921513198037,
+          "wrist_motor_rad_s": -0.00013096354477974164,
+          "target_motor_rad": -0.004802466370165348,
+          "decoded_joint_nm": 0.02674674885400058,
+          "actuator_joint_nm": 0.02674674885400058,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6950,
+          "wrist_motor_rad": -0.0030420742703360336,
+          "wrist_motor_rad_s": -0.0019619272195006607,
+          "target_motor_rad": -0.004837400279939175,
+          "decoded_joint_nm": 0.027454539687953795,
+          "actuator_joint_nm": 0.027454539687953795,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7000,
+          "wrist_motor_rad": -0.0031881703862938317,
+          "wrist_motor_rad_s": -0.0003113845846888916,
+          "target_motor_rad": -0.004867082927376032,
+          "decoded_joint_nm": 0.02683389670673261,
+          "actuator_joint_nm": 0.02683389670673261,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7050,
+          "wrist_motor_rad": -0.0031996959482652847,
+          "wrist_motor_rad_s": -0.0001465403308256068,
+          "target_motor_rad": -0.004773424006998539,
+          "decoded_joint_nm": 0.023009473472711695,
+          "actuator_joint_nm": 0.023009473472711695,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7100,
+          "wrist_motor_rad": -0.0028573438410459135,
+          "wrist_motor_rad_s": 0.0012076245392384486,
+          "target_motor_rad": -0.004760446958243847,
+          "decoded_joint_nm": 0.027071629150774094,
+          "actuator_joint_nm": 0.027071629150774094,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7150,
+          "wrist_motor_rad": -0.0028150120525361174,
+          "wrist_motor_rad_s": 1.730269534839017e-05,
+          "target_motor_rad": -0.004820660687983036,
+          "decoded_joint_nm": 0.03068861661024022,
+          "actuator_joint_nm": 0.03068861661024022,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7200,
+          "wrist_motor_rad": -0.003164239444474277,
+          "wrist_motor_rad_s": -0.0011256544860909297,
+          "target_motor_rad": -0.0047957031056284904,
+          "decoded_joint_nm": 0.026663938512672732,
+          "actuator_joint_nm": 0.026663938512672732,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7250,
+          "wrist_motor_rad": -0.002878136288811674,
+          "wrist_motor_rad_s": 0.001521597236337737,
+          "target_motor_rad": -0.004728243686258793,
+          "decoded_joint_nm": 0.027022784225512735,
+          "actuator_joint_nm": 0.027022784225512735,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7300,
+          "wrist_motor_rad": -0.00282046824597266,
+          "wrist_motor_rad_s": 0.0001995434742975393,
+          "target_motor_rad": -0.004690223839133978,
+          "decoded_joint_nm": 0.026932907739946894,
+          "actuator_joint_nm": 0.026932907739946894,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        }
+      ],
+      "wrist_effort_clips": 0,
+      "joint_stops": {
+        "head_roll_joint": {
+          "first_step": 681,
+          "active_steps": 20,
+          "peak_simulated_nm": 0.7647365167521183,
+          "absolute_impulse_nms": 0.005465699894765403
+        }
+      },
+      "final_stationary_ticks": 101,
+      "waist_adjustments": 0,
+      "waist_peak_rad_s": 1.9948260204271584,
+      "groups_applied": 731,
+      "wrist_stops": {
+        "left_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "left_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        },
+        "right_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "right_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        }
+      },
+      "wrist_warnings": {
+        "left_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "left_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        }
+      },
+      "time_s": 14.620000000000001,
+      "last": {
+        "fastest": "right_knee_motor",
+        "speed_ratio": 0.0006325718136353181,
+        "speed_rad_s": 0.005882917866808459,
+        "speed_limit_rad_s": 9.3,
+        "closest": "right_shoulder_roll_motor",
+        "hard_margin_rad": 0.25154031168415886,
+        "angle_rad": -0.07654031168415885,
+        "limits_rad": [
+          -2.792,
+          0.175
+        ]
+      },
+      "reason": "Stable handoff",
+      "timing": "fixed"
+    },
+    {
+      "model": "encoded",
+      "delay_ms": 6,
+      "events": [
+        [
+          0,
+          "RISE"
+        ],
+        [
+          478,
+          "TRANSFER"
+        ],
+        [
+          628,
+          "VELOCITY"
+        ]
+      ],
+      "passed": true,
+      "peak_speed_ratio": 0.8728148949298377,
+      "min_feedback_margin_rad": 0.09737315135936342,
+      "saturations": 90,
+      "steps": 7280,
+      "first_upright_tick": 279,
+      "near_limit": [
+        {
+          "step": 6700,
+          "wrist_motor_rad": 0.0019382465046962473,
+          "wrist_motor_rad_s": 0.005064937860364644,
+          "target_motor_rad": 0.0001926850527524948,
+          "decoded_joint_nm": 0.027121022989696573,
+          "actuator_joint_nm": 0.027121022989696573,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6750,
+          "wrist_motor_rad": 0.0018023780497972903,
+          "wrist_motor_rad_s": -0.0009338200832860787,
+          "target_motor_rad": 0.0001765453489497304,
+          "decoded_joint_nm": 0.02657430796269993,
+          "actuator_joint_nm": 0.02657430796269993,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6800,
+          "wrist_motor_rad": 0.0017743074033202276,
+          "wrist_motor_rad_s": -7.407066949609207e-05,
+          "target_motor_rad": 0.00013845274224877357,
+          "decoded_joint_nm": 0.026726036013708352,
+          "actuator_joint_nm": 0.026726036013708352,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6850,
+          "wrist_motor_rad": 0.001769568317050591,
+          "wrist_motor_rad_s": -9.949612965598042e-06,
+          "target_motor_rad": 0.0001462270738556981,
+          "decoded_joint_nm": 0.02671118731204402,
+          "actuator_joint_nm": 0.02671118731204402,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6900,
+          "wrist_motor_rad": 0.0017741373413198232,
+          "wrist_motor_rad_s": 2.080558645717887e-05,
+          "target_motor_rad": 0.00010483409278094769,
+          "decoded_joint_nm": 0.02677173428780067,
+          "actuator_joint_nm": 0.02677173428780067,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6950,
+          "wrist_motor_rad": 0.001772733833572774,
+          "wrist_motor_rad_s": 8.849780982698519e-05,
+          "target_motor_rad": 8.819310460239649e-05,
+          "decoded_joint_nm": 0.02679165822749194,
+          "actuator_joint_nm": 0.02679165822749194,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7000,
+          "wrist_motor_rad": 0.0017715817394881013,
+          "wrist_motor_rad_s": -3.751905262433114e-06,
+          "target_motor_rad": 7.697194814682007e-05,
+          "decoded_joint_nm": 0.026734195351353456,
+          "actuator_joint_nm": 0.026734195351353456,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7050,
+          "wrist_motor_rad": 0.00177311048578104,
+          "wrist_motor_rad_s": 1.598852754208761e-05,
+          "target_motor_rad": 8.695712313055992e-05,
+          "decoded_joint_nm": 0.026759172985040696,
+          "actuator_joint_nm": 0.026759172985040696,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7100,
+          "wrist_motor_rad": 0.001773031815462913,
+          "wrist_motor_rad_s": 2.7916049747752137e-05,
+          "target_motor_rad": 9.143154602497816e-05,
+          "decoded_joint_nm": 0.026764351406292575,
+          "actuator_joint_nm": 0.026764351406292575,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7150,
+          "wrist_motor_rad": 0.0017708482896895644,
+          "wrist_motor_rad_s": 1.0895583698114172e-05,
+          "target_motor_rad": 5.8162608183920383e-05,
+          "decoded_joint_nm": 0.02673425625442637,
+          "actuator_joint_nm": 0.02673425625442637,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7200,
+          "wrist_motor_rad": 0.0017731567181791894,
+          "wrist_motor_rad_s": 5.940296365980179e-05,
+          "target_motor_rad": 4.134478513151407e-05,
+          "decoded_joint_nm": 0.026781310942057983,
+          "actuator_joint_nm": 0.026781310942057983,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7250,
+          "wrist_motor_rad": 0.001771154483055959,
+          "wrist_motor_rad_s": 4.557669583241618e-06,
+          "target_motor_rad": 3.299512900412083e-05,
+          "decoded_joint_nm": 0.026734119452710634,
+          "actuator_joint_nm": 0.026734119452710634,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        }
+      ],
+      "wrist_effort_clips": 0,
+      "joint_stops": {},
+      "final_stationary_ticks": 101,
+      "waist_adjustments": 1,
+      "waist_peak_rad_s": 3.930325055062293,
+      "groups_applied": 728,
+      "wrist_stops": {
+        "left_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "left_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        },
+        "right_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "right_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        }
+      },
+      "wrist_warnings": {
+        "left_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "left_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        }
+      },
+      "time_s": 14.56,
+      "last": {
+        "fastest": "right_hip_pitch_motor",
+        "speed_ratio": 0.0006595151180344537,
+        "speed_rad_s": -0.00613349059772042,
+        "speed_limit_rad_s": 9.3,
+        "closest": "right_shoulder_roll_motor",
+        "hard_margin_rad": 0.251264982808911,
+        "angle_rad": -0.07626498280891103,
+        "limits_rad": [
+          -2.792,
+          0.175
+        ]
+      },
+      "reason": "Stable handoff",
+      "timing": "fixed"
+    },
+    {
+      "model": "encoded",
+      "delay_ms": 12,
+      "events": [
+        [
+          0,
+          "RISE"
+        ],
+        [
+          479,
+          "TRANSFER"
+        ],
+        [
+          629,
+          "VELOCITY"
+        ]
+      ],
+      "passed": true,
+      "peak_speed_ratio": 0.8201873047446526,
+      "min_feedback_margin_rad": 0.10130968172310595,
+      "saturations": 65,
+      "steps": 7290,
+      "first_upright_tick": 278,
+      "near_limit": [
+        {
+          "step": 6700,
+          "wrist_motor_rad": -0.0008950428259444119,
+          "wrist_motor_rad_s": 0.00015665309186950287,
+          "target_motor_rad": -0.0026650680229067802,
+          "decoded_joint_nm": 0.026990379477685487,
+          "actuator_joint_nm": 0.026990379477685487,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6750,
+          "wrist_motor_rad": -0.0009070443622406551,
+          "wrist_motor_rad_s": 5.784762424819279e-05,
+          "target_motor_rad": -0.0026220418512821198,
+          "decoded_joint_nm": 0.02682234055185315,
+          "actuator_joint_nm": 0.02682234055185315,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6800,
+          "wrist_motor_rad": -0.0009057409274783857,
+          "wrist_motor_rad_s": 3.3325560486383376e-05,
+          "target_motor_rad": -0.002624258864670992,
+          "decoded_joint_nm": 0.026822985603740572,
+          "actuator_joint_nm": 0.026822985603740572,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6850,
+          "wrist_motor_rad": -0.0009017185668100769,
+          "wrist_motor_rad_s": 4.471940625863893e-05,
+          "target_motor_rad": -0.0026184367015957832,
+          "decoded_joint_nm": 0.026868457159704137,
+          "actuator_joint_nm": 0.026868457159704137,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6900,
+          "wrist_motor_rad": -0.000904727026166821,
+          "wrist_motor_rad_s": 6.0859914911710345e-05,
+          "target_motor_rad": -0.0026012849994003773,
+          "decoded_joint_nm": 0.026846763566602153,
+          "actuator_joint_nm": 0.026846763566602153,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 6950,
+          "wrist_motor_rad": -0.0009037898681329212,
+          "wrist_motor_rad_s": -7.349956347693611e-05,
+          "target_motor_rad": -0.0026130410842597485,
+          "decoded_joint_nm": 0.026788934449891083,
+          "actuator_joint_nm": 0.026788934449891083,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7000,
+          "wrist_motor_rad": -0.0009043417235177613,
+          "wrist_motor_rad_s": 8.8126577402102e-05,
+          "target_motor_rad": -0.0026130559854209423,
+          "decoded_joint_nm": 0.026864190937073405,
+          "actuator_joint_nm": 0.026864190937073405,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7050,
+          "wrist_motor_rad": -0.0009018292660383114,
+          "wrist_motor_rad_s": 1.7860467901972825e-05,
+          "target_motor_rad": -0.002593205776065588,
+          "decoded_joint_nm": 0.026853949260392074,
+          "actuator_joint_nm": 0.026853949260392074,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7100,
+          "wrist_motor_rad": -0.0009032973500489669,
+          "wrist_motor_rad_s": -3.6753154747018136e-05,
+          "target_motor_rad": -0.002574695274233818,
+          "decoded_joint_nm": 0.026812156278524252,
+          "actuator_joint_nm": 0.026812156278524252,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7150,
+          "wrist_motor_rad": -0.0009035593107293563,
+          "wrist_motor_rad_s": 6.17784593395796e-05,
+          "target_motor_rad": -0.002564650494605303,
+          "decoded_joint_nm": 0.026858771112041057,
+          "actuator_joint_nm": 0.026858771112041057,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7200,
+          "wrist_motor_rad": -0.0009023547571859064,
+          "wrist_motor_rad_s": -1.7742155558888423e-05,
+          "target_motor_rad": -0.0025651524774730206,
+          "decoded_joint_nm": 0.02683097251888901,
+          "actuator_joint_nm": 0.02683097251888901,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        },
+        {
+          "step": 7250,
+          "wrist_motor_rad": -0.0009029186605367854,
+          "wrist_motor_rad_s": 6.978821902602953e-05,
+          "target_motor_rad": -0.002540512941777706,
+          "decoded_joint_nm": 0.026869107202726752,
+          "actuator_joint_nm": 0.026869107202726752,
+          "joint_stop_nm": 0.0,
+          "contact_nm": 0.0,
+          "contact_pairs": [
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/left_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ],
+            [
+              "terrain",
+              "robot/right_ankle_roll_link"
+            ]
+          ]
+        }
+      ],
+      "wrist_effort_clips": 0,
+      "joint_stops": {
+        "left_ankle_pitch_joint": {
+          "first_step": 2845,
+          "active_steps": 24,
+          "peak_simulated_nm": 0.9065209197627448,
+          "absolute_impulse_nms": 0.007007873779906578
+        }
+      },
+      "final_stationary_ticks": 101,
+      "waist_adjustments": 5,
+      "waist_peak_rad_s": 4.557882153499592,
+      "groups_applied": 729,
+      "wrist_stops": {
+        "left_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "left_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        },
+        "right_wrist_pitch_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.785,
+            0.785
+          ]
+        },
+        "right_wrist_roll_joint": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "range_rad": [
+            -0.75,
+            0.75
+          ]
+        }
+      },
+      "wrist_warnings": {
+        "left_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "left_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_pitch_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        },
+        "right_wrist_roll_motor": {
+          "samples": 0,
+          "episodes": 0,
+          "peak_excess_rad": 0.0,
+          "first_sample": null,
+          "last_sample": null,
+          "active": false,
+          "phase_samples": {}
+        }
+      },
+      "time_s": 14.58,
+      "last": {
+        "fastest": "left_knee_motor",
+        "speed_ratio": 0.0006304504345927847,
+        "speed_rad_s": -0.0058631890417128974,
+        "speed_limit_rad_s": 9.3,
+        "closest": "right_shoulder_roll_motor",
+        "hard_margin_rad": 0.25110143902828075,
+        "angle_rad": -0.07610143902828075,
+        "limits_rad": [
+          -2.792,
+          0.175
+        ]
+      },
+      "reason": "Stable handoff",
+      "timing": "fixed"
+    }
+  ],
+  "parallel": true,
+  "model_wall_s": 11.94089973500013,
+  "wrist_stop_time_constant_ms": 10,
+  "traces": [
+    {
+      "source": "rehearsal",
+      "sha256": "935d57b346b62c83c5a24bd56c596d24e87be74df47c62e8a41dd2c5a640c1ff",
+      "first_send_ns": [
+        14407638,
+        12933452,
+        12380892,
+        12402205,
+        12351419,
+        12400700,
+        12338075,
+        11842829,
+        11883887,
+        11406273,
+        11365728,
+        11342815,
+        11358911,
+        10841457,
+        11314846,
+        11340703,
+        11343583,
+        11332511,
+        10903634,
+        10840752,
+        11398849,
+        11336639,
+        11397345,
+        11356543,
+        11362047,
+        11354368,
+        11440194,
+        11331295,
+        11427873,
+        11332446,
+        11327518,
+        11347583,
+        11330111,
+        11320798,
+        11433218,
+        11373888,
+        11390752,
+        11328766,
+        11324095,
+        11414433,
+        11350592,
+        11411489,
+        11350239,
+        11406305,
+        11351871,
+        11383073,
+        11361280,
+        11914159,
+        11320094,
+        11409345,
+        10843313,
+        11418945,
+        11348799,
+        11410689,
+        11862286,
+        11404513,
+        11318814,
+        10855986,
+        11335743,
+        11309598,
+        11410465,
+        11315967,
+        11413793,
+        11358047,
+        11433346,
+        11357824,
+        11412257,
+        10798064,
+        11413154,
+        11347584,
+        11412641,
+        11337279,
+        11389696,
+        11344224,
+        11334270,
+        11364256,
+        11354527,
+        11405441,
+        11349504,
+        11397217,
+        11331518,
+        11346815,
+        11350815,
+        11429441,
+        11350656,
+        11869166,
+        11354207,
+        11372384,
+        11352319,
+        11424641,
+        11332799,
+        11424289,
+        11355487,
+        11422178,
+        10813136,
+        11392768,
+        11350112,
+        11411073,
+        11314942,
+        11911823,
+        11350911,
+        11421249,
+        10810961,
+        11417953,
+        11338367,
+        11397665,
+        11347616,
+        11411169,
+        11341664,
+        11342911,
+        11412001,
+        11346527,
+        11408993,
+        11353376,
+        10908307,
+        10848113,
+        11402529,
+        11346207,
+        10912947,
+        10848146,
+        11402721,
+        11330047,
+        11389025,
+        11306846,
+        11348000,
+        11343807,
+        11403777,
+        11329631,
+        11402305,
+        11336415,
+        11333343,
+        11404705,
+        11347935,
+        11428194,
+        11334207,
+        11396993,
+        11347584,
+        11387392,
+        11347520,
+        11414369,
+        11354336,
+        11425890,
+        11360095,
+        11388129,
+        11312478,
+        11352415,
+        11326495,
+        11389921,
+        11829037,
+        12406782,
+        11336831,
+        11333951,
+        11358400,
+        11351040,
+        11415809,
+        11346463,
+        11413409,
+        11352479,
+        11400161,
+        10850705,
+        11412642,
+        11837357,
+        11912623,
+        11847246,
+        11881422,
+        11835405,
+        11859598,
+        11835438,
+        11870542,
+        11857229,
+        11846445,
+        11855982,
+        11328351,
+        11405473,
+        11314655,
+        11405122,
+        11312606,
+        11851182,
+        11377953,
+        11336639,
+        11310558,
+        11354144,
+        11339135,
+        11403969,
+        11332927,
+        11402657,
+        11307294,
+        11426306,
+        11304478,
+        11423298,
+        10824817,
+        10924020,
+        10822832,
+        10941012,
+        10770831,
+        10899923,
+        11293502,
+        11398273,
+        11359647,
+        11352639,
+        11871759,
+        11335391,
+        11337311,
+        10827216,
+        11433378,
+        10849521,
+        11429474,
+        11348095,
+        11397537,
+        11343199,
+        11412097,
+        10845361,
+        11411809,
+        11344768,
+        10852658,
+        10893971,
+        10849746,
+        11323135,
+        11429218,
+        10813457,
+        10892243,
+        11337248,
+        11370752,
+        11342336,
+        11380448,
+        11339967,
+        11407906,
+        11376352,
+        11315902,
+        11328511,
+        11339584,
+        11375905,
+        11425505,
+        11325727,
+        11397441,
+        11376896,
+        11316606,
+        11401953,
+        11357887,
+        11399041,
+        11338624,
+        11397921,
+        11357728,
+        11383680,
+        11337919,
+        11395617,
+        11364800,
+        11426850,
+        11375648,
+        11414721,
+        11832685,
+        11860398,
+        12371356,
+        11853806,
+        11913168,
+        11832621,
+        11912943,
+        11829485,
+        11909231,
+        11859758,
+        11387520,
+        11367872,
+        11407522,
+        11327839,
+        11344671,
+        11412129,
+        11343775,
+        11382016,
+        11355456,
+        11415969,
+        11323103,
+        11411298,
+        11343071,
+        10908723,
+        11358175,
+        11374144,
+        11320607,
+        11410018,
+        10916916,
+        11360191,
+        11287838,
+        11317247,
+        11409826,
+        11817708,
+        11855246,
+        10845970,
+        11336607,
+        11362496,
+        11856045,
+        11329504,
+        11409441,
+        11352608,
+        11857966,
+        11350655,
+        11408961,
+        11352096,
+        11395968,
+        11350592,
+        10919796,
+        11336064,
+        11390272,
+        11348416,
+        11404705,
+        11840366,
+        11929936,
+        11353632,
+        11409697,
+        11345375,
+        11415170,
+        11347296,
+        11412385,
+        11316799,
+        11424866,
+        11333407,
+        11340320,
+        10897555,
+        10850994,
+        11394657,
+        11347903,
+        11420129,
+        10832881,
+        10915444,
+        11352927,
+        11407777,
+        11343616,
+        11412418,
+        11343903,
+        11384000,
+        11339519,
+        11351007,
+        11369217,
+        11406369,
+        11346207,
+        11409921,
+        11339072,
+        11374113,
+        11333919,
+        11347904,
+        11855790,
+        11349055,
+        11406529,
+        11321215,
+        11384065,
+        11349599,
+        11406369,
+        11322655,
+        11423746,
+        11336704,
+        11321855,
+        11364288,
+        11349216,
+        11342208,
+        11344511,
+        11401153,
+        11899760,
+        11373632,
+        11333087,
+        11395329,
+        11349792,
+        11399009,
+        11348864,
+        11398049,
+        11347679,
+        11891183,
+        11348480,
+        11397825,
+        11349855,
+        11394465,
+        11347872,
+        11393185,
+        11334272,
+        11392192,
+        11349504,
+        11388737,
+        11344256,
+        10861938,
+        11351424,
+        11331967,
+        11357216,
+        11332255,
+        11414114,
+        11347744,
+        11860110,
+        11380865,
+        11345760,
+        11346975,
+        11340704,
+        11344192,
+        11881198,
+        11311039,
+        11383041,
+        11341344,
+        11372640,
+        11308926,
+        11409313,
+        11308350,
+        11909999,
+        11307103,
+        10903059,
+        11305535
+      ],
+      "last_receipt_ns": [
+        15449171,
+        13838277,
+        13383608,
+        13416026,
+        13352983,
+        13395928,
+        13354488,
+        12835561,
+        12846730,
+        12384060,
+        12369532,
+        12358972,
+        12352571,
+        11826700,
+        12312186,
+        12376828,
+        12341819,
+        12359612,
+        11813580,
+        11800876,
+        12347003,
+        12360988,
+        12341948,
+        12389212,
+        12366748,
+        12345531,
+        12413341,
+        12326427,
+        12400701,
+        12321562,
+        12349531,
+        12341819,
+        12359228,
+        12318010,
+        12417821,
+        12359996,
+        12382076,
+        12313562,
+        12343068,
+        12357340,
+        12372156,
+        12354267,
+        12377052,
+        12340348,
+        12374076,
+        12371549,
+        12351836,
+        12858026,
+        12311002,
+        12799240,
+        11809612,
+        12360188,
+        12381148,
+        12380668,
+        12854090,
+        12391453,
+        12311802,
+        11845038,
+        12329115,
+        12332027,
+        12363835,
+        12351644,
+        12361244,
+        12356987,
+        12380508,
+        12353276,
+        12396989,
+        11765355,
+        12392221,
+        12345820,
+        12390813,
+        12330171,
+        12367548,
+        12341916,
+        12369180,
+        12361436,
+        12389564,
+        12349595,
+        12372349,
+        12346844,
+        12358267,
+        12349915,
+        12383036,
+        12377276,
+        12375101,
+        12836937,
+        12376380,
+        12372860,
+        12376860,
+        12375196,
+        12357916,
+        12359355,
+        12355611,
+        12405277,
+        11779723,
+        12388060,
+        12335323,
+        12401981,
+        12348987,
+        12834729,
+        12351259,
+        12396893,
+        11774924,
+        12404733,
+        12329851,
+        12375356,
+        12346396,
+        12388413,
+        12334011,
+        12367484,
+        12354811,
+        12378876,
+        12356188,
+        12381053,
+        11855374,
+        11806028,
+        12386108,
+        12343163,
+        11854254,
+        11815437,
+        12393277,
+        12325019,
+        12373532,
+        12305402,
+        12379901,
+        12346875,
+        12381181,
+        12324027,
+        12386845,
+        12329915,
+        12367932,
+        12348443,
+        12378460,
+        12375836,
+        12320795,
+        12354811,
+        12349788,
+        12370332,
+        12331995,
+        12402813,
+        12340667,
+        12411902,
+        12361052,
+        12367836,
+        12298170,
+        12376572,
+        12312411,
+        12366556,
+        12793480,
+        13424634,
+        12319226,
+        12362460,
+        12297339,
+        12373948,
+        12353179,
+        12332603,
+        12370876,
+        12339451,
+        12376892,
+        11814028,
+        12401309,
+        12804040,
+        12865898,
+        12809577,
+        12828905,
+        12799080,
+        12816265,
+        12798281,
+        12813257,
+        12822185,
+        12839881,
+        12820361,
+        12360188,
+        12356732,
+        12339228,
+        12356572,
+        12336923,
+        12828074,
+        12361564,
+        12334779,
+        12335579,
+        12348892,
+        12378236,
+        12347579,
+        12360860,
+        12354523,
+        12332891,
+        12400573,
+        12304122,
+        12400925,
+        11796620,
+        11865102,
+        11778347,
+        11884718,
+        11734602,
+        11841517,
+        12288090,
+        12372028,
+        12360539,
+        12374908,
+        12827690,
+        12358556,
+        12323803,
+        11814412,
+        12374108,
+        11811564,
+        12382781,
+        12378812,
+        12369084,
+        12326779,
+        12394045,
+        11807213,
+        12399325,
+        12339804,
+        11840205,
+        11808877,
+        11829773,
+        12313466,
+        12411230,
+        11778956,
+        11845518,
+        12322171,
+        12348028,
+        12342300,
+        12372604,
+        12331451,
+        12388125,
+        12368828,
+        12352891,
+        12321915,
+        12362172,
+        12365500,
+        12417501,
+        12319483,
+        12381020,
+        12370524,
+        12341851,
+        12347163,
+        12385756,
+        12344444,
+        12370781,
+        12352796,
+        12347516,
+        12358972,
+        12337691,
+        12372924,
+        12360956,
+        12401853,
+        12374141,
+        12387293,
+        12804328,
+        12816809,
+        13371800,
+        12840554,
+        12828522,
+        12826697,
+        12837641,
+        12822153,
+        12825705,
+        12849610,
+        12365756,
+        12353436,
+        12388413,
+        12317339,
+        12374908,
+        12362780,
+        12374876,
+        12327419,
+        12343771,
+        12369436,
+        12319131,
+        12387741,
+        12337307,
+        11853645,
+        12347291,
+        12346876,
+        12324315,
+        12394365,
+        11828205,
+        12393469,
+        12286170,
+        12349788,
+        12352188,
+        12810504,
+        12821161,
+        11841806,
+        12334523,
+        12390109,
+        12822025,
+        12366205,
+        12357980,
+        12385853,
+        12821865,
+        12382524,
+        12347324,
+        12381693,
+        12340539,
+        12345948,
+        11839182,
+        12328315,
+        12385532,
+        12344348,
+        12377788,
+        12837706,
+        12854602,
+        12338300,
+        12387837,
+        12328443,
+        12389053,
+        12350876,
+        12397053,
+        12307675,
+        12412542,
+        12319675,
+        12360796,
+        11808909,
+        11818829,
+        12332347,
+        12381340,
+        12370204,
+        11798892,
+        11863854,
+        12339867,
+        12398301,
+        12335964,
+        12404094,
+        12340219,
+        12358268,
+        12337211,
+        12380060,
+        12359100,
+        12389181,
+        12339867,
+        12387741,
+        12335068,
+        12354140,
+        12337180,
+        12377341,
+        12818441,
+        12377244,
+        12353308,
+        12359804,
+        12371773,
+        12352444,
+        12391645,
+        12321627,
+        12420606,
+        12333692,
+        12352348,
+        12359036,
+        12386749,
+        12337052,
+        12373500,
+        12341211,
+        12844330,
+        12375868,
+        12372093,
+        12348892,
+        12390045,
+        12344315,
+        12385725,
+        12337212,
+        12390557,
+        12811369,
+        12371645,
+        12332891,
+        12380316,
+        12331836,
+        12375581,
+        12329787,
+        12362236,
+        12359868,
+        12338140,
+        12362748,
+        12332252,
+        11836206,
+        12348540,
+        12351996,
+        12343996,
+        12372988,
+        12350748,
+        12379453,
+        12822633,
+        12366109,
+        12331548,
+        12387324,
+        12327579,
+        12364221,
+        12816969,
+        12333724,
+        12375421,
+        12331835,
+        12340316,
+        12328859,
+        12353884,
+        12301754,
+        12822057,
+        12300283,
+        11853582,
+        12307643
+      ],
+      "driver_upper_ns": [
+        14667581,
+        13135571,
+        12519104,
+        12660260,
+        12498783,
+        12644643,
+        12484191,
+        11973713,
+        12020978,
+        11621863,
+        11492771,
+        11473827,
+        11492899,
+        10975220,
+        11449602,
+        11478275,
+        11481890,
+        11468611,
+        11112376,
+        10969844,
+        11602086,
+        11470082,
+        11599880,
+        11489251,
+        11567621,
+        11487267,
+        11647433,
+        11463555,
+        11633031,
+        11467650,
+        11458818,
+        11479427,
+        11466498,
+        11457922,
+        11635719,
+        11508356,
+        11592774,
+        11460962,
+        11460291,
+        11605479,
+        11488611,
+        11612134,
+        11490403,
+        11627335,
+        11491363,
+        11587878,
+        11506724,
+        12143382,
+        11461762,
+        11602982,
+        10973172,
+        11627111,
+        11481859,
+        11634375,
+        11999762,
+        11622343,
+        11447714,
+        10983765,
+        11459042,
+        11447906,
+        11611782,
+        11447426,
+        11622887,
+        11485187,
+        11637351,
+        11483683,
+        11619879,
+        10924436,
+        11621383,
+        11478851,
+        11609702,
+        11476131,
+        11590278,
+        11475171,
+        11464482,
+        11492228,
+        11484291,
+        11607078,
+        11477059,
+        11600423,
+        11462274,
+        11476963,
+        11483139,
+        11633767,
+        11479267,
+        12001265,
+        11481763,
+        11499524,
+        11489987,
+        11615656,
+        11463650,
+        11625383,
+        11487555,
+        11612615,
+        10945717,
+        11589702,
+        11490531,
+        11604646,
+        11451042,
+        12123606,
+        11495395,
+        11624839,
+        10936276,
+        11611142,
+        11467267,
+        11597190,
+        11470531,
+        11605127,
+        11472483,
+        11485283,
+        11619590,
+        11478787,
+        11609607,
+        11479779,
+        11106840,
+        10986389,
+        11608678,
+        11464962,
+        11115225,
+        10983989,
+        11608455,
+        11466147,
+        11588614,
+        11430337,
+        11471683,
+        11479780,
+        11599047,
+        11451426,
+        11607783,
+        11462819,
+        11461091,
+        11602694,
+        11488227,
+        11638983,
+        11458786,
+        11594886,
+        11488676,
+        11588198,
+        11475171,
+        11614439,
+        11499012,
+        11627017,
+        11497411,
+        11590503,
+        11445506,
+        11475139,
+        11453539,
+        11586502,
+        11964273,
+        12653349,
+        11474883,
+        11471010,
+        11567270,
+        11489987,
+        11611782,
+        11474851,
+        11617094,
+        11479683,
+        11601542,
+        10988117,
+        11613927,
+        11967089,
+        12121845,
+        11983922,
+        12084948,
+        11973233,
+        12058707,
+        11977617,
+        12071925,
+        11980849,
+        11975889,
+        11996466,
+        11457892,
+        11609191,
+        11440578,
+        11608103,
+        11441443,
+        11993042,
+        11577574,
+        11461988,
+        11449410,
+        11480773,
+        11464835,
+        11594086,
+        11459875,
+        11600806,
+        11436546,
+        11643464,
+        11431330,
+        11614695,
+        10955445,
+        11138138,
+        10951700,
+        11143545,
+        10899059,
+        11096888,
+        11428578,
+        11602760,
+        11490915,
+        11486115,
+        12030419,
+        11483459,
+        11472387,
+        10953204,
+        11627975,
+        10981749,
+        11653384,
+        11480643,
+        11600615,
+        11472163,
+        11611816,
+        10975317,
+        11630503,
+        11478915,
+        10984341,
+        11102265,
+        10994519,
+        11457314,
+        11644488,
+        10948180,
+        11103353,
+        11471587,
+        11569158,
+        11473539,
+        11582886,
+        11473123,
+        11624232,
+        11504996,
+        11445826,
+        11460739,
+        11466723,
+        11510436,
+        11627719,
+        11462179,
+        11607878,
+        11504708,
+        11452418,
+        11597542,
+        11486019,
+        11596583,
+        11466211,
+        11601703,
+        11488163,
+        11583974,
+        11472515,
+        11600870,
+        11501668,
+        11627497,
+        11503140,
+        11620551,
+        11959024,
+        12026770,
+        12507744,
+        12014163,
+        12118262,
+        11963985,
+        12123541,
+        11960464,
+        12116085,
+        11996306,
+        11594406,
+        11505764,
+        11632456,
+        11462627,
+        11481315,
+        11608902,
+        11484483,
+        11590886,
+        11497124,
+        11622247,
+        11468163,
+        11627529,
+        11473411,
+        11112632,
+        11482563,
+        11574182,
+        11447074,
+        11617863,
+        11111865,
+        11494147,
+        11416225,
+        11442274,
+        11633416,
+        11959184,
+        11986353,
+        10974037,
+        11465154,
+        11490180,
+        11983665,
+        11458179,
+        11612839,
+        11479171,
+        11987250,
+        11479683,
+        11608135,
+        11479331,
+        11602470,
+        11480228,
+        11139290,
+        11461411,
+        11596038,
+        11477028,
+        11602630,
+        11973041,
+        12062900,
+        11486147,
+        11607111,
+        11480419,
+        11636872,
+        11474915,
+        11614343,
+        11450883,
+        11618055,
+        11463811,
+        11475203,
+        11096409,
+        10981814,
+        11592326,
+        11493347,
+        11619079,
+        10971957,
+        11105081,
+        11495395,
+        11604294,
+        11492068,
+        11612455,
+        11473891,
+        11582758,
+        11473603,
+        11471107,
+        11486596,
+        11604935,
+        11477795,
+        11606727,
+        11477125,
+        11591431,
+        11468547,
+        11469603,
+        11977393,
+        11483011,
+        11617383,
+        11440930,
+        11575238,
+        11487619,
+        11614503,
+        11458467,
+        11625576,
+        11477925,
+        11447298,
+        11491364,
+        11476195,
+        11480868,
+        11468611,
+        11610151,
+        12106645,
+        11508356,
+        11456003,
+        11608295,
+        11472707,
+        11601350,
+        11484707,
+        11604839,
+        11480835,
+        12033843,
+        11490980,
+        11591174,
+        11480131,
+        11588456,
+        11487012,
+        11590246,
+        11458915,
+        11585542,
+        11476452,
+        11599655,
+        11471459,
+        11008822,
+        11478595,
+        11466979,
+        11495652,
+        11467363,
+        11613095,
+        11484035,
+        11990482,
+        11592871,
+        11482852,
+        11487203,
+        11467971,
+        11471395,
+        12010450,
+        11437506,
+        11589830,
+        11468419,
+        11577414,
+        11435042,
+        11606407,
+        11431906,
+        12115221,
+        11443427,
+        11102584,
+        11456803
+      ]
+    },
+    {
+      "source": "xsoma/normal",
+      "sha256": "9cc83718b7c43d9765b42114e6fa1d596d36b7a5fb3ae02ca33cff684978c465",
+      "first_send_ns": [
+        15942974,
+        11379327,
+        11959055,
+        11392735,
+        11963823,
+        11884397,
+        11954127,
+        11882892,
+        11955247,
+        11853771,
+        11933615,
+        11873004,
+        11977327,
+        11367038,
+        12462909,
+        12348377,
+        11952238,
+        12391835,
+        12451356,
+        12360698,
+        11962607,
+        11887853,
+        11954030,
+        11881516,
+        11941326,
+        11868972,
+        11956718,
+        11836267,
+        11951598,
+        11884717,
+        11945198,
+        11857164,
+        12410620,
+        12374074,
+        11955375,
+        11874156,
+        11957007,
+        11868940,
+        11958735,
+        11871148,
+        11933582,
+        11862732,
+        11945934,
+        11867116,
+        11943279,
+        11858284,
+        11911630,
+        11847052,
+        11450369,
+        11366687,
+        10894833,
+        11355646,
+        10879665,
+        11386271,
+        12440668,
+        11871980,
+        11946798,
+        11881836,
+        11961807,
+        11858797,
+        11961007,
+        11885197,
+        11957455,
+        12377787,
+        11970127,
+        11884845,
+        11954542,
+        11869996,
+        11931663,
+        11850699,
+        11451617,
+        10870993,
+        11454753,
+        11375039,
+        11947119,
+        11376191,
+        11451873,
+        11854188,
+        11972207,
+        11858476,
+        11940751,
+        11862636,
+        12427420,
+        12915210,
+        12472701,
+        11871629,
+        11910222,
+        11873421,
+        11942958,
+        11364414,
+        11950606,
+        11872876,
+        11953679,
+        11847564,
+        11940046,
+        11851788,
+        11961263,
+        11872077,
+        11456289,
+        11352766,
+        11950414,
+        11854700,
+        11940111,
+        11357183,
+        11459361,
+        11877485,
+        12438972,
+        12350938,
+        12439613,
+        12357466,
+        11932942,
+        12367866,
+        11933710,
+        11880428,
+        11961071,
+        12381595,
+        11947406,
+        11876332,
+        11455360,
+        11362399,
+        11963631,
+        11850124,
+        11927726,
+        11859724,
+        11960559,
+        11873389,
+        11955279,
+        11875085,
+        11958991,
+        11869804,
+        11956079,
+        11871757,
+        11955503,
+        11869548,
+        12475325,
+        11874861,
+        11947279,
+        11870189,
+        11934862,
+        11813131,
+        11952431,
+        11363967,
+        11949615,
+        11866284,
+        11941007,
+        11864588,
+        11946734,
+        11833771,
+        11950735,
+        11836620,
+        11962639,
+        11859501,
+        11909134,
+        11835275,
+        11916590,
+        11835020,
+        11444033,
+        11859532,
+        11941103,
+        11884749,
+        11912781,
+        11821419,
+        11962255,
+        11819115,
+        11966703,
+        11879469,
+        11898957,
+        11875757,
+        11931055,
+        11857100,
+        11979663,
+        11359614,
+        10851600,
+        11869933,
+        11926702,
+        11841387,
+        11473538,
+        10877361,
+        11900525,
+        11339486,
+        11885037,
+        11939694,
+        11857453,
+        11954543,
+        11840652,
+        12015057,
+        12371355,
+        11925614,
+        11846508,
+        11929199,
+        11848492,
+        11951279,
+        11870765,
+        11927022,
+        11838219,
+        11950511,
+        11867724,
+        11950159,
+        11891149,
+        11976655,
+        11892718,
+        11945935,
+        11870220,
+        11918222,
+        11842988,
+        11947311,
+        11863404,
+        11962991,
+        11867789,
+        11966703,
+        11883692,
+        11964879,
+        11861644,
+        11944591,
+        11862892,
+        11935503,
+        11861292,
+        11956751,
+        11862317,
+        11910286,
+        11902701,
+        11981072,
+        11881517,
+        11960240,
+        11856140,
+        11930286,
+        11896910,
+        11964527,
+        11850028,
+        11956143,
+        11836715,
+        11955695,
+        11871181,
+        11929230,
+        11882861,
+        11952623,
+        11871629,
+        11950223,
+        11378271,
+        11951599,
+        11866028,
+        11950767,
+        11868013,
+        11951119,
+        11844204,
+        11957647,
+        11842988,
+        11448448,
+        11383071,
+        11959024,
+        11871181,
+        11943439,
+        11841708,
+        11951630,
+        11382303,
+        11965807,
+        11839116,
+        11958991,
+        11837900,
+        11939214,
+        11837484,
+        11972655,
+        11836492,
+        11953839,
+        11873901,
+        11950063,
+        11871917,
+        11939694,
+        11861613,
+        11929006,
+        11355711,
+        11456673,
+        11348894,
+        11455489,
+        11873581,
+        11974127,
+        11860269,
+        10888497,
+        11859021,
+        11905229,
+        11881996,
+        12435261,
+        12361370,
+        12473533,
+        12378587,
+        12442973,
+        12369786,
+        11931310,
+        12927339,
+        11941263,
+        11873164,
+        11962927,
+        11869805,
+        11937198,
+        11880141,
+        11954383,
+        11867949,
+        11959600,
+        11872429,
+        11964496,
+        11808715,
+        11953135,
+        11847660,
+        11956079,
+        11859981,
+        11954735,
+        11869645,
+        11942542,
+        11858316,
+        11955087,
+        11873645,
+        11952015,
+        11875597,
+        11954927,
+        11857644,
+        11949039,
+        11849197,
+        11957583,
+        11860013,
+        11947054,
+        11852236,
+        11949135,
+        11856044,
+        11929775,
+        11863532,
+        11947439,
+        11863532,
+        11945071,
+        11857293,
+        11960847,
+        11871725,
+        11956847,
+        11874797,
+        11971536,
+        11880973,
+        11937967,
+        11882573,
+        11958031,
+        11843724,
+        12480798,
+        12351131,
+        12469246,
+        12348250,
+        12454717,
+        12379291,
+        12458877,
+        12377115,
+        11960656,
+        11877133,
+        11951247,
+        11356062,
+        11955791,
+        11873613,
+        11955664,
+        11871469,
+        11946511,
+        11877389,
+        11937966,
+        11856780,
+        11952591,
+        11874509,
+        11879885,
+        11873965,
+        11922158,
+        11356958,
+        11950287,
+        11807019,
+        11954159,
+        11859789,
+        11949775,
+        11841932,
+        11928782,
+        11858221,
+        11416832,
+        11835564,
+        11949071,
+        11881837,
+        11417312,
+        11345054,
+        11942190,
+        11855660,
+        11915662,
+        11861484,
+        11969359,
+        11877389,
+        11917486,
+        11876813,
+        11938287,
+        11852141,
+        11963343,
+        12414972,
+        11960944,
+        11852172,
+        11931022,
+        11848044,
+        11961167,
+        11841836,
+        11956079,
+        11876141,
+        11933679
+      ],
+      "last_receipt_ns": [
+        16810518,
+        12389499,
+        12833639,
+        12359770,
+        12845063,
+        12857032,
+        12865992,
+        12827015,
+        12865352,
+        12801062,
+        12835336,
+        12819303,
+        12887465,
+        12331385,
+        13481401,
+        13391030,
+        12856328,
+        13415640,
+        13356790,
+        13382647,
+        12872393,
+        12832552,
+        12866376,
+        12826983,
+        12851240,
+        12809991,
+        12867720,
+        12778982,
+        12832295,
+        12859432,
+        12821479,
+        12798950,
+        13322709,
+        13401623,
+        12863913,
+        12819719,
+        12872073,
+        12815911,
+        12866921,
+        12811846,
+        12843240,
+        12812711,
+        12852904,
+        12813767,
+        12851624,
+        12805799,
+        12820871,
+        12793542,
+        12413820,
+        12346202,
+        11865036,
+        12329465,
+        11849132,
+        12352730,
+        13360886,
+        12819303,
+        12851208,
+        12826375,
+        12870152,
+        12807463,
+        12866184,
+        12828647,
+        12861096,
+        13409432,
+        12885737,
+        12831720,
+        12862120,
+        12819079,
+        12839912,
+        12798438,
+        12433436,
+        11817451,
+        12367162,
+        12398651,
+        12824264,
+        12346682,
+        12398812,
+        12800647,
+        12882217,
+        12804519,
+        12841960,
+        12808071,
+        13337685,
+        13788034,
+        13366902,
+        12844520,
+        12784518,
+        12853384,
+        12814759,
+        12342874,
+        12861896,
+        12846120,
+        12860040,
+        12790118,
+        12844071,
+        12795303,
+        12859977,
+        12816295,
+        12431260,
+        12328473,
+        12857704,
+        12802119,
+        12846280,
+        12336058,
+        12420028,
+        12822567,
+        13394007,
+        13374519,
+        13453817,
+        13388055,
+        12814855,
+        13393175,
+        12838984,
+        12826599,
+        12871944,
+        13405623,
+        12851880,
+        12822311,
+        12407003,
+        12331226,
+        12866888,
+        12795654,
+        12836808,
+        12805671,
+        12836647,
+        12822215,
+        12871305,
+        12822024,
+        12866153,
+        12815399,
+        12866728,
+        12815271,
+        12869705,
+        12814311,
+        13388759,
+        12813319,
+        12853544,
+        12816679,
+        12808455,
+        12752486,
+        12869128,
+        12339322,
+        12861673,
+        12816839,
+        12847144,
+        12812487,
+        12861064,
+        12780582,
+        12865065,
+        12783175,
+        12870569,
+        12806759,
+        12782951,
+        12778790,
+        12827911,
+        12781990,
+        12413820,
+        12802599,
+        12844680,
+        12830663,
+        12826439,
+        12763590,
+        12874088,
+        12764582,
+        12870057,
+        12822535,
+        12805606,
+        12824616,
+        12844392,
+        12799462,
+        12893417,
+        12335162,
+        11817867,
+        12813735,
+        12845160,
+        12785606,
+        12425148,
+        11820075,
+        12847848,
+        12344890,
+        12830247,
+        12853320,
+        12799719,
+        12873065,
+        12786567,
+        12928650,
+        13415032,
+        12827111,
+        12786439,
+        12844264,
+        12793382,
+        12864713,
+        12810599,
+        13339126,
+        12784422,
+        12851336,
+        12812967,
+        12851976,
+        12833415,
+        12886985,
+        12839720,
+        12853705,
+        12812295,
+        12833160,
+        12782791,
+        12852840,
+        12807430,
+        12872297,
+        12809671,
+        12852872,
+        12828967,
+        12888521,
+        12810087,
+        12851432,
+        12810375,
+        12808135,
+        12804102,
+        12870409,
+        12809671,
+        12823944,
+        12847496,
+        12895081,
+        12826664,
+        12842856,
+        12802598,
+        12839368,
+        12842728,
+        12872297,
+        12794343,
+        12863880,
+        12786086,
+        12872488,
+        12815911,
+        12839944,
+        12828807,
+        12869833,
+        12859560,
+        12860009,
+        12345562,
+        12867144,
+        12809255,
+        12852616,
+        12809063,
+        12851624,
+        12791111,
+        12866312,
+        12786790,
+        12386619,
+        12411612,
+        12840712,
+        12840456,
+        12814311,
+        12812839,
+        12867496,
+        12359130,
+        12876937,
+        12782950,
+        12869897,
+        12778918,
+        12845352,
+        12780326,
+        12882217,
+        12779270,
+        12869545,
+        12824519,
+        12852969,
+        12815239,
+        12854888,
+        12809383,
+        12847912,
+        12323866,
+        12425596,
+        12324089,
+        12411356,
+        12816647,
+        12884841,
+        12807399,
+        11857324,
+        12809095,
+        12807494,
+        12825607,
+        13352599,
+        13399832,
+        13506170,
+        13415736,
+        13406296,
+        13400471,
+        12838247,
+        13839140,
+        12853673,
+        12817607,
+        12882217,
+        12819175,
+        12844424,
+        12830951,
+        12865065,
+        12841224,
+        12835560,
+        12843464,
+        12847848,
+        12756230,
+        12866729,
+        12792615,
+        12858344,
+        12805287,
+        12862569,
+        12814951,
+        12854632,
+        12805222,
+        12864456,
+        12816520,
+        12860488,
+        12824040,
+        12858440,
+        12800839,
+        12841480,
+        12794535,
+        12869449,
+        12803719,
+        12851944,
+        12796614,
+        12863784,
+        12798310,
+        12841064,
+        12809511,
+        12848232,
+        12808903,
+        12854921,
+        12807783,
+        12845736,
+        12816615,
+        12868201,
+        12823272,
+        12876585,
+        12825704,
+        12843720,
+        12830056,
+        12872137,
+        12790567,
+        13393847,
+        13370967,
+        13406648,
+        13341686,
+        13556252,
+        13405464,
+        13358007,
+        13405208,
+        12869353,
+        12824968,
+        12851560,
+        12332634,
+        12867177,
+        12814503,
+        12858793,
+        12813640,
+        12852680,
+        12820327,
+        12844296,
+        12807367,
+        12863144,
+        12818536,
+        12828520,
+        12820935,
+        12836008,
+        12328761,
+        12872233,
+        12756486,
+        12866089,
+        12802183,
+        12855976,
+        12786407,
+        12805159,
+        12805127,
+        12376603,
+        12777734,
+        12856936,
+        12827240,
+        12373147,
+        12320537,
+        12852840,
+        12797382,
+        12825319,
+        12811399,
+        12876041,
+        12819975,
+        12824679,
+        12822440,
+        12847880,
+        12796839,
+        12859144,
+        13439129,
+        12869321,
+        12797767,
+        12836840,
+        12792998,
+        12868008,
+        12786918,
+        12866985,
+        12821256,
+        12841704
+      ],
+      "driver_upper_ns": [
+        16250950,
+        11519362,
+        12116147,
+        11533762,
+        12170612,
+        12026448,
+        12155636,
+        12020944,
+        12166580,
+        11985615,
+        12163637,
+        12008496,
+        12180597,
+        11502082,
+        12665730,
+        12496125,
+        12146804,
+        12529215,
+        12582944,
+        12502334,
+        12181525,
+        12022385,
+        12161844,
+        12017136,
+        12138324,
+        11997424,
+        12158452,
+        11971055,
+        12162516,
+        12022513,
+        12168404,
+        11988048,
+        12641954,
+        12524318,
+        12177781,
+        12009808,
+        12180853,
+        12002224,
+        12168277,
+        12006000,
+        12157108,
+        11991568,
+        12164692,
+        11997424,
+        12171797,
+        11988976,
+        12117875,
+        11984143,
+        11678151,
+        11507300,
+        11034485,
+        11499042,
+        11018037,
+        11521283,
+        12621857,
+        12012880,
+        12140052,
+        12019248,
+        12160692,
+        11997776,
+        12163924,
+        12030225,
+        12163925,
+        12525311,
+        12168821,
+        12017393,
+        12173972,
+        12000752,
+        12140788,
+        11983087,
+        11655078,
+        11004020,
+        11665288,
+        11510562,
+        12154357,
+        11507971,
+        11662119,
+        11994576,
+        12179125,
+        11993040,
+        12150292,
+        11997712,
+        12568863,
+        13170513,
+        12642242,
+        12009361,
+        12111252,
+        12007473,
+        12163124,
+        11498690,
+        12155668,
+        12005136,
+        12155380,
+        11975535,
+        12157204,
+        11983984,
+        12163861,
+        12002896,
+        11654534,
+        11487779,
+        12152308,
+        11986864,
+        12149460,
+        11491426,
+        11684231,
+        12005138,
+        12652162,
+        12484926,
+        12645314,
+        12499518,
+        12141652,
+        12511006,
+        12141684,
+        12023184,
+        12189813,
+        12528127,
+        12170676,
+        12008720,
+        11654374,
+        11493826,
+        12174293,
+        11981968,
+        12121813,
+        11992304,
+        12180085,
+        11991472,
+        12151700,
+        12004145,
+        12181751,
+        12005744,
+        12161812,
+        11998256,
+        12160149,
+        12003152,
+        12713892,
+        12009104,
+        12154614,
+        11993328,
+        12142196,
+        11951535,
+        12149236,
+        11493602,
+        12155509,
+        11995600,
+        12147220,
+        11993584,
+        12144980,
+        11974831,
+        12156982,
+        11968848,
+        12159477,
+        11999024,
+        12113940,
+        11972399,
+        12124403,
+        11975376,
+        11643400,
+        11984752,
+        12141460,
+        12010352,
+        12111219,
+        11959343,
+        12162388,
+        11949775,
+        12171125,
+        12018032,
+        12120915,
+        12019441,
+        12135508,
+        11994544,
+        12189429,
+        11500258,
+        10989235,
+        12011409,
+        12137204,
+        11981615,
+        11670151,
+        11017525,
+        12039633,
+        11468737,
+        12012848,
+        12136404,
+        11985264,
+        12169429,
+        11976849,
+        12292472,
+        12526207,
+        12152628,
+        11994480,
+        12130132,
+        11983023,
+        12155957,
+        12023121,
+        12131412,
+        11973007,
+        12149236,
+        11991281,
+        12149620,
+        12022320,
+        12185333,
+        12018225,
+        12146677,
+        12021841,
+        12117459,
+        11971536,
+        12160374,
+        11995217,
+        12164117,
+        11999024,
+        12178645,
+        12018320,
+        12165365,
+        11992976,
+        12144180,
+        11995344,
+        12135348,
+        11989967,
+        12160917,
+        11997648,
+        12110580,
+        12038289,
+        12183061,
+        12013937,
+        12165781,
+        11989136,
+        12136692,
+        12030321,
+        12172437,
+        11986960,
+        12165621,
+        11973391,
+        12170102,
+        12001681,
+        12145044,
+        12014960,
+        12161397,
+        12002832,
+        12187926,
+        11514435,
+        12151412,
+        11995888,
+        12151380,
+        12002481,
+        12164150,
+        11974960,
+        12171860,
+        11979536,
+        11649350,
+        11512834,
+        12156309,
+        12019921,
+        12136884,
+        11972111,
+        12146196,
+        11513826,
+        12161493,
+        11971888,
+        12158165,
+        11967439,
+        12162966,
+        11975696,
+        12185781,
+        11975664,
+        12176789,
+        12002640,
+        12160693,
+        12003664,
+        12139988,
+        11996528,
+        12132724,
+        11494882,
+        11664071,
+        11487841,
+        11656263,
+        12010864,
+        12184053,
+        11998352,
+        11030901,
+        11998896,
+        12100628,
+        12030290,
+        12568865,
+        12504318,
+        12682307,
+        12525535,
+        12653827,
+        12511870,
+        12139508,
+        13173873,
+        12155413,
+        12007184,
+        12174453,
+        12001584,
+        12137332,
+        12019730,
+        12161045,
+        12016177,
+        12163765,
+        12008337,
+        12178231,
+        11937327,
+        12162389,
+        11986928,
+        12158901,
+        11994480,
+        12158645,
+        12000784,
+        12144564,
+        11986671,
+        12158676,
+        12004081,
+        12172373,
+        12008177,
+        12175413,
+        11984976,
+        12152885,
+        11981552,
+        12166037,
+        11988464,
+        12162868,
+        11986672,
+        12152212,
+        11990992,
+        12128948,
+        11992464,
+        12166421,
+        11995376,
+        12164661,
+        11989808,
+        12172117,
+        12004688,
+        12172501,
+        12017329,
+        12179701,
+        12023473,
+        12145045,
+        12026545,
+        12157493,
+        11986896,
+        12706948,
+        12495775,
+        12690564,
+        12498302,
+        12679715,
+        12525183,
+        12677379,
+        12526815,
+        12156469,
+        12011409,
+        12165973,
+        11479202,
+        12151765,
+        12010129,
+        12181014,
+        12003761,
+        12169493,
+        12008496,
+        12134964,
+        11997936,
+        12151220,
+        12011569,
+        12007282,
+        12000016,
+        12121620,
+        11485570,
+        12151796,
+        11938319,
+        12155701,
+        12008913,
+        12144436,
+        11980624,
+        12126675,
+        11988016,
+        11616902,
+        11975888,
+        12149684,
+        12005745,
+        11627654,
+        11472577,
+        12149396,
+        11993296,
+        12122613,
+        11988720,
+        12183637,
+        12018289,
+        12133909,
+        12023569,
+        12142742,
+        11980240,
+        12173749,
+        12589121,
+        12169782,
+        11984720,
+        12135892,
+        11995664,
+        12152052,
+        11971599,
+        12178518,
+        12013105,
+        12157941
+      ]
+    }
+  ],
+  "fixed_profile": {
+    "source": "rehearsal",
+    "metric": "oldest_feedback_to_last_driver_upper",
+    "groups": 400,
+    "p99_ms": 12.64473006,
+    "max_ms": 14.667581,
+    "above_p99": 4,
+    "fixed_ms": [
+      0,
+      6,
+      12
+    ]
+  },
+  "measured_passed": true,
+  "fixed_passed": true,
+  "assumptions": [
+    "Flat floor",
+    "Zero initial velocity",
+    "50 Hz held policy target",
+    "500 Hz ankle calculation",
+    "Idealized motor response",
+    "Measured schedules concatenate two independent unpowered runs",
+    "First send and last TX receipt use recorded nanoseconds",
+    "Within a 2 ms step, weight old and new efforts at the same state by duration"
+  ]
+}

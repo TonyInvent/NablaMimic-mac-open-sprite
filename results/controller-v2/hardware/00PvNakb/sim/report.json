@@ -1,0 +1,126 @@
+{
+  "scope": "disabled_supine_capture",
+  "imu": {
+    "samples": 10371,
+    "max_gap_us": 1250,
+    "calibration_s": 5.0,
+    "calibration_samples": 4001,
+    "bias": [
+      0.0013472227059036167,
+      0.001959596663132536,
+      0.001037840732729707
+    ],
+    "initial_p0": [
+      -0.0010926881393336833,
+      -0.00017093220893085433,
+      -0.0007833061661597735,
+      -0.004004589646765699,
+      0.9994437709309034,
+      0.004004589646765699,
+      -0.0328644986412129
+    ],
+    "initial_tilt_deg": 3.7945429000199695
+  },
+  "controller_admission": false,
+  "capture_passed": true,
+  "xbox": {
+    "name": "Xbox Wireless Controller",
+    "neutral_samples": 100,
+    "initial_sticks_raw": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "peak_axes": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "buttons": {
+      "A": 0,
+      "LB": 6,
+      "RB": 7
+    }
+  },
+  "pose": {
+    "count": 401,
+    "max_age_ms": 3.297436,
+    "max_root_tilt_deg": 3.795634162396805,
+    "max_waist_tilt_deg": 3.802800832993808,
+    "peak_joint_range_rad": 0.0006237893914714521,
+    "joint_rad": [
+      0.0005722133211261138,
+      0.09288929579613914,
+      -0.0017166399633783413,
+      -0.056267643244067855,
+      0.08276920124622497,
+      0.12162614223553496,
+      0.015449759670405072,
+      -0.10547798886091364,
+      -0.008201724269474298,
+      0.05779354543373749,
+      0.010170824734348239,
+      -0.05028198100943376,
+      0.013997375431236136,
+      -0.019264515144579164,
+      0.2504386968795309,
+      0.3706034943160148,
+      -0.10242618448157437,
+      -0.2798123140306714,
+      0.00705729762722207,
+      -0.14860227341381638,
+      -0.06615197977776255,
+      -0.27332722972457546,
+      -0.3545815213244836,
+      0.12645914396887115,
+      0.2954528114747852,
+      0.015068284122987663,
+      0.07420526427244667,
+      0.04084165708018439,
+      0.06435580280814228,
+      0.10354903898438639,
+      0.14591784524892049
+    ],
+    "joint_exceptions": {},
+    "motor_soft_exceptions": {},
+    "motor_hard_exceptions": {}
+  },
+  "disabled_observed": 31,
+  "transport": {
+    "passed": true,
+    "mode": "native_zero_gain_transport_only",
+    "seconds": 11,
+    "elapsed_s": 8.02018,
+    "requested_rate_hz": 500,
+    "tx": 124255,
+    "rx": 124251,
+    "discarded_timestamp_frames": 0,
+    "enable_attempts": 0,
+    "nonzero_gain_or_feedforward_tx": 0,
+    "physical_imu_access": false,
+    "policy_inference": false,
+    "state_frames_sent": 401,
+    "state_socket_reverse_bytes": 0,
+    "actor_write_half_closed": true,
+    "error": "",
+    "buses": [
+      {
+        "interface": "kcan1",
+        "skipped_slots": 14
+      },
+      {
+        "interface": "kcan2",
+        "skipped_slots": 14
+      },
+      {
+        "interface": "kcan3",
+        "skipped_slots": 14
+      },
+      {
+        "interface": "kcan4",
+        "skipped_slots": 13
+      }
+    ]
+  }
+}

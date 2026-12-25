@@ -1,0 +1,9 @@
+{
+  "matched": 400,
+  "max_error_rad": 0.0,
+  "fault": {
+    "tick": 400,
+    "reason": "Rise timeout",
+    "type": "RuntimeError"
+  }
+}

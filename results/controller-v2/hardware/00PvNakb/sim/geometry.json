@@ -1,0 +1,56 @@
+{
+  "source": "captured_pose_model_estimate",
+  "measured_floor_contact": false,
+  "controller_admission": false,
+  "samples": 401,
+  "passed": 401,
+  "worst_waist_error": 5.551115123125783e-16,
+  "collision_frames": 0,
+  "failed_gaps": {
+    "left_wrist_roll": 0,
+    "left_elbow": 0,
+    "left_ankle_roll": 0,
+    "right_wrist_roll": 0,
+    "right_elbow": 0,
+    "right_ankle_roll": 0
+  },
+  "initial": {
+    "geometry_pass": true,
+    "lateral_clearance": {
+      "left_wrist_roll": {
+        "m": 0.29488265101940714,
+        "required_m": 0.16,
+        "passed": true
+      },
+      "left_elbow": {
+        "m": 0.2356275611177242,
+        "required_m": 0.16,
+        "passed": true
+      },
+      "left_ankle_roll": {
+        "m": 0.11571096625596773,
+        "required_m": 0.075,
+        "passed": true
+      },
+      "right_wrist_roll": {
+        "m": 0.28979031085861107,
+        "required_m": 0.16,
+        "passed": true
+      },
+      "right_elbow": {
+        "m": 0.23350396303122617,
+        "required_m": 0.16,
+        "passed": true
+      },
+      "right_ankle_roll": {
+        "m": 0.1361261973365405,
+        "required_m": 0.075,
+        "passed": true
+      }
+    },
+    "self_contacts": [],
+    "hip_heel_m": 0.1,
+    "hip_elbow_m": 0.022,
+    "waist_matrix_error": 1.942890293094024e-16
+  }
+}

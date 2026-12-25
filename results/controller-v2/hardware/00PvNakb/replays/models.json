@@ -1,0 +1,122 @@
+{
+  "preflight_first_send": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        482,
+        "TRANSFER"
+      ],
+      [
+        632,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 283,
+    "time_s": 14.64,
+    "reason": "Stable handoff"
+  },
+  "powered_timing_first_send": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        482,
+        "TRANSFER"
+      ],
+      [
+        632,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 283,
+    "time_s": 14.64,
+    "reason": "Stable handoff"
+  },
+  "powered_pose_first_send": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        482,
+        "TRANSFER"
+      ],
+      [
+        632,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 283,
+    "time_s": 14.64,
+    "reason": "Stable handoff"
+  },
+  "preflight_last_receipt": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        479,
+        "TRANSFER"
+      ],
+      [
+        629,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 280,
+    "time_s": 14.58,
+    "reason": "Stable handoff"
+  },
+  "powered_timing_last_receipt": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        481,
+        "TRANSFER"
+      ],
+      [
+        631,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 282,
+    "time_s": 14.620000000000001,
+    "reason": "Stable handoff"
+  },
+  "powered_pose_last_receipt": {
+    "passed": true,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        477,
+        "TRANSFER"
+      ],
+      [
+        627,
+        "VELOCITY"
+      ]
+    ],
+    "first_upright_tick": 278,
+    "time_s": 14.540000000000001,
+    "reason": "Stable handoff"
+  }
+}

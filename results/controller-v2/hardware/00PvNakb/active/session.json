@@ -1,0 +1,771 @@
+{
+  "powered": true,
+  "imu": {
+    "samples": 10464,
+    "max_gap_us": 1250,
+    "calibration_s": 5.0,
+    "calibration_samples": 4001,
+    "bias": [
+      0.0012950377947658516,
+      0.0019076780015413904,
+      0.0010974806311728677
+    ],
+    "accel_clip": {
+      "samples": 13,
+      "max_duration_ns": 3750000,
+      "axes": {
+        "ay": 9,
+        "az": 6,
+        "ax": 2
+      },
+      "first": {
+        "rx_monotonic_ns": 7994064203148,
+        "tick_us": 28047,
+        "payload_hex": "6d8f03737fffc2edeb95064d009d0f00",
+        "raw_counts": {
+          "ax": 883,
+          "ay": 32767,
+          "az": -15635,
+          "gx": -5227,
+          "gy": 1613,
+          "gz": 157
+        },
+        "auxiliary_word": 3840,
+        "endpoint_axes": [
+          "ay"
+        ]
+      }
+    }
+  },
+  "lease": {
+    "before": {
+      "related_cpus": "4 5",
+      "scaling_min_freq": "729600",
+      "scaling_max_freq": "1344000",
+      "scaling_governor": "schedutil"
+    },
+    "acquire": {
+      "status": "acquired",
+      "target_khz": 1344000,
+      "before": {
+        "scaling_min_freq": "729600",
+        "scaling_max_freq": "1344000",
+        "scaling_governor": "schedutil",
+        "related_cpus": "4 5"
+      },
+      "active": {
+        "scaling_min_freq": "1344000",
+        "scaling_max_freq": "1344000",
+        "scaling_governor": "schedutil",
+        "related_cpus": "4 5"
+      },
+      "guard_sha256": "5b2b9a4c25f4f75cf6252a222874798cbe0bd5f9716fac886741be2f594a2ace"
+    },
+    "active": {
+      "related_cpus": "4 5",
+      "scaling_min_freq": "1344000",
+      "scaling_max_freq": "1344000",
+      "scaling_governor": "schedutil"
+    },
+    "release": {
+      "status": "restored",
+      "changed": true,
+      "before": {
+        "scaling_min_freq": "729600",
+        "scaling_max_freq": "1344000",
+        "scaling_governor": "schedutil",
+        "related_cpus": "4 5"
+      },
+      "after": {
+        "scaling_min_freq": "729600",
+        "scaling_max_freq": "1344000",
+        "scaling_governor": "schedutil",
+        "related_cpus": "4 5"
+      }
+    },
+    "after": {
+      "related_cpus": "4 5",
+      "scaling_min_freq": "729600",
+      "scaling_max_freq": "1344000",
+      "scaling_governor": "schedutil"
+    }
+  },
+  "events": [
+    [
+      0,
+      "RISE"
+    ]
+  ],
+  "states": 401,
+  "missing_pad_samples": 0,
+  "passed": false,
+  "xbox": {
+    "name": "Xbox Wireless Controller",
+    "neutral_samples": 100,
+    "initial_sticks_raw": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "peak_axes": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "buttons": {
+      "A": 0,
+      "LB": 6,
+      "RB": 7
+    }
+  },
+  "onsite": {
+    "button": "BTN_START",
+    "index": 11,
+    "held_s": 2.893694095999308,
+    "dry_run": false
+  },
+  "actor": {
+    "11905": [
+      4
+    ],
+    "11907": [
+      5
+    ]
+  },
+  "supervisor_cpu": 3,
+  "compute_schedule": {
+    "11905": {
+      "cpu": 4,
+      "policy": "SCHED_RR",
+      "priority": 1
+    },
+    "11907": {
+      "cpu": 5,
+      "policy": "SCHED_RR",
+      "priority": 1
+    }
+  },
+  "transport_requested": true,
+  "wrist_notifications_dropped": 0,
+  "can": {
+    "pid": 11909,
+    "cpu": 2,
+    "policy": "SCHED_FIFO",
+    "priority": 50
+  },
+  "supervisor_schedule": {
+    "cpu": 3,
+    "policy": "SCHED_RR",
+    "priority": 1
+  },
+  "wrist_warnings": {
+    "left_wrist_pitch_motor": {
+      "samples": 0,
+      "episodes": 0,
+      "peak_excess_rad": 0.0,
+      "first_sample": null,
+      "last_sample": null,
+      "active": false,
+      "phase_samples": {}
+    },
+    "left_wrist_roll_motor": {
+      "samples": 0,
+      "episodes": 0,
+      "peak_excess_rad": 0.0,
+      "first_sample": null,
+      "last_sample": null,
+      "active": false,
+      "phase_samples": {}
+    },
+    "right_wrist_pitch_motor": {
+      "samples": 3,
+      "episodes": 1,
+      "peak_excess_rad": 0.04712732032897493,
+      "first_sample": 220,
+      "last_sample": 222,
+      "active": false,
+      "phase_samples": {
+        "RISE": 3
+      }
+    },
+    "right_wrist_roll_motor": {
+      "samples": 7,
+      "episodes": 2,
+      "peak_excess_rad": 0.11664139673476481,
+      "first_sample": 194,
+      "last_sample": 312,
+      "active": false,
+      "phase_samples": {
+        "RISE": 7
+      }
+    }
+  },
+  "wrist_load": {
+    "left_wrist_pitch_motor": {
+      "rated_nm": 0.8,
+      "peak_abs_nm": 2.5848595848595846,
+      "samples": 402,
+      "feedback_torque_observe_only": true,
+      "above_rated": 35,
+      "episodes": 12,
+      "active": false
+    },
+    "left_wrist_roll_motor": {
+      "rated_nm": 0.8,
+      "peak_abs_nm": 2.1648351648351647,
+      "samples": 402,
+      "feedback_torque_observe_only": true,
+      "above_rated": 55,
+      "episodes": 7,
+      "active": false
+    },
+    "right_wrist_pitch_motor": {
+      "rated_nm": 0.8,
+      "peak_abs_nm": 2.484737484737485,
+      "samples": 402,
+      "feedback_torque_observe_only": true,
+      "above_rated": 38,
+      "episodes": 13,
+      "active": false
+    },
+    "right_wrist_roll_motor": {
+      "rated_nm": 0.8,
+      "peak_abs_nm": 3.451770451770452,
+      "samples": 402,
+      "feedback_torque_observe_only": true,
+      "above_rated": 63,
+      "episodes": 25,
+      "active": false
+    },
+    "left_wrist_yaw_motor": {
+      "rated_nm": 3.5,
+      "peak_abs_nm": 1.0134310134310134,
+      "samples": 402,
+      "feedback_torque_observe_only": false,
+      "above_rated": 0,
+      "episodes": 0,
+      "active": false
+    },
+    "right_wrist_yaw_motor": {
+      "rated_nm": 3.5,
+      "peak_abs_nm": 0.8962148962148966,
+      "samples": 402,
+      "feedback_torque_observe_only": false,
+      "above_rated": 0,
+      "episodes": 0,
+      "active": false
+    }
+  },
+  "motion_guard": {
+    "level": "critical",
+    "balance_only": false,
+    "first_restriction": null,
+    "recoveries": 0,
+    "last_recovery": null,
+    "rearm_required": false,
+    "fault": {
+      "reason": "unpack requires a buffer of 265 bytes",
+      "axis": null,
+      "value": null,
+      "sample": 402,
+      "phase": "RISE"
+    },
+    "warning_samples": 107,
+    "waist_warning_samples": 1,
+    "wrist_source": "feedback_nm",
+    "peak_waist_rad_s": 5.123321123321123,
+    "waist_above_rated_samples": 5,
+    "notification_errors": 0,
+    "changes": 3,
+    "recent_events": [
+      {
+        "level": "warning",
+        "sample": 294,
+        "phase": "RISE",
+        "axis": "waist_roll_motor"
+      },
+      {
+        "level": "normal",
+        "sample": 295,
+        "phase": "RISE",
+        "axis": null
+      },
+      {
+        "level": "critical",
+        "sample": 402,
+        "phase": "RISE",
+        "axis": null
+      }
+    ]
+  },
+  "supervisor_restored": true,
+  "history_samples": 402,
+  "drive_faults": {},
+  "fault_manager": {
+    "left_hip_pitch_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_hip_roll_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_hip_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_knee_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_ankle_motor_a": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_ankle_motor_b": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "waist_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "waist_roll_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_hip_pitch_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_hip_roll_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_hip_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": true,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_knee_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_ankle_motor_a": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_ankle_motor_b": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "head_motor_a": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "head_motor_b": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_shoulder_pitch_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_shoulder_roll_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_shoulder_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_elbow_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_wrist_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_wrist_pitch_motor": {
+      "local_wrist": true,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 15,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "left_wrist_roll_motor": {
+      "local_wrist": true,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 9,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "head_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_shoulder_pitch_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_shoulder_roll_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_shoulder_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_elbow_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_wrist_yaw_motor": {
+      "local_wrist": false,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 0,
+      "limited_commands": 0,
+      "limited_episodes": 0,
+      "command_recoveries": 0,
+      "first_q": 0.0,
+      "first_dq": 0.0,
+      "first_requested_nm": 0.0,
+      "first_encoded_nm": 0.0,
+      "first_stop": null
+    },
+    "right_wrist_pitch_motor": {
+      "local_wrist": true,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 16,
+      "limited_commands": 3,
+      "limited_episodes": 2,
+      "command_recoveries": 2,
+      "first_q": -0.598052,
+      "first_dq": -22.649573,
+      "first_requested_nm": 9.949626,
+      "first_encoded_nm": 2.660525,
+      "first_stop": null
+    },
+    "right_wrist_roll_motor": {
+      "local_wrist": true,
+      "hip_status_only": false,
+      "level": "normal",
+      "warning_episodes": 28,
+      "limited_commands": 5,
+      "limited_episodes": 2,
+      "command_recoveries": 2,
+      "first_q": 0.669381,
+      "first_dq": 7.020757,
+      "first_requested_nm": -3.213783,
+      "first_encoded_nm": -2.67305,
+      "first_stop": null
+    }
+  },
+  "native_errors": [
+    "policy IPC client disconnected"
+  ],
+  "can_hip_saturation": {},
+  "can_wrist_over_rated": {
+    "left_wrist_pitch_motor": {
+      "peak_signed_nm": 2.6337,
+      "rated_nm": 0.8,
+      "samples": 72,
+      "episodes": 15
+    },
+    "left_wrist_roll_motor": {
+      "peak_signed_nm": -2.164835,
+      "rated_nm": 0.8,
+      "samples": 112,
+      "episodes": 9
+    },
+    "right_wrist_pitch_motor": {
+      "peak_signed_nm": 2.697192,
+      "rated_nm": 0.8,
+      "samples": 70,
+      "episodes": 17
+    },
+    "right_wrist_roll_motor": {
+      "peak_signed_nm": -3.45177,
+      "rated_nm": 0.8,
+      "samples": 123,
+      "episodes": 28
+    }
+  }
+}

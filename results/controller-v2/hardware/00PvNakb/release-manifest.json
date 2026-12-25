@@ -1,0 +1,38 @@
+{
+  "actors": {
+    "rise.onnx": "f139887e7f17994d208ba4a8d0595cb53a122747c37fc92b1c4b7ce9f67a18f4",
+    "velocity.onnx": "eaa9c5e0578b2da2565a95b50b71f60ae47b9e16e1ac9853158443d0388571b5",
+    "dance.onnx": "f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700"
+  },
+  "rise_update": 1000,
+  "adjustment": [
+    52.69481750459116,
+    22.72886069027511,
+    4.3337558673003365,
+    -14.939232814078029,
+    -1.6826550603820862,
+    -12.61496644239361,
+    -2.8083757420996993,
+    -1.7915497567621494,
+    -0.16889504909816389,
+    24.0,
+    -13.0
+  ],
+  "control_profile_sha256": "157750910aa8da7698b1b6818bd51efc48338a8db2302350ddda800cad14d2fa",
+  "mujoco": "3.17.0",
+  "seed": 17732,
+  "rejected": {
+    "leg inside": 25,
+    "arm inside": 1
+  },
+  "hashes": {
+    "starts.npy": "236d64a258aab8fe4541d392a83e1f827b7acb557f2dd303b41764099168d31b",
+    "profile.npz": "44816bd3dfc92d8bab0e4a9b1769c406e8352aecafb7ed90ac7ff6d130e7544a",
+    "scene.mjb": "16853db239733d91d58e1eeb3f9fa4ca9d7cd9f49f8040eabc58d0c79a719f2d"
+  },
+  "rise_source": {
+    "sha256": "b6e09eda23b6bb226574b9b198fab0939d9bf76aa36ec7530ce6d114ba83e80f",
+    "start": 103368,
+    "rows": 350
+  }
+}
