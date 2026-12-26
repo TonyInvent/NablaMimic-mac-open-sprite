@@ -1,8 +1,10 @@
 # OpenSprite recovery candidate 09
 
+> [v2.1.1](../../controller-v2.1.1/README.md) supersedes the original wrist profile. It uses 8/0.35 with the same three v2.1 policies. The tables below describe the earlier experiments.
+
 **[OpenSprite Motion Controller v2.1](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1) ships the rise-only candidate.** Only the rise decoder output weights changed. The package keeps both v2 companion policies and all six wrist gains at 10 / 0.50. The three-model experiment with 8 / 0.35 is included here for comparison only. Both configurations still fail late restarts of the held-out incident. This release is for offline use only.
 
-[Compare v2 with v2.1 in MuJoCo](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2.1/recovery-comparison-en.mp4) · [v2.1 replay on Jetson 253](../../../docs/jetson-253.md) · [Summary and model hashes](summary.json) · [Hardware investigation](../analysis-00PvNakb/README.md) · [Original incident](../hardware/00PvNakb/README.md)
+[Compare v2 with v2.1 in MuJoCo](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2.1/recovery-comparison-en.mp4) · [v2.1 replay on Jetson 253](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/blob/opensprite-motion-v2.1/docs/jetson-253.md) · [Summary and model hashes](summary.json) · [Hardware investigation](../analysis-00PvNakb/README.md) · [Original incident](../hardware/00PvNakb/README.md)
 
 ## Method
 

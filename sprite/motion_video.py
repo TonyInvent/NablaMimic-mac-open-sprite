@@ -49,6 +49,8 @@ def render(folder, beat):
         == "157750910aa8da7698b1b6818bd51efc48338a8db2302350ddda800cad14d2fa"
     ):
         controller_title = "Motion Controller v2.1"
+    elif meta.get("release") == "v2.1.1":
+        controller_title = "Motion Controller v2.1.1"
     root = z["root"][700]
     orientation = np.rad2deg(np.arctan2(root[1, 0], root[0, 0])) - 85.3 if v2 else 0.0
     m = studio()

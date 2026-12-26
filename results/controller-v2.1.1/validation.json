@@ -1,0 +1,232 @@
+{
+  "release": "v2.1.1",
+  "wrist_profile": {
+    "kp": 8.0,
+    "kd": 0.35,
+    "effort_nm": 3.0,
+    "joints": [
+      "left_wrist_pitch_joint",
+      "left_wrist_roll_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_yaw_joint"
+    ]
+  },
+  "control_profile_sha256": "2a47b90fc6aaf3f0f7fd2a59e7bd87b0d09dd818a08d52a39cb3d17132ee79bc",
+  "regression": {
+    "v2.1.1": {
+      "actors": {
+        "rise.onnx": "4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96",
+        "velocity.onnx": "eaa9c5e0578b2da2565a95b50b71f60ae47b9e16e1ac9853158443d0388571b5",
+        "dance.onnx": "f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700"
+      },
+      "completed": 720,
+      "speed_flags": 0,
+      "contacts": [
+        [
+          81276,
+          113,
+          0.23840099981391194
+        ],
+        [
+          31415,
+          116,
+          0.7518398538429033
+        ]
+      ],
+      "peaks": 0.9547866410821575,
+      "wrist_after_entry": 0,
+      "wrist_initial": 301,
+      "joint_max_after_entry": 2.2519683919764684,
+      "worst": {
+        "right_ankle_pitch_joint": 389,
+        "left_ankle_pitch_joint": 331
+      },
+      "passed": 718,
+      "forward": 0.3313396045503846,
+      "after": 0.3310748349146623,
+      "replay": {
+        "mode": "offline",
+        "ticks": 3500,
+        "max_target_error_rad": 0.0,
+        "policy_ms_p50_p99_max": [
+          0.05325,
+          0.23979407999999997,
+          0.748541
+        ],
+        "policy_over_20ms": 0,
+        "motor_io": false
+      },
+      "endurance": {
+        "index": 0,
+        "events": [
+          [
+            0,
+            "RISE"
+          ],
+          [
+            480,
+            "TRANSFER"
+          ],
+          [
+            630,
+            "VELOCITY"
+          ],
+          [
+            1650,
+            "DANCE"
+          ],
+          [
+            2610,
+            "TRANSFER"
+          ],
+          [
+            2720,
+            "VELOCITY"
+          ],
+          [
+            16900,
+            "DANCE"
+          ],
+          [
+            17860,
+            "TRANSFER"
+          ],
+          [
+            17970,
+            "VELOCITY"
+          ]
+        ],
+        "dance": 1920,
+        "peak": 0.8678656837148121,
+        "wrist_initial_deg": 0.0,
+        "wrist_peak_deg": 0.0,
+        "wrist_after_entry_deg": 0.0,
+        "wrist_target_deg": 0.0,
+        "joint_peak_deg": 1.0588984894051077,
+        "joint_after_entry_deg": 1.0588984894051077,
+        "worst_joint": "right_ankle_pitch_joint",
+        "depth": 0.0,
+        "torque": 26.000000000000057,
+        "forward": 0.3294563215889748,
+        "after": 0.32924107927002644,
+        "stable": 213,
+        "late": 0.3289676323789235
+      }
+    }
+  },
+  "heldout": {
+    "v2.1.1": {
+      "clipped": 28,
+      "restarts": {
+        "230": 6,
+        "240": 9,
+        "250": 5,
+        "260": 0,
+        "270": 0
+      }
+    }
+  },
+  "disturbed": {
+    "v2.1": {
+      "count": 120,
+      "status": {
+        "balance": 116,
+        "Rise timeout": 4
+      },
+      "speed_flags_50hz": 14,
+      "wrist_flags_50hz": 5,
+      "max_wrist_deg": 13.411746682129843,
+      "averages": {
+        "height": 0.4115109874927319,
+        "omega": 1.4874710164370772,
+        "knee": 1.204583006121787,
+        "knee_clipped": 2.35,
+        "both": 14.758333333333333,
+        "roll_rms": 0.05168697563471728
+      },
+      "failures": [
+        32,
+        61,
+        69,
+        111
+      ]
+    },
+    "v2.1.1": {
+      "count": 120,
+      "status": {
+        "balance": 114,
+        "Rise timeout": 4,
+        "fallen": 2
+      },
+      "speed_flags_50hz": 12,
+      "wrist_flags_50hz": 5,
+      "max_wrist_deg": 13.274060088394497,
+      "averages": {
+        "height": 0.4123016194461354,
+        "omega": 1.4494713634491536,
+        "knee": 1.1919618934911624,
+        "knee_clipped": 2.05,
+        "both": 15.191666666666666,
+        "roll_rms": 0.08484260959303273
+      },
+      "failures": [
+        4,
+        35,
+        69,
+        80,
+        111,
+        113
+      ]
+    }
+  },
+  "sequences": {
+    "v2.1": {
+      "count": 120,
+      "status": {
+        "sequence": 120
+      },
+      "speed_flags_50hz": 0,
+      "wrist_flags_50hz": 0,
+      "max_wrist_deg": 0.0,
+      "averages": {
+        "height": 0.41756380795097847,
+        "omega": 1.2324900354496016,
+        "knee": 1.169869216963553,
+        "knee_clipped": 1.4333333333333333,
+        "both": 18.716666666666665,
+        "roll_rms": 0.005894518923269961
+      },
+      "failures": [],
+      "roll_rms_p50_p95_max_rad_s_7_to_9s": [
+        0.0039041950178765814,
+        0.012687780269075511,
+        0.032558772694346066
+      ]
+    },
+    "v2.1.1": {
+      "count": 120,
+      "status": {
+        "sequence": 120
+      },
+      "speed_flags_50hz": 0,
+      "wrist_flags_50hz": 0,
+      "max_wrist_deg": 0.0,
+      "averages": {
+        "height": 0.418830823348317,
+        "omega": 1.1627052618976434,
+        "knee": 1.1594752044307375,
+        "knee_clipped": 1.1,
+        "both": 20.075,
+        "roll_rms": 0.005437052967302949
+      },
+      "failures": [],
+      "roll_rms_p50_p95_max_rad_s_7_to_9s": [
+        0.00408440309593658,
+        0.01035497079924415,
+        0.033539497656606264
+      ]
+    }
+  }
+}

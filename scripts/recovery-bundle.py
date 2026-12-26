@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/recovery"
 BASE = ROOT / "runs/v2/unpacked"
 RISE_ONLY = "--rise-only" in sys.argv
-OUT = RUN / ("offline-rise" if RISE_ONLY else "offline")
+WRIST_PATCH = "--wrist-patch" in sys.argv
+SUFFIX = "-wrists" if WRIST_PATCH else ("-rise" if RISE_ONLY else "")
+OUT = RUN / ("offline" + SUFFIX)
 B = OUT / "bundle"
 SEEDS = (17732, 39126, 91247, 81276, 27182, 31415)
 WR = [18, 19, 20, 25, 26, 27]
@@ -136,17 +138,21 @@ def trial(item):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rise-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rise-only", action="store_true")
+    mode.add_argument("--wrist-patch", action="store_true")
     parser.add_argument("--tag")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
+    if args.tag and WRIST_PATCH:
+        parser.error("Build the wrist patch with recovery-wrists.py first")
     if args.tag:
         build(args.tag)
     if args.verify:
         jobs = [(seed, i) for seed in SEEDS for i in range(120)]
         with (
-            (RUN / ("regression-rise.jsonl" if RISE_ONLY else "regression.jsonl")).open(
+            (RUN / f"regression{SUFFIX}.jsonl").open(
                 "x"
             ) as fp,
             ProcessPoolExecutor(args.workers, initializer=init) as pool,

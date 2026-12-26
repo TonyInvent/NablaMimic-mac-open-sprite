@@ -9,7 +9,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/recovery"
 RISE_ONLY = "--rise-only" in sys.argv
-OUT = RUN / ("offline-rise" if RISE_ONLY else "offline")
+WRIST_PATCH = "--wrist-patch" in sys.argv
+SUFFIX = "-wrists" if WRIST_PATCH else ("-rise" if RISE_ONLY else "")
+OUT = RUN / ("offline" + SUFFIX)
 V2 = ROOT / "runs/v2/unpacked"
 sys.path.insert(0, str(RUN))
 Models = importlib.import_module(OUT.name + ".motion_controller.core").Models
@@ -41,7 +43,7 @@ def main():
                 r["gain"] = "10/0.50 v2" if RISE_ONLY else "8/0.35 all wrists"
                 records.append(r)
         print(i, sum(r["result"] == "balance" for r in records[-9:]), flush=True)
-    (RUN / ("heldout-rise.json" if RISE_ONLY else "heldout.json")).write_text(
+    (RUN / f"heldout{SUFFIX}.json").write_text(
         json.dumps(
             dict(
                 candidate=json.loads((OUT / "bundle/manifest.json").read_text())[

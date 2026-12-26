@@ -5,6 +5,7 @@ from collections import Counter
 import hashlib
 import json
 import tarfile
+import argparse
 
 import numpy as np
 import onnx
@@ -88,70 +89,139 @@ def audit():
         ]
     }
     for key, suffix in [("rise_only", "-rise"), ("all_8", "")]:
-        folder = RUN / ("offline" + suffix)
-        bundle = folder / "bundle"
-        meta = json.loads((bundle / "manifest.json").read_text())
-        assert all(
-            sha(bundle / name) == digest
-            for name, digest in {**meta["actors"], **meta["hashes"]}.items()
-        )
-        if suffix:
-            for file in [
-                "profile.npz",
-                "scene.mjb",
-                "velocity.onnx",
-                "dance.onnx",
-                "starts.npy",
-            ]:
-                assert sha(bundle / file) == sha(BASE / "bundle" / file)
-        assert sha(bundle / "rise.onnx") == sha(RUN / "models/opt09.onnx")
-        for f in (BASE / "motion_controller").glob("*.py"):
-            if f.name != "candidate_pins.py":
-                assert sha(f) == sha(folder / "motion_controller" / f.name)
-        rows = load("regression" + suffix)
-        assert len(rows) == len({(r["seed"], r["index"]) for r in rows}) == 720
-        good = [r for r in rows if r["completed"]]
-        replay = last("replay" + suffix)
-        assert (
-            replay["ticks"] == 3500
-            and replay["max_target_error_rad"] == 0
-            and not replay["motor_io"]
-        )
-        endurance = last("endurance" + suffix)
-        assert endurance["dance"] == 1920 and endurance["stable"] >= 20
-        data["regression"][key] = dict(
-            actors=meta["actors"],
-            completed=len(good),
-            speed_flags=sum(x["peak"] > 1 for x in good),
-            contacts=[
-                (r["seed"], r["index"], r["depth"]) for r in good if r["depth"] > 0
-            ],
-            peaks=max(r["peak"] for r in good),
-            wrist_after_entry=sum(r["wrist_after_entry_deg"] > 0 for r in good),
-            wrist_initial=sum(r["wrist_initial_deg"] > 0 for r in good),
-            joint_max_after_entry=max(r["joint_after_entry_deg"] for r in good),
-            worst=Counter(x["worst_joint"] for x in good),
-            passed=sum(r["depth"] == 0 and r["peak"] <= 1 for r in good),
-            forward=float(np.median([r["forward"] for r in good])),
-            after=float(np.median([r["after"] for r in good])),
-            replay=replay,
-            endurance=endurance,
-        )
-        hold = json.loads((RUN / ("heldout" + suffix + ".json")).read_text())
-        assert hold["candidate"] == meta["actors"] and len(hold["trials"]) == 45
-        data["heldout"][key] = dict(
-            clipped=hold["frozen_knee_clipped"],
-            restarts={
-                str(i): sum(
-                    r["result"] == "balance" and r["start"] == i for r in hold["trials"]
-                )
-                for i in range(230, 271, 10)
-            },
-        )
+        audit_bundle(data, key, suffix)
     (REPORT / "summary.json").write_text(
         json.dumps(data, indent=2, allow_nan=False) + "\n"
     )
     return data
+
+
+def audit_bundle(data, key, suffix):
+    folder = RUN / ("offline" + suffix)
+    bundle = folder / "bundle"
+    meta = json.loads((bundle / "manifest.json").read_text())
+    assert all(
+        sha(bundle / name) == digest
+        for name, digest in {**meta["actors"], **meta["hashes"]}.items()
+    )
+    if suffix == "-rise":
+        for file in [
+            "profile.npz",
+            "scene.mjb",
+            "velocity.onnx",
+            "dance.onnx",
+            "starts.npy",
+        ]:
+            assert sha(bundle / file) == sha(BASE / "bundle" / file)
+    assert sha(bundle / "rise.onnx") == sha(RUN / "models/opt09.onnx")
+    for f in (BASE / "motion_controller").glob("*.py"):
+        if f.name != "candidate_pins.py":
+            assert sha(f) == sha(folder / "motion_controller" / f.name)
+    rows = load("regression" + suffix)
+    assert len(rows) == len({(r["seed"], r["index"]) for r in rows}) == 720
+    good = [r for r in rows if r["completed"]]
+    replay = last("replay" + suffix)
+    assert (
+        replay["ticks"] == 3500
+        and replay["max_target_error_rad"] == 0
+        and not replay["motor_io"]
+    )
+    endurance = last("endurance" + suffix)
+    assert endurance["dance"] == 1920 and endurance["stable"] >= 20
+    data["regression"][key] = dict(
+        actors=meta["actors"],
+        completed=len(good),
+        speed_flags=sum(x["peak"] > 1 for x in good),
+        contacts=[
+            (r["seed"], r["index"], r["depth"]) for r in good if r["depth"] > 0
+        ],
+        peaks=max(r["peak"] for r in good),
+        wrist_after_entry=sum(r["wrist_after_entry_deg"] > 0 for r in good),
+        wrist_initial=sum(r["wrist_initial_deg"] > 0 for r in good),
+        joint_max_after_entry=max(r["joint_after_entry_deg"] for r in good),
+        worst=Counter(x["worst_joint"] for x in good),
+        passed=sum(r["depth"] == 0 and r["peak"] <= 1 for r in good),
+        forward=float(np.median([r["forward"] for r in good])),
+        after=float(np.median([r["after"] for r in good])),
+        replay=replay,
+        endurance=endurance,
+    )
+    hold = json.loads((RUN / ("heldout" + suffix + ".json")).read_text())
+    assert hold["candidate"] == meta["actors"] and len(hold["trials"]) == 45
+    data["heldout"][key] = dict(
+        clipped=hold["frozen_knee_clipped"],
+        restarts={
+            str(i): sum(
+                r["result"] == "balance" and r["start"] == i for r in hold["trials"]
+            )
+            for i in range(230, 271, 10)
+        },
+    )
+
+
+def wrist_patch():
+    key = "v2.1.1"
+    out = RUN / "offline-wrists"
+    b = out / "bundle"
+    v21 = RUN / "offline-rise/bundle"
+    meta = json.loads((b / "manifest.json").read_text())
+    prev = json.loads((v21 / "manifest.json").read_text())
+    assert meta["actors"] == prev["actors"]
+    assert sha(b / "starts.npy") == sha(v21 / "starts.npy")
+    with np.load(v21 / "profile.npz") as before, np.load(b / "profile.npz") as after:
+        assert set(before.files) == set(after.files)
+        wr = [i for i, name in enumerate(before["joints"]) if "wrist" in name]
+        assert len(wr) == 6
+        for field in before.files:
+            expected = before[field]
+            if field in ("kp", "kd"):
+                expected[wr] = 8.0 if field == "kp" else 0.35
+            np.testing.assert_array_equal(expected, after[field])
+    data = dict(release=key, wrist_profile=meta["wrist_profile"],
+                control_profile_sha256=meta["control_profile_sha256"],
+                regression={}, heldout={})
+    audit_bundle(data, key, "-wrists")
+    for suite, v21_file, patch_file in [
+        ("disturbed", "rise-only", "wrist-patch"),
+        ("sequences", "v2-sequences", "wrist-sequences"),
+    ]:
+        old, new = load(v21_file)[-120:], load(patch_file)
+        for x, y in zip(old, new, strict=True):
+            for field in ("index", "stress", "kick", "mu", "armature", "delay_ms",
+                          "yaw_cap", "tag", "companions"):
+                assert x[field] == y[field]
+            assert x["profile"] == "v2" and y["profile"] == "all8"
+            assert not y["companions"] and y["tag"] == "opt09"
+        data[suite] = {"v2.1": summary(old), key: summary(new)}
+        if suite == "sequences":
+            for version, rows in [("v2.1", old), (key, new)]:
+                assert all(r["stop"] >= 450 for r in rows)
+                data[suite][version]["roll_rms_p50_p95_max_rad_s_7_to_9s"] = (
+                    np.percentile([r["roll_rms"] for r in rows], [50, 95, 100]).tolist()
+                )
+    (out / "summary.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    (out / "README.md").write_text(
+        """# OpenSprite Motion Controller v2.1.1
+
+All six wrists use Kp 8, Kd 0.35 and a 3 N·m torque cap. All three v2.1 ONNX models
+are unchanged. This package supports offline replay and MuJoCo simulation only.
+The lab reported wrist roll oscillation on the robot at 10/0.50. Simulation did
+not reproduce that vibration. The new gains are unverified on hardware and the
+native fault manager expects 10/0.50. Keep this package separate from the lab
+runtime and retain all protections.
+
+Use the prepared v2 environment with NumPy and ONNX Runtime CPU. Simulation
+also requires MuJoCo 3.17.0. See summary.json for test outcomes.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+bash opensprite-motion.sh --replay
+bash opensprite-motion.sh --sim
+bash opensprite-motion.sh --endurance
+```
+"""
+    )
+    archive_bundle(out, RUN / "opensprite-motion-v2.1.1.tar.gz")
 
 
 def package(suffix):
@@ -175,6 +245,10 @@ bash opensprite-motion.sh --endurance
 """
     )
     (folder / "summary.json").write_bytes((REPORT / "summary.json").read_bytes())
+    archive_bundle(folder, RUN / ("recovery09" + suffix + "-offline.tar.gz"))
+
+
+def archive_bundle(folder, archive):
     paths = sorted(
         p
         for p in folder.rglob("*")
@@ -182,7 +256,6 @@ bash opensprite-motion.sh --endurance
     )
     sums = folder / "SHA256SUMS"
     sums.write_text("".join(f"{sha(f)}  {f.relative_to(folder)}\n" for f in paths))
-    archive = RUN / ("recovery09" + suffix + "-offline.tar.gz")
     with tarfile.open(archive, "w:gz") as z:
         for f in paths + [sums]:
             z.add(f, arcname=str(f.relative_to(folder)))
@@ -208,6 +281,11 @@ def checkpoint():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wrist-patch", action="store_true")
+    if parser.parse_args().wrist_patch:
+        wrist_patch()
+        raise SystemExit
     audit()
     checkpoint()
     for suffix in ("-rise", ""):

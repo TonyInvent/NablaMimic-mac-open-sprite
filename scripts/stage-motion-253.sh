@@ -5,7 +5,14 @@ umask 077
 tag=opensprite-motion-v1
 asset=opensprite-motion-253.tar.gz
 sha=bb9b68c03b4fce35af7f90cc66bd3db01e1dbba5f47b50df2f17c2e2d79b1a9e
-if [[ ${1:-} == --v2.1 ]]; then
+if [[ ${1:-} == --v2.1.1 ]]; then
+    tag=opensprite-motion-v2.1.1
+    asset=opensprite-motion-v2.1.1.tar.gz
+    sha=3b7766d50e3a18e90ba98cf33bae7f64b31604ba8811e32a4a0dc00091f07f3b
+    echo "Offline wrists 8/0.35. The native fault manager expects 10/0.50."
+    shift
+elif [[ ${1:-} == --v2.1 ]]; then
+    echo "Historical 10/0.50 wrist profile. Use --v2.1.1 for 8/0.35."
     tag=opensprite-motion-v2.1
     asset=opensprite-motion-v2.1.tar.gz
     sha=8a464882c5c1346101af61eda0e7f3e505a988b0781e6b25e3811484704045b7
@@ -23,7 +30,7 @@ export SPRITE_PYTHON="${SPRITE_PYTHON:-$HOME/open_sprite_runtime/.venv/bin/pytho
 unset SPRITE_BUNDLE PYTHONPATH
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 if (( $# != 0 )) && [[ $# != 2 || $1 != --archive ]]; then
-    echo "Usage: bash scripts/stage-motion-253.sh [--v2|--v2.1] [--archive FILE]" >&2
+    echo "Usage: bash scripts/stage-motion-253.sh [--v2|--v2.1|--v2.1.1] [--archive FILE]" >&2
     exit 2
 fi
 if [[ "$SPRITE_PYTHON" != /* || ! -x "$SPRITE_PYTHON" ]]; then
