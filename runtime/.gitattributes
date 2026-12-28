@@ -1,0 +1,4 @@
+# Preserve deployed source bytes and pinned calibration inputs across platforms.
+* -text whitespace=cr-at-eol
+*.md text eol=lf
+*.patch -whitespace

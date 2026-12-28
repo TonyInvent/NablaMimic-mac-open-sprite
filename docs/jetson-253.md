@@ -8,7 +8,7 @@ This procedure tests CPU inference from recorded state. No robot, Xbox, training
 
 The v2.1.1 archive includes Recovery 09 and the unchanged v2 walking and dance policies. **All six wrist joints now use Kp 8 and Kd 0.35 with unchanged 3 N·m caps.** The expected SHA-256 of `bundle/rise.onnx` is `4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96`. Keep this test separate from the native controller and its model pins. Offline parity does not establish physical recovery.
 
-The native wrist fault manager expects 10/0.50. This archive cannot substitute directly for the powered runtime. Retain the fault checks and stop after offline replay. The lab has reported wrist roll oscillation at the old gains. The new gains have only been simulated.
+The [Jetson hardware runtime](../runtime/README.md) uses the v2.1.1 wrist gains and a geometry-based parallel ankle transmission. It has separate build, profile and qualification requirements. This page covers only the offline archive. For a device-free check of the ankle solver, run the [50-pose regression](../runtime/README.md#test-the-ankles-offline).
 
 ## Give Codex this prompt at the lab
 

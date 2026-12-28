@@ -1,0 +1,87 @@
+--- a/sprite_can_shadow.cpp
++++ b/sprite_can_shadow.cpp
+@@ -36,6 +36,7 @@
+ #include "operator_disable.hpp"
+ #include "action_tx_trace.hpp"
+ #include "fault_manager.hpp"
++#include "ankle.hpp"
+ #include <linux/sockios.h>
+ 
+ namespace {
+@@ -1097,6 +1098,7 @@
+           kinematics.motor_to_joint[joint][motor] * motors[motor].last_velocity;
+     }
+   }
++  const auto blocks = ankle::feedback(motors, joint_position, joint_velocity);
+   std::array<double, kJointCount> desired_motor_position{};
+   std::array<double, kJointCount> desired_motor_velocity{};
+   std::array<double, kJointCount> joint_torque{};
+@@ -1140,13 +1142,7 @@
+       motor.preview_velocity = 0.0;
+       motor.preview_kp = 0.0;
+       motor.preview_kd = 0.0;
+-      motor.preview_feedforward_torque = 0.0;
+-      for (std::size_t joint = 0; joint < kJointCount; ++joint) {
+-        if (kinematics.joint_names[joint].find("ankle_") != std::string::npos) {
+-          motor.preview_feedforward_torque +=
+-              kinematics.motor_to_joint[joint][motor_index] * joint_torque[joint];
+-        }
+-      }
++      motor.preview_feedforward_torque = ankle::effort(blocks, joint_torque, motor_index);
+       motor.preview_initialized = true;
+     } else if (update_other_motors) {
+       motor.preview_position = desired_motor_position[motor_index];
+@@ -1815,11 +1811,19 @@
+       reset_torque_rms_monitor(motor);
+       motor.final_disabled = false;
+     }
++    ankle::Blocks hold_blocks{};
+     for (std::size_t joint = 0; joint < kJointCount; ++joint) {
+       for (std::size_t motor = 0; motor < kJointCount; ++motor) {
+         target_joint[joint] += kinematics.motor_to_joint[joint][motor] *
+             (motors[motor].captured_position - kinematics.motor_offset[motor]);
+       }
++    }
++
++    for (int side=0;side<2;++side) {
++      const int i=ankle::motor(side), j=ankle::joint(side);
++      const auto q=ankle::inverse(side,{motors[i].captured_position,motors[i+1].captured_position});
++      target_joint[j]=q.value.x;
++      target_joint[j+1]=q.value.y;
+     }
+ 
+     for (auto& motor : motors) {
+@@ -1851,6 +1855,7 @@
+                 motors[motor].last_velocity;
+           }
+         }
++        hold_blocks=ankle::feedback(motors,position,velocity);
+         joint_torque.fill(0.0);
+         for (std::size_t offset = 0; offset < controlled_joints.size(); ++offset) {
+           const std::size_t joint = controlled_joints[offset];
+@@ -1877,6 +1882,8 @@
+           for (std::size_t joint = 0; joint < kJointCount; ++joint) {
+             feedforward += kinematics.motor_to_joint[joint][index] * joint_torque[joint];
+           }
++          if (motor.name.find("ankle_motor") != std::string::npos)
++            feedforward=ankle::effort(hold_blocks,joint_torque,index);
+           if (std::abs(feedforward) > 0.10) {
+             throw std::runtime_error("differential motor torque cap failed for " + motor.name);
+           }
+@@ -2118,12 +2125,15 @@
+       publish(slot, preparation_start, true);
+       if (!ipc.has_target || !all_seen()) continue;
+ 
+-      std::array<double, kJointCount> measured_joint{};
++      std::array<double, kJointCount> measured_joint{}, measured_speed{};
+       for (std::size_t joint = 0; joint < kJointCount; ++joint) {
+         for (std::size_t motor = 0; motor < kJointCount; ++motor) {
+           measured_joint[joint] += kinematics.motor_to_joint[joint][motor] *
+               (motors[motor].last_position - kinematics.motor_offset[motor]);
+         }
++      }
++      ankle::feedback(motors, measured_joint, measured_speed);
++      for (std::size_t joint = 0; joint < kJointCount; ++joint) {
+         const double position_delta =
+             ipc.latest_target.position_rad[joint] - measured_joint[joint];
+         auto startup_error = [&](const std::string& field, double value) {

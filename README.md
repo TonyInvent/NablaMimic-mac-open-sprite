@@ -17,7 +17,9 @@ One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
 
 **v2.1.1 uses Kp 8 and Kd 0.35 on both wrists, across yaw, pitch and roll.** Each joint retains its 3 N·m torque cap. The three v2.1 policies and 50 Hz supervisor are unchanged. Recovery 09 stands up from a face-up start, XSoma handles Xbox walking, and holding A for two seconds at rest triggers XMimic’s **Pocket Funk**. Press LT again after the dance to walk.
 
-**Offline only.** The lab [reported wrist roll oscillation](results/controller-v2/hardware/00PvNakb/README.md) at 10/0.50. MuJoCo missed that vibration. The new gains remain unverified on hardware, and the native wrist fault manager expects the old values. This package has no CAN or motor output.
+**[Parallel ankle control on Jetson 253](runtime/README.md)** uses the FreeCAD linkage geometry to recover pitch and roll from both encoders and map joint torques to motors A and B at **500 Hz**. [Run the C++ test](runtime/README.md#test-the-ankles-offline) against 25 measured poses per ankle or [inspect the Jacobian and Newton solver](runtime/calibration/LINKAGE.md).
+
+The v2.1.1 release archive and the demo above run offline. The separate [hardware runtime](runtime/start-rise.sh) supports a powered rise and stationary balance test. Xbox walking and dance are available in the simulation. The lab [reported wrist roll oscillation](results/controller-v2/hardware/00PvNakb/README.md) at the previous 10/0.50 gains.
 
 **Simulation results.** v2.1.1 completed **120/120** randomized sequences and reached balance in **114/120** disturbed starts (v2.1 reached 116). All 720 standard sequences finished, with two self-contact exceptions. Simulated restarts at 5.2 and 5.4 seconds into the recorded failure still failed. [See wrist speed measurements and limitations](results/controller-v2.1.1/README.md).
 

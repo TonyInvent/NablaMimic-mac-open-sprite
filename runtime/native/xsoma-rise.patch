@@ -1,0 +1,631 @@
+--- a/sprite_can_shadow.cpp
++++ b/sprite_can_shadow.cpp
+@@ -35,6 +35,7 @@
+ #include "sling_window.hpp"
+ #include "operator_disable.hpp"
+ #include "action_tx_trace.hpp"
++#include "fault_manager.hpp"
+ #include <linux/sockios.h>
+ 
+ namespace {
+@@ -69,6 +70,13 @@
+   double position_rad[kJointCount];
+   double velocity_rad_s[kJointCount];
+ };
++
++// Only the rise supervisor receives v2. The actor and other XSoma clients keep v1.
++struct RiseStatePacket {
++  StatePacket state;
++  double feedback_nm[kJointCount];
++};
++static_assert(sizeof(RiseStatePacket) == 776, "rise state IPC ABI drift");
+ 
+ struct TargetPacket {
+   char magic[4];
+@@ -90,6 +98,7 @@
+ static_assert(sizeof(TargetPacket) == 1280, "target IPC ABI drift");
+ 
+ struct Motor {
++  sprite_faults::Axis faults{};
+   std::string name;
+   std::string interface;
+   int can_id = 0;
+@@ -112,6 +121,20 @@
+   bool feedback_torque_observe_only = false;
+   std::size_t feedback_torque_excursions = 0, feedback_torque_full_scale_samples = 0;
+   double first_torque_excursion_position = 0., first_torque_excursion_velocity = 0.;
++  bool rise_wrist = false, monitor_wrist_load = false, wrist_warning = false;
++  double wrist_peak_signed_nm = 0.;
++  std::size_t wrist_warning_samples = 0, wrist_warning_episodes = 0;
++  double wrist_max_excess = 0.;
++  double last_feedback_nm = 0.;
++  std::int64_t first_torque_rx_ns = 0, first_torque_observed_ns = 0;
++  unsigned first_torque_raw = 0;
++  struct DriveFault {
++    std::array<unsigned char, 8> data{};
++    std::int64_t observed_ns = 0;
++    std::size_t count = 0;
++    int expected_status = -1;
++    bool shutdown = false;
++  } drive_fault{};
+   double first_torque_excursion_nm = 0.;
+   double mos_temperature_limit = 0.0;
+   double rotor_temperature_limit = 0.0;
+@@ -190,6 +213,8 @@
+   std::string config;
+   std::string output;
+   double duration_s = 10.0;
++  bool rise_session = false;
++  bool explicit_duration = false;
+   int cpu = 5;
+   std::string acknowledgement;
+   std::string extended_policy_actuation_acknowledgement;
+@@ -241,6 +266,8 @@
+   bool has_target = false;
+   std::size_t motor_preview_count = 0;
+   std::vector<PolicyCycleTiming> timing;
++  bool bounded_history = false;
++  bool rise_feedback = false;
+   const char* deadline_stage = "";
+   std::string missing_feedback_motor;
+ };
+@@ -559,7 +586,11 @@
+     };
+     if (argument == "--config") result.config = value();
+     else if (argument == "--output") result.output = value();
+-    else if (argument == "--duration") result.duration_s = number(value());
++    else if (argument == "--duration") {
++      result.explicit_duration = true;
++      result.duration_s = number(value());
++    }
++    else if (argument == "--rise-session") result.rise_session = true;
+     else if (argument == "--cpu") result.cpu = static_cast<int>(number(value()));
+     else if (argument == "--acknowledge-hardware-tx") result.acknowledgement = value();
+     else if (argument == "--extended-policy-actuation-acknowledgement") {
+@@ -599,6 +630,11 @@
+   if (result.config.empty() || result.output.empty()) {
+     throw std::runtime_error("--config and --output are required");
+   }
++  if (result.rise_session && (result.explicit_duration || result.cpu != 2 ||
++      !result.supermimic_commissioning || !result.direct_policy_start ||
++      !result.tracked_startup || !result.coherent_action_send || result.xbox_body_admission ||
++      result.walk_speed != 0 || result.sling_ready_fd >= 0 || result.operator_status_fd >= 0))
++    throw std::runtime_error("Rise requires exclusive tracked full-body commissioning");
+   const bool xbox_extended = result.xbox_body_admission && result.duration_s == sprite_policy::kXboxDurationSeconds;
+   if (!(result.duration_s > 0.0 && (result.duration_s <= 120.0 || xbox_extended))) {
+     throw std::runtime_error("duration exceeds the permitted profile");
+@@ -636,11 +672,13 @@
+       (result.measured_pose_hold || result.saturate_policy_torque || result.bounded_shadow_preview ||
+        !result.extended_policy_actuation_acknowledgement.empty() || result.ipc_socket.empty() ||
+        result.joint_safety_config.empty() ||
+-       (!sling && !supermimic_extended && result.duration_s > (result.policy_actuation ? 2.0 : 10.0)) ||
++       (!sling && !result.rise_session && !supermimic_extended && result.duration_s > (result.policy_actuation ? 2.0 : 10.0)) ||
+        result.duration_s < 0.02 || std::abs(result.duration_s * 50 - std::round(result.duration_s * 50)) > 1.0e-9)) {
+     throw std::runtime_error("SuperMimic commissioning requires strict IPC and a bounded duration");
+   }
+-  const std::string required_ack = result.xbox_body_admission
++  const std::string required_ack = result.rise_session
++      ? (result.policy_actuation ? "NABLA_RISE_LOCAL_OPERATOR" : "NABLA_RISE_ZERO_GAIN")
++      : result.xbox_body_admission
+       ? (result.policy_actuation ? "ENABLE_SUPERMIMIC_MACMIMIC_XBOX_300S_070" : "PREVIEW_SUPERMIMIC_MACMIMIC_XBOX_300S_070")
+       : walking
+       ? std::string(result.policy_actuation ? "ENABLE_SUPERMIMIC_WALK_" : "PREVIEW_SUPERMIMIC_WALK_") +
+@@ -898,9 +936,10 @@
+ 
+ void send_state_packet(IpcSocket& ipc, const std::vector<Motor>& motors,
+                        std::uint64_t motor_hash, std::int64_t now_ns, bool strict = false) {
+-  StatePacket packet{};
++  RiseStatePacket frame{};
++  StatePacket& packet = frame.state;
+   std::memcpy(packet.magic, "SPRT", 4);
+-  packet.version = kIpcVersion;
++  packet.version = ipc.rise_feedback ? 2 : kIpcVersion;
+   packet.kind = kStateKind;
+   packet.sequence = ++ipc.state_sequence;
+   packet.monotonic_ns = now_ns;
+@@ -913,14 +952,17 @@
+     }
+     packet.position_rad[index] = motors[index].last_position;
+     packet.velocity_rad_s[index] = motors[index].last_velocity;
++    frame.feedback_nm[index] = motors[index].last_feedback_nm;
+   }
+   if (strict) {
++    if (ipc.bounded_history && ipc.timing.size() == 4096) ipc.timing.clear();
+     ipc.timing.push_back({packet.sequence, packet.monotonic_ns, 0, 0, 0, 0, oldest_motor});
+     check_policy_cycle_deadline(ipc, packet.monotonic_ns, now_ns, "can_feedback_age_at_publish");
+     ipc.source_feedback_ns = packet.monotonic_ns;
+   }
+-  const ssize_t sent = send(ipc.client_fd, &packet, sizeof(packet), MSG_DONTWAIT | MSG_NOSIGNAL);
+-  if (sent != static_cast<ssize_t>(sizeof(packet))) {
++  const auto bytes = ipc.rise_feedback ? sizeof(frame) : sizeof(packet);
++  const ssize_t sent = send(ipc.client_fd, &frame, bytes, MSG_DONTWAIT | MSG_NOSIGNAL);
++  if (sent != static_cast<ssize_t>(bytes)) {
+     throw std::runtime_error("failed to publish native state IPC packet");
+   }
+   if (strict) ipc.timing.back().publish_ns = now_ns;
+@@ -1088,7 +1130,13 @@
+         if (motor.name == "right_ankle_motor_a") ankle_motors[2] = &motor;
+         if (motor.name == "right_ankle_motor_b") ankle_motors[3] = &motor;
+       }
+-      motor.preview_position = motor.last_position;
++      // The host computes ankle torque from unmodified feedback. Only bound
++      // the zero-gain position field carried by the motor protocol.
++      if (!std::isfinite(motor.last_position) || motor.last_position < motor.hard_position_min ||
++          motor.last_position > motor.hard_position_max)
++        throw std::runtime_error("invalid ankle feedback for " + motor.name);
++      motor.preview_position = std::clamp(motor.last_position, motor.soft_position_min,
++                                          motor.soft_position_max);
+       motor.preview_velocity = 0.0;
+       motor.preview_kp = 0.0;
+       motor.preview_kd = 0.0;
+@@ -1256,102 +1304,13 @@
+       static_cast<std::uint8_t>(torque)};
+ }
+ 
+-std::array<std::uint8_t, 8> protected_policy_payload(Motor& motor, bool bounded = false,
+-                                                      bool pd_position_saturation = false) {
+-  constexpr double tolerance = 1.0e-9;
+-  const double position = motor.preview_position;
+-  const double velocity = motor.preview_velocity;
+-  const double kp = motor.preview_kp;
+-  const double kd = motor.preview_kd;
+-  const double feedforward = motor.preview_feedforward_torque;
+-  if (!motor.preview_initialized || !std::isfinite(position) ||
+-      !std::isfinite(velocity) || !std::isfinite(kp) || !std::isfinite(kd) ||
+-      !std::isfinite(feedforward) ||
+-      position < motor.soft_position_min - tolerance ||
+-      position > motor.soft_position_max + tolerance ||
+-      position < motor.hard_position_min - tolerance ||
+-      position > motor.hard_position_max + tolerance ||
+-      position < motor.position_min - tolerance ||
+-      position > motor.position_max + tolerance ||
+-      std::abs(velocity) > motor.deployment_velocity_max + tolerance ||
+-      kp < 0.0 || kp > 500.0 || kd < 0.0 || kd > 5.0) {
+-    throw std::runtime_error("protected policy command envelope failed for " + motor.name);
+-  }
+-  auto p = encode_uint(position, motor.position_min, motor.position_max, 16);
+-  const auto v = encode_uint(velocity, motor.velocity_min, motor.velocity_max, 12);
+-  auto kp_raw = encode_uint(kp, 0.0, 500.0, 12);
+-  auto kd_raw = encode_uint(kd, 0.0, 5.0, 12);
+-  auto torque = encode_uint(feedforward, motor.torque_min, motor.torque_max, 12);
+-  const double encoded_velocity = decode_uint(v, motor.velocity_min, motor.velocity_max, 12);
+-  const auto estimate = [&]() {
+-    return decode_uint(kp_raw, 0.0, 500.0, 12) *
+-        (decode_uint(p, motor.position_min, motor.position_max, 16) - motor.last_position) +
+-        decode_uint(kd_raw, 0.0, 5.0, 12) * (encoded_velocity - motor.last_velocity) +
+-        decode_uint(torque, motor.torque_min, motor.torque_max, 12);
+-  };
+-  double estimated = estimate();
+-  if (pd_position_saturation) {
+-    double lower = std::max({motor.soft_position_min, motor.hard_position_min, motor.position_min});
+-    double upper = std::min({motor.soft_position_max, motor.hard_position_max, motor.position_max});
+-    const double encoded_kp = decode_uint(kp_raw, 0.0, 500.0, 12);
+-    if (encoded_kp > 0.0) {
+-      const double offset_torque =
+-          decode_uint(kd_raw, 0.0, 5.0, 12) * (encoded_velocity - motor.last_velocity) +
+-          decode_uint(torque, motor.torque_min, motor.torque_max, 12);
+-      const double cap = motor.commissioning_torque_cap;
+-      lower = std::max(lower, motor.last_position + (-cap - offset_torque) / encoded_kp);
+-      upper = std::min(upper, motor.last_position + (cap - offset_torque) / encoded_kp);
+-    }
+-    const double codes_per_rad = 65535.0 / (motor.position_max - motor.position_min);
+-    const double first = std::ceil((lower - motor.position_min) * codes_per_rad);
+-    const double last = std::floor((upper - motor.position_min) * codes_per_rad);
+-    if (!(0.0 <= first && first <= last && last <= 65535.0)) {
+-      throw std::runtime_error("no safe quantized PD position for " + motor.name);
+-    }
+-    if (std::abs(estimated) > motor.commissioning_torque_cap) ++motor.policy_torque_saturation_count;
+-    p = std::clamp(p, static_cast<std::uint32_t>(first), static_cast<std::uint32_t>(last));
+-    estimated = estimate();
+-  }
+-  // Re-evaluate the actual wire values against the latest feedback. Reducing
+-  // impedance and feedforward together preserves cancellation; never shift the
+-  // target out of its validated envelope or relax the final torque guard.
+-  if (!pd_position_saturation && bounded && std::isfinite(estimated) &&
+-      std::abs(estimated) > motor.commissioning_torque_cap + tolerance) {
+-    double scale = 1.0;
+-    for (int attempt = 0; attempt < 32 &&
+-         std::abs(estimated) > motor.commissioning_torque_cap + tolerance; ++attempt) {
+-      scale *= std::min(0.9, 0.95 * motor.commissioning_torque_cap / std::abs(estimated));
+-      kp_raw = encode_uint(kp * scale, 0.0, 500.0, 12);
+-      kd_raw = encode_uint(kd * scale, 0.0, 5.0, 12);
+-      torque = encode_uint(feedforward * scale, motor.torque_min, motor.torque_max, 12);
+-      estimated = estimate();
+-    }
+-    ++motor.policy_torque_saturation_count;
+-  }
+-  // The commissioning cap applies to total motor torque, not each impedance
+-  // component. The preview invariant already bounds feedforward by protocol
+-  // TMAX; coupled feedforward may be partially cancelled by the PD terms.
+-  if (!std::isfinite(estimated) ||
+-      std::abs(estimated) > motor.commissioning_torque_cap + tolerance) {
+-    throw std::runtime_error("protected policy torque cap failed for " + motor.name +
+-        " encoded_nm=" + std::to_string(estimated) +
+-        " cap_nm=" + std::to_string(motor.commissioning_torque_cap) +
+-        " q=" + std::to_string(motor.last_position) +
+-        " qd=" + std::to_string(motor.last_velocity));
+-  }
+-  motor.maximum_abs_commanded_torque =
+-      std::max(motor.maximum_abs_commanded_torque, std::abs(estimated));
+-  return {
+-      static_cast<std::uint8_t>(p >> 8), static_cast<std::uint8_t>(p),
+-      static_cast<std::uint8_t>(v >> 4),
+-      static_cast<std::uint8_t>((v & 0xF) << 4 | kp_raw >> 8),
+-      static_cast<std::uint8_t>(kp_raw), static_cast<std::uint8_t>(kd_raw >> 4),
+-      static_cast<std::uint8_t>((kd_raw & 0xF) << 4 | torque >> 8),
+-      static_cast<std::uint8_t>(torque)};
+-}
++#include "pd_payload.inc"
+ 
+ void send_payload(Socket& socket, Motor& motor,
+                   const std::array<std::uint8_t, 8>& data) {
++#ifdef NABLA_QUALIFICATION_ONLY
++  throw std::runtime_error("Qualification build prohibits payloads and special commands");
++#endif
+   canfd_frame frame{};
+   frame.can_id = static_cast<canid_t>(motor.can_id);
+   frame.len = 8;
+@@ -1540,22 +1499,95 @@
+   throw std::runtime_error("missing, stale or future kernel CAN feedback timestamp");
+ }
+ 
++bool rise_wrist_axis(const std::string& name) {
++  return sprite_faults::wrist(name);
++}
++
++bool wrist_load_axis(const std::string& name) {
++  return rise_wrist_axis(name) || name == "left_wrist_yaw_motor" || name == "right_wrist_yaw_motor";
++}
++
++// Observe each valid CAN reply, including peaks between supervisor publications.
++// Preserve the signed sample. Position excursions are separate telemetry.
++void observe_wrist_load(Motor& m, double feedback_nm) noexcept {
++  if (std::abs(feedback_nm) > std::abs(m.wrist_peak_signed_nm))
++    m.wrist_peak_signed_nm = feedback_nm;
++  const bool above = std::abs(feedback_nm) > m.rated_torque;
++  if (above) {
++    ++m.wrist_warning_samples;
++    if (!m.wrist_warning) ++m.wrist_warning_episodes;
++  }
++  m.wrist_warning = above;
++  m.wrist_max_excess = std::max({m.wrist_max_excess, m.soft_position_min - m.last_position,
++                                 m.last_position - m.soft_position_max});
++}
++
++// In the V2 rise profile only, pitch and roll loads come from the drive status.
++// Identity, status, temperature, timestamp, angle and speed checks remain independent.
++void configure_rise_feedback(Motor& m, const std::vector<JointSafety>& joints) {
++  m.rise_wrist = rise_wrist_axis(m.name);
++  m.monitor_wrist_load = wrist_load_axis(m.name);
++  m.faults.hip_status_only = m.faults.local = m.feedback_torque_observe_only = false;
++  if (!m.rise_wrist) return;
++  const auto name = m.name.substr(0, m.name.size() - 5) + "joint";
++  const auto j = std::find_if(joints.begin(), joints.end(),
++                              [&](const JointSafety& joint) { return joint.name == name; });
++  if (j == joints.end()) throw std::runtime_error("Missing wrist joint " + name);
++  if (sprite_faults::wrist_gains(j->kp_max, j->kd_max)) {
++    if (m.rated_torque != .8 || m.mechanical_peak_torque != 3. ||
++        m.feedback_torque_cap != 3. || m.torque_min != -5. || m.torque_max != 5.)
++      throw std::runtime_error("Unexpected V2 wrist profile for " + m.name);
++    m.faults.local = m.feedback_torque_observe_only = true;
++  }
++}
++
++// Only the verified V2 six-axis hip profile uses drive status for load faults.
++// Hip telemetry is independent of the wrist command fallback.
++void configure_hip_feedback(std::vector<Motor>& motors, const std::vector<JointSafety>& joints) {
++  const auto wrists=std::count_if(motors.begin(),motors.end(),
++      [](const auto& m){return m.faults.local;});
++  if (!wrists) return;
++  if (wrists!=4) throw std::runtime_error("Incomplete V2 wrist profile");
++  std::array<Motor*,6> hips{};
++  int index=0;
++  for (const std::string side:{"left","right"}) {
++    int id=0;
++    for (const std::string axis:{"pitch","roll","yaw"}) {
++      ++id;
++      const auto prefix=side+"_hip_"+axis+"_";
++      const auto hip=std::find_if(motors.begin(),motors.end(),
++          [&](const auto& m){return m.name==prefix+"motor";});
++      const auto joint=std::find_if(joints.begin(),joints.end(),
++          [&](const auto& j){return j.name==prefix+"joint";});
++      if (hip==motors.end() || joint==joints.end() ||
++          joint->kp_max!=(id==2 ? 150. : 130.) || joint->kd_max!=5. ||
++          hip->interface!=(side=="left" ? "kcan1" : "kcan2") ||
++          hip->can_id!=id || hip->master_id!=16+id ||
++          hip->rated_torque!=14. || hip->mechanical_peak_torque!=40. ||
++          hip->poll_rate_hz!=50 || hip->torque_min!=-28. || hip->torque_max!=28. ||
++          !(std::abs(hip->feedback_torque_cap-(28.-28./4095.))<=1e-9) ||
++          hip->faults.local)
++        throw std::runtime_error("Unexpected V2 hip profile for "+prefix+"motor");
++      hips[index++]=&*hip;
++    }
++  }
++  for (auto* hip:hips) hip->faults.hip_status_only=hip->feedback_torque_observe_only=true;
++}
++
+ void check_dynamic_feedback(Motor& motor, double feedback_torque, unsigned raw_torque) {
+   const bool torque_excursion = std::abs(feedback_torque) > motor.feedback_torque_cap;
+   if (raw_torque == 0 || raw_torque == 4095) ++motor.feedback_torque_full_scale_samples;
+   if (torque_excursion) {
+     if (motor.feedback_torque_excursions++ == 0) {
++      motor.first_torque_rx_ns = motor.feedback_ns;
++      motor.first_torque_observed_ns = monotonic_ns();
++      motor.first_torque_raw = raw_torque;
+       motor.first_torque_excursion_position = motor.last_position;
+       motor.first_torque_excursion_velocity = motor.last_velocity;
+       motor.first_torque_excursion_nm = feedback_torque;
+     }
+   }
+-  const char* reason = nullptr;
+-  if (motor.last_position < motor.hard_position_min || motor.last_position > motor.hard_position_max)
+-    reason = "position";
+-  else if (std::abs(motor.last_velocity) > motor.deployment_velocity_max) reason = "velocity";
+-  else if (torque_excursion && !motor.feedback_torque_observe_only) reason = "feedback_torque";
+-  if (reason) {
++  if (const char* reason = motor.faults.feedback(motor, feedback_torque, raw_torque)) {
+     std::ostringstream message;
+     message << "protected-policy dynamic guard failed for " << motor.name << " reason=" << reason
+             << " q=" << motor.last_position << " q_min=" << motor.hard_position_min
+@@ -1564,6 +1596,53 @@
+             << " tau_observation_boundary=" << motor.feedback_torque_cap;
+     throw std::runtime_error(message.str());
+   }
++}
++
++// Damiao J3507-2EC, manual V1.2, pp. 11, 14-15. Check identity first.
++const char* drive_fault_name(const Motor& m) {
++  const unsigned char header = m.drive_fault.data[0];
++  if ((header & 15) != m.can_id) return "identity_mismatch";
++  switch (header >> 4) {
++    case 0: return "unexpected_disabled";
++    case 1: return "unexpected_enabled";
++    case 3: return "output_shaft_calibration";
++    case 4: return "sensor_output";
++    case 5: return "motor_encoder_calibration";
++    case 8: return "over_voltage";
++    case 9: return "under_voltage";
++    case 10: return "over_current";
++    case 11: return "mos_over_temperature";
++    case 12: return "motor_coil_over_temperature";
++    case 13: return "communication_lost";
++    case 14: return "overload";
++    default: return "unknown_status";
++  }
++}
++
++// Format after the control loop. Never feed fault telemetry into the state estimator.
++std::string drive_fault_json(const Motor& m) {
++  const auto& f = m.drive_fault;
++  if (!f.count) return "null";
++  const auto& d = f.data;
++  const bool matched = (d[0] & 15) == m.can_id;
++  std::ostringstream out;
++  out << "{\"reason\":\"" << drive_fault_name(m)
++      << "\",\"interface\":\"" << m.interface << "\",\"feedback_id\":" << m.master_id
++      << ",\"expected_id\":" << m.can_id << ",\"reported_id\":" << (d[0] & 15)
++      << ",\"status\":" << (d[0] >> 4) << ",\"expected_status\":" << f.expected_status
++      << ",\"observed_monotonic_ns\":" << f.observed_ns
++      << ",\"shutdown\":" << (f.shutdown ? "true" : "false")
++      << ",\"invalid_frames\":" << f.count << ",\"first_payload_hex\":\"";
++  for (auto byte : d) out << std::hex << std::setw(2) << std::setfill('0') << int(byte);
++  out << std::dec << "\"";
++  if (matched) {
++    out << ",\"position_rad\":" << decode_uint(d[1]*256+d[2],m.position_min,m.position_max,16)
++        << ",\"velocity_rad_s\":" << decode_uint(d[3]*16+(d[4]>>4),m.velocity_min,m.velocity_max,12)
++        << ",\"feedback_nm\":" << decode_uint((d[4]&15)*256+d[5],m.torque_min,m.torque_max,12)
++        << ",\"mos_c\":" << int(d[6]) << ",\"coil_c\":" << int(d[7]);
++  }
++  out << "}";
++  return out.str();
+ }
+ 
+ void drain_policy_feedback(
+@@ -1590,17 +1669,27 @@
+       if (found == feedback_map.end()) continue;
+       auto& motor = motors[found->second];
+       if (timestamp_feedback && feedback_ns <= motor.feedback_ns) {
++        motor.faults.stop("timestamp_regression");
+         throw std::runtime_error("CAN feedback timestamp regressed for " + motor.name);
+       }
+       const int controller_id = frame.data[0] & 0x0F;
+       const int status_code = (frame.data[0] >> 4) & 0x0F;
+-      const bool status_valid = expected_status >= 0
+-          ? status_code == expected_status
+-          : status_code == 0 || status_code == 1;
+-      if (controller_id != motor.can_id || !status_valid) {
+-        if (expected_status < 0) continue;
++      if (!sprite_faults::Axis::valid_reply(motor.can_id, controller_id, expected_status, status_code)) {
++        auto& fault = motor.drive_fault;
++        const bool shutdown = expected_status < 0 && !enforce_dynamic_guards;
++        if (fault.count++ == 0) {
++          std::copy_n(frame.data, 8, fault.data.begin());
++          fault.observed_ns = monotonic_ns();
++          fault.expected_status = expected_status;
++          fault.shutdown = shutdown;
++        }
++        motor.final_disabled = false;
++        // During shutdown keep polling all buses for positive disabled readbacks.
++        // The startup grace window accepts 0/1 only, never a drive fault.
++        motor.faults.stop(drive_fault_name(motor));
++        if (shutdown) continue;
+         std::ostringstream message;
+-        message << "protected-policy identity/status failed for " << motor.name
++        message << "protected-policy " << drive_fault_name(motor) << " for " << motor.name
+                 << " interface=" << can_socket.interface
+                 << " feedback_id=0x" << std::hex << frame_id << std::dec
+                 << " controller_id=" << controller_id
+@@ -1622,6 +1711,9 @@
+       const double feedback_torque =
+           decode_uint(raw_torque, motor.torque_min, motor.torque_max, 12);
+       motor.last_status_code = status_code;
++      motor.last_feedback_nm = feedback_torque;
++      if (enforce_dynamic_guards && motor.monitor_wrist_load)
++        observe_wrist_load(motor, feedback_torque);
+       if (timestamp_feedback) motor.feedback_ns = feedback_ns;
+       motor.maximum_abs_speed =
+           std::max(motor.maximum_abs_speed, std::abs(motor.last_velocity));
+@@ -1640,16 +1732,9 @@
+           std::max(motor.maximum_rotor_temperature, static_cast<int>(frame.data[7]));
+       if (monitor_sample) update_temperature_filter(
+           motor, static_cast<double>(frame.data[6]), static_cast<double>(frame.data[7]));
+-      if (frame.data[6] >= motor.mos_temperature_limit ||
+-          frame.data[7] >= motor.rotor_temperature_limit) {
+-        throw std::runtime_error("protected-policy temperature failed for " + motor.name);
+-      }
+-      if (enforce_dynamic_guards &&
+-          (motor.filtered_mos_temperature >= motor.filtered_mos_temperature_limit ||
+-           motor.filtered_rotor_temperature >= motor.filtered_rotor_temperature_limit)) {
+-        throw std::runtime_error(
+-            "protected-policy filtered temperature guard failed for " + motor.name);
+-      }
++      if (const char* reason = motor.faults.temperature(
++              motor, frame.data[6], frame.data[7], enforce_dynamic_guards))
++        throw std::runtime_error(std::string("protected-policy ") + reason + " failed for " + motor.name);
+       if (enforce_dynamic_guards) check_dynamic_feedback(motor, feedback_torque, raw_torque);
+       ++motor.rx_count;
+       motor.seen = true;
+@@ -1903,6 +1988,7 @@
+   std::string failure;
+   const bool strict = options.supermimic_commissioning;
+   const bool powered = options.policy_actuation;
++  const auto session_start = monotonic_ns();
+   const bool bound_command = options.saturate_policy_torque;
+   const bool pd_position_saturation = options.tracked_startup;
+   const bool sling = options.sling_ready_fd >= 0;
+@@ -1999,9 +2085,17 @@
+       if (prctl(PR_SET_TIMERSLACK, 1UL, 0UL, 0UL, 0UL) != 0)
+         throw std::runtime_error("cannot set strict CAN timer slack");
+       pack_supermimic_polls(motors);
+-      ipc.timing.reserve(1 + transport_slots / 40);
++      ipc.bounded_history = options.rise_session;
++      ipc.rise_feedback = options.rise_session;
++      if (options.rise_session && !memory_locked) throw std::runtime_error("Rise requires locked memory");
++      ipc.timing.reserve(options.rise_session ? 4096 : 1 + transport_slots / 40);
++    }
++    if (options.rise_session) {
++      for (auto& motor : motors) configure_rise_feedback(motor, joint_safety);
++      configure_hip_feedback(motors, joint_safety);
+     }
+     if (pd_position_saturation) use_peak_pd_command_caps(motors);
++    if (options.rise_session) sprite_faults::apply_wrist_effort_ceiling(motors);
+     // Keep every drive disabled while obtaining complete state, live IMU policy
+     // output, and the first zero-gain measured-pose startup target.
+     constexpr std::size_t preparation_slots = 4000;
+@@ -2085,6 +2179,7 @@
+       check_policy_cycle_deadline(ipc, ipc.source_feedback_ns, monotonic_ns(), "startup_before_enable");
+     }
+     if (powered) {
++      if (g_shutdown_requested) throw std::runtime_error("shutdown before enable");
+       for (auto& motor : motors) {
+         ++enable_attempts;
+         send_special(sockets[socket_index.at(motor.interface)], motor, 0xFC);
+@@ -2096,7 +2191,7 @@
+ 
+     last_published_cycle = std::numeric_limits<std::size_t>::max();
+     const std::int64_t start_ns = monotonic_ns() + 20'000'000LL;
+-    for (std::size_t slot = 0; slot < transport_slots; ++slot) {
++    for (std::size_t slot = 0; options.rise_session || slot < transport_slots; ++slot) {
+       if (g_shutdown_requested) {
+         throw std::runtime_error("protected-policy shutdown signal received");
+       }
+@@ -2272,6 +2367,7 @@
+     }
+   } catch (const std::exception& error) {
+     failure = error.what();
++    if (options.rise_session && failure == sprite_policy::operator_disable_reason) failure.clear();
+     if (sling && failure == sprite_policy::operator_disable_reason) {
+       try { emit_status("OPERATOR_DISABLE\n"); }
+       catch (const std::exception&) { /* Continue to motor disable even if the status pipe fails. */ }
+@@ -2327,6 +2423,8 @@
+     drain_policy_feedback(sockets, motors, feedback_map, powered ? -1 : 0, false);
+     if (verify_tx_failed) append_failure("at least one final disabled-state poll failed");
+     for (const auto& motor : motors) {
++      if (motor.drive_fault.shutdown)
++        append_failure(std::string("shutdown feedback ") + drive_fault_name(motor) + " for " + motor.name);
+       if (!motor.final_disabled) {
+         throw std::runtime_error("final disabled verification failed for " + motor.name);
+       }
+@@ -2349,7 +2447,9 @@
+   report << std::fixed << std::setprecision(6)
+       << "{\n  \"mode\": \"" << (powered ? "native_suspended_protected_policy_actuation"
+                                                : "native_supermimic_zero_gain_writeback") << "\",\n"
+-      << "  \"duration_s\": " << options.duration_s << ",\n"
++      << "  \"duration_s\": " << (options.rise_session ?
++          (monotonic_ns() - session_start) / 1e9 : options.duration_s) << ",\n"
++      << "  \"rise_session\": " << (options.rise_session ? "true" : "false") << ",\n"
+       << "  \"memory_locked\": " << (memory_locked ? "true" : "false") << ",\n"
+       << "  \"deadline_misses\": " << deadline_misses << ",\n"
+       << "  \"maximum_lateness_ms\": " << maximum_lateness_ms << ",\n"
+@@ -2387,6 +2487,19 @@
+     report << "    \"" << motor.name << "\": {"
+         << "\"tx\": " << active_tx[index] << ", \"rx\": " << active_rx[index]
+         << ", \"commissioning_torque_cap_nm\": " << motor.commissioning_torque_cap
++        << ", \"fault_manager\": ";
++    motor.faults.report(report);
++    report << ", \"rise_wrist\": " << (motor.rise_wrist ? "true" : "false")
++        << ", \"monitor_wrist_load\": " << (motor.monitor_wrist_load ? "true" : "false")
++        << ", \"wrist_rated_nm\": " << motor.rated_torque
++        << ", \"wrist_peak_signed_nm\": " << motor.wrist_peak_signed_nm
++        << ", \"wrist_over_rated_samples\": " << motor.wrist_warning_samples
++        << ", \"wrist_over_rated_episodes\": " << motor.wrist_warning_episodes
++        << ", \"wrist_max_excess_rad\": " << motor.wrist_max_excess
++        << ", \"drive_fault\": " << drive_fault_json(motor)
++        << ", \"first_torque_excursion_rx_monotonic_ns\": " << motor.first_torque_rx_ns
++        << ", \"first_torque_excursion_observed_monotonic_ns\": " << motor.first_torque_observed_ns
++        << ", \"first_torque_excursion_raw\": " << motor.first_torque_raw
+         << ", \"feedback_torque_cap_nm\": " << motor.feedback_torque_cap
+         << ", \"feedback_torque_observe_only\": " << (motor.feedback_torque_observe_only ? "true" : "false")
+         << ", \"feedback_torque_excursions\": " << motor.feedback_torque_excursions
+@@ -2632,6 +2745,11 @@
+       return 0;
+     }
+     const Options options = parse_options(argc, argv);
++#ifdef NABLA_QUALIFICATION_ONLY
++    if (!options.rise_session || !options.supermimic_commissioning ||
++        options.policy_actuation || options.measured_pose_hold)
++      throw std::runtime_error("Qualification build only permits disabled rise sessions");
++#endif
+     auto motors = load_motors(options.config);
+     const auto joint_safety = options.joint_safety_config.empty()
+         ? std::vector<JointSafety>{}
+@@ -2658,6 +2776,7 @@
+         socket_index[motor.interface] = sockets.size();
+         sockets.push_back(open_socket(motor.interface, options.supermimic_commissioning,
+                                       options.coherent_action_send));
++        sockets.back().tx_trace.rolling = options.rise_session;
+       }
+     }
+     if (sockets.size() != 4) throw std::runtime_error("exactly four CAN interfaces required");
+--- a/action_tx_trace.hpp
++++ b/action_tx_trace.hpp
+@@ -30,17 +30,27 @@
+ class ActionTxTrace {
+ public:
+   bool enabled=false;
++  bool rolling=false;
++  std::uint32_t next_id=0;
+   ActionTxContext context;
+   std::vector<ActionTxEvent> events;
+   void prepare() { enabled=true; events.reserve(700000); }
+   void sent(int motor_id, std::int64_t begin, std::int64_t end, std::int64_t realtime=0) {
+     if (!enabled) return;
++    if (rolling) {
++      const auto id=next_id++;
++      const std::size_t i=id%65536U;
++      if (events.size()<=i) events.emplace_back();
++      events[i]={context,id,motor_id,begin,end,realtime,0,0,0};
++      return;
++    }
+     if (events.size()==events.capacity()) throw std::runtime_error("TX evidence capacity exceeded");
+     events.push_back({context,static_cast<std::uint32_t>(events.size()),motor_id,begin,end,realtime,0,0,0});
+   }
+   void stamp(std::uint32_t id,std::int64_t software,std::int64_t hardware,std::int64_t received=0) {
+-    if(id>=events.size()) throw std::runtime_error("TX timestamp unmatched packet ID");
+-    auto& event=events[id];
++    const auto i=rolling ? id%65536U : id;
++    if(i>=events.size() || events[i].id!=id) throw std::runtime_error("TX timestamp unmatched packet ID");
++    auto& event=events[i];
+     if(software) {
+       if(event.software_realtime_ns && event.software_realtime_ns!=software)
+         throw std::runtime_error("TX software timestamp changed");

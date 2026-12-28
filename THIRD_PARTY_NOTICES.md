@@ -102,3 +102,11 @@ Simulation"; action targets), BeyondMimic (Liao et al. 2025, arXiv:2508.08241; r
 2026, <https://github.com/fuyichen0725/blinkmimic>; Muon on the actor, the early learning-rate boost and the
 evaluation-guided resets) and InstantTrack (<https://github.com/Huy-Quang-Dao/instantTrack>; policy averaging and
 residual actions).
+
+## Jetson runtime sources
+
+The [runtime](runtime/README.md) includes adapted XSoma and XMimic sources. See the [GNU Affero General Public License v3](runtime/native/reference/LICENSE) distributed with the reference code.
+
+- [XSoma at 82aa769](https://github.com/TonyInvent/xsoma-opensprite/tree/82aa769e9fe203b61a61291d9de898e53a4986eb/jetson/runtime/native/src) supplies the transport targeted by the two patches. The numerical subset in `runtime/native/reference/xsoma_pd.hpp` replaces device I/O with in-memory targets. The policy, feedback, gamepad and protection headers also come from XSoma. Local changes include the operator stop timing, continuous sessions and ankle command preview.
+- The XMimic Pocket Funk runtime supplies the IMU headers, sling and Pocket Funk code, gamepad and policy regression tests, and reviewed hardware tables. Adaptations include episode reset, history access and continuous operation.
+- The motion supervisor follows the NablaMimic release controller. Model assets and release notices are distributed in the [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1).

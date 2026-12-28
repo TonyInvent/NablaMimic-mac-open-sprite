@@ -1,0 +1,5 @@
+/build/
+/last-capture/
+/simdeps/
+!calibration/left_ankle.csv
+!calibration/right_ankle.csv
