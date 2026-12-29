@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bridge import Config, Native
-from replay import packet, recordings, replay
+from replay import expected_targets, packet, recordings, replay
 from shadow import Shadow, HEADER, order_hash, receive_only
 
 
@@ -189,6 +189,7 @@ class Checks(unittest.TestCase):
     def test_standing_shadow(self):
         from motion_controller.core import Controller, Models
         ref = Controller(Models(cfg.bundle))
+        expected_walk = expected_targets(cfg, z)
         with Native(cfg, standing=True) as ctrl:
             stream = Shadow(cfg, ctrl)
             errors = []
@@ -203,7 +204,7 @@ class Checks(unittest.TestCase):
                     self.assertEqual(out["mode"], z["mode"][i])
                     self.assertEqual(out["frame"], z["frame"][i])
                     ref.mode = z["mode"][i]
-                    inner = ref.inner(z["target"][i],z["qpos"][i,7:],z["qvel"][i,6:])
+                    inner = ref.inner(expected_walk[i],z["qpos"][i,7:],z["qvel"][i,6:])
                     expected = np.clip(inner,cfg.low,cfg.high)
                     errors.append(float(np.max(abs(expected-out["preview_target"]))))
             self.assertLessEqual(max(errors), .005)

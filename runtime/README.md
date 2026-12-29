@@ -1,8 +1,35 @@
-# OpenSprite v2.1.1 on Jetson 253
+# OpenSprite v2.1.1 with MacMimic walking on Jetson 253
 
 The **parallel ankle controller** solves the linkage at **500 Hz** while the supervisor updates the 31 joint targets at **50 Hz**. The [standalone test](#test-the-ankles-offline) runs on a development machine with a C++17 compiler. It needs no robot, model weights, FreeCAD installation or Python environment.
 
-This source snapshot covers the Jetson rise and stationary balance experiment with the 10 mm standing check. The separate [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1) supplies the three ONNX models, reference controller and offline replay data.
+MacMimic S49 handles zero-command balance and Xbox walking, including both transfers back to balance. The XSoma transport still handles CAN FD and the motor calculations. The separate [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1) supplies the three ONNX models, reference controller and offline replay data.
+
+## Stage MacMimic walking
+
+From the repository root, use the extracted [v2.1.1 archive](../docs/jetson-253.md) as the base. Obtain the [walking model and contract](https://github.com/TonyInvent/MacMimic/tree/e6fb7a69f761a00fe34857e2cd0af5d7015e1988/policies/opensprite-velocity-100k) at the pinned revision. See the upstream package for model provenance, evaluations and dataset terms. The generated bundle stays outside Git.
+
+```bash
+cd runtime
+base=/path/to/extracted-v2.1.1
+mac=/path/to/MacMimic
+git -C "$mac" rev-parse HEAD  # e6fb7a69f761a00fe34857e2cd0af5d7015e1988
+python3 stage_mac_walk.py "$base" "$mac/policies/opensprite-velocity-100k" mac_mimic
+(cd mac_mimic && sha256sum -c SHA256SUMS)
+```
+
+The [builder](stage_mac_walk.py) checks both packages, joint order, default pose, observation layout and action scaling. It requires an empty output directory. The resulting SHA256SUMS digest is `3931acbb04581a6460ea836afbeb991f1ce37ccf1029b08354d7ac756e1595fb`. The Jetson launcher uses this local directory. The original release, top-level Python controller and demo retain XSoma.
+
+| Policy | Input | ONNX SHA-256 |
+| --- | --- | --- |
+| Recovery 09 | 10 x 99 history, waist orientation, frame | `4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96` |
+| MacMimic S49 | 993 values including the current velocity command | `2ab5220171e9119028194ce6f0e0700beecfa87deb1af0d8b882340a3ae2de34` |
+| XMimic Pocket Funk | 10 x 105 history, frame | `f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700` |
+
+The [native loader](native/actors.hpp) reads MacMimic's output named `actions`. Each actor has its own history. Reversing a translation command brakes to zero before acceleration in the new direction. The shared v2.1.1 gains and effort settings remain in place, including differences from the standalone MacMimic shoulder yaw, elbow and wrist profile. The original recording supplies feedback for replay. The [replay check](replay.py) compares walking and transfer targets with the MacMimic Python reference and retains the release comparisons for rise and dance.
+
+## Hardware test
+
+One powered session on Jetson 253 lasted 373.39 seconds. The controller entered velocity mode, processed the Xbox commands, played all 960 dance frames and returned to velocity mode. The operator ended the session. All 31 drives confirmed disabled. The CAN log recorded zero deadline misses and a maximum of 17.78 ms from oldest feedback to target acceptance. This timing excludes physical motor execution. The run did not measure ground contact forces.
 
 ## How each parallel ankle works
 
@@ -58,7 +85,7 @@ export NABLA_ANKLE_GEOMETRY=1
 export SPRITE_PYTHON="$HOME/open_sprite_runtime/.venv/bin/python"
 export PYTHONPATH="$PWD:$PWD/simdeps"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NABLA_RISE_THREADS=2
-release=/path/to/extracted-v2.1.1
+release="$PWD/mac_mimic"
 bash build.sh "$release"
 ```
 
@@ -75,6 +102,6 @@ bash build.sh "$release"
 | `--qualify` | Disabled preflight with real sensors and zero-gain CAN traffic |
 | `--start` | Can enable motors after preflight and operator confirmation |
 
-The [powered session](rise_session.py) runs Recovery 09, transfer and XSoma **zero-velocity balance**. A fresh Xbox Menu hold for two seconds followed by release confirms the request. Holding LB and RB together for one second requests disable. This session keeps the velocity command at zero and ignores walking and dance inputs. The full walking and Pocket Funk sequence is demonstrated in simulation.
+The [powered session](rise_session.py) starts with Recovery 09 and transfers into MacMimic balance. A fresh Xbox Menu hold for two seconds followed by release confirms the request. Holding LB and RB together for one second requests disable. Center both sticks, release LT and press it again to arm walking. Release LT to brake. Hold A for two seconds at rest to play Pocket Funk. Re-arm LT after the dance. Loss of the controller during a dance leaves the sequence running and makes the gamepad stop unavailable.
 
 The [standing detector](feedback_geometry.py) requires each modeled foot gap to be below 10 mm relative to an inferred floor, together with posture and motion checks. It has no direct measurement of foot load. All six wrist axes use Kp 8 and Kd 0.35. See the [fault manager](native/fault_manager.hpp) and [third-party notices](../THIRD_PARTY_NOTICES.md#jetson-runtime-sources).

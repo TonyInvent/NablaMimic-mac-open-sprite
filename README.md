@@ -1,4 +1,8 @@
-<h1 align="center">OpenSprite Motion Controller v2.1.1</h1>
+<h1 align="center">OpenSprite Motion Controller v2.1.1 with MacMimic walking</h1>
+
+**Jetson branch** [MacMimic S49 at 100,000 updates](runtime/README.md#stage-macmimic-walking) handles balance, Xbox walking and turns. Recovery 09 and XMimic Pocket Funk retain their v2.1.1 weights. The [hardware test](runtime/README.md#hardware-test) covered rise, walking, one dance and a return to walking.
+
+The video, release download and benchmark results below describe the original XSoma release.
 
 <p align="center"><b>Stand up from the floor. Walk with Xbox. Hold A to dance. Walk again.</b><br>
 One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
@@ -19,7 +23,7 @@ One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
 
 **[Parallel ankle control on Jetson 253](runtime/README.md)** uses the FreeCAD linkage geometry to recover pitch and roll from both encoders and map joint torques to motors A and B at **500 Hz**. [Run the C++ test](runtime/README.md#test-the-ankles-offline) against 25 measured poses per ankle or [inspect the Jacobian and Newton solver](runtime/calibration/LINKAGE.md).
 
-The v2.1.1 release archive and the demo above run offline. The separate [hardware runtime](runtime/start-rise.sh) supports a powered rise and stationary balance test. Xbox walking and dance are available in the simulation. The lab [reported wrist roll oscillation](results/controller-v2/hardware/00PvNakb/README.md) at the previous 10/0.50 gains.
+The v2.1.1 release archive and the demo above run offline. The separate [hardware runtime](runtime/start-rise.sh) on this branch supports Xbox walking and dance after the rise. The lab [reported wrist roll oscillation](results/controller-v2/hardware/00PvNakb/README.md) at the previous 10/0.50 gains.
 
 **Simulation results.** v2.1.1 completed **120/120** randomized sequences and reached balance in **114/120** disturbed starts (v2.1 reached 116). All 720 standard sequences finished, with two self-contact exceptions. Simulated restarts at 5.2 and 5.4 seconds into the recorded failure still failed. [See wrist speed measurements and limitations](results/controller-v2.1.1/README.md).
 

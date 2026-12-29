@@ -120,6 +120,7 @@ class Actors {
     Ort::MemoryInfo memory=Ort::MemoryInfo::CreateCpu(OrtArenaAllocator,OrtMemTypeDefault);
     Ort::Session rise, walk;
     PocketFunk dance;
+    const char* walk_output = "action";
     SuperMimicCore walking{}, dancing{};
     std::array<float,990> history{};
     Action previous{};
@@ -130,8 +131,8 @@ class Actors {
     Action run_walk(std::array<float,993>& obs) {
         Action raw{};
         auto x=tensor(obs,{1,993}), y=tensor(raw,{1,31});
-        const char *in="obs", *out="action";
-        walk.Run(Ort::RunOptions{nullptr},&in,&x,1,&out,&y,1);
+        const char *in="obs";
+        walk.Run(Ort::RunOptions{nullptr},&in,&x,1,&walk_output,&y,1);
         return raw;
     }
     Action run_rise(std::array<float,9>& waist, int64_t frame) {
@@ -158,7 +159,11 @@ public:
         signature(rise,false,0,"action",{1,31});
         signature(rise,false,1,"ctrl",{1,31});
         signature(walk,true,0,"obs",{-1,993});
-        signature(walk,false,0,"action",{-1,31});
+        // MacMimic uses the plural output name. Keep both exports byte-identical.
+        Ort::AllocatorWithDefaultOptions alloc;
+        if (std::string(walk.GetOutputNameAllocated(0,alloc).get())=="actions")
+            walk_output="actions";
+        signature(walk,false,0,walk_output,{-1,31});
         walking.defaults=dancing.defaults=defaults;
         std::array<float,9> identity{1,0,0,0,1,0,0,0,1};
         std::array<float,993> obs{};

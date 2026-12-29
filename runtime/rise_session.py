@@ -1,8 +1,10 @@
-"""Local rise and stationary balance test with the XSoma transport."""
+"""Recovery, Xbox locomotion and Pocket Funk with the XSoma transport."""
 import fcntl
 import csv
+import gc
 from collections import deque
 import json
+import math
 import os
 from pathlib import Path
 import select
@@ -33,7 +35,7 @@ from transport_timing import fixed_profile, handoff_schedules_ns
 from operator_confirm import confirm_onsite
 
 STOP=b"SPRT\x01\x00\x03\x00"
-RESULT=struct.Struct("<QQB31d")
+RESULT=struct.Struct("<QQBBH3d31d")  # tick, mode, settled, armed, dance frame, command, targets
 CAN=HERE/"build/rise_can"
 
 
@@ -54,10 +56,13 @@ def save_history(path,cfg,history):
                          *[n+"_rad_s" for n in cfg.motors],
                          *[n+"_feedback_nm" for n in cfg.motors],
                          "gyro_x","gyro_y","gyro_z","qw","qx","qy","qz",
-                         *[n+"_requested_rad" for n in cfg.joints]])
-        for n,stamp,rx,phase,sensor,imu,pad,level,sent,target in history:
+                         *[n+"_requested_rad" for n in cfg.joints],
+                         "stick_forward","stick_left","stick_yaw","lt","a",
+                         "requested_phase","armed","dance_frame","vx","vy","yaw_rate"])
+        for n,stamp,rx,phase,sensor,imu,pad,level,sent,target,action in history:
             writer.writerow([n,stamp,rx,sent,phase,level,pad.connected,pad.stop,*sensor,*imu,
-                             *(target if target is not None else [""]*31)])
+                             *(target if target is not None else [""]*31),
+                             *pad.axes,pad.lt,pad.a,*(action or [""]*6)])
 
 
 def baseline(cfg,base):
@@ -84,11 +89,14 @@ def model_worker(cfg):
 def parallel_models(cfg,initial,cases):
     """Keep CPU 5 for ORT's second inference thread. Return results in input order."""
     from concurrent.futures import ThreadPoolExecutor
-    require(1<=len(cases)<=5,"Unexpected simulation count")
+    require(1<=len(cases)<=6,"Unexpected simulation count")
+    # Two measured traces plus up to four fixed delays. Each CPU runs its
+    # own queue so a sixth case never competes with a still-running case.
+    lanes=min(5,len(cases))
     def evaluate(index):
         label,delay,schedule=cases[index]
         job=dict(index=index,initial=initial.tolist(),delay=delay,schedule=schedule)
-        cmd=["taskset","-c",str(index),sys.executable,"-B",__file__,"--model-case",cfg.release]
+        cmd=["taskset","-c",str(index%lanes),sys.executable,"-B",__file__,"--model-case",cfg.release]
         child=subprocess.run(cmd,input=json.dumps(job,allow_nan=False),text=True,
                              stdout=subprocess.PIPE,check=True,timeout=120,close_fds=True)
         response=json.loads(child.stdout)
@@ -98,8 +106,13 @@ def parallel_models(cfg,initial,cases):
                 (schedule is None or case["delays_ms"]==[t/1_000_000 for t in schedule]),
                 f"Wrong simulation response for {label}")
         return case
-    with ThreadPoolExecutor(max_workers=len(cases)) as pool:
-        return list(pool.map(evaluate,range(len(cases))))
+    results=[None]*len(cases)
+    def run_lane(cpu):
+        for index in range(cpu,len(cases),lanes):
+            results[index]=evaluate(index)
+    with ThreadPoolExecutor(max_workers=lanes) as pool:
+        list(pool.map(run_lane,range(lanes)))
+    return results
 
 
 def simulate(cfg,sensor,out,*,measured=False,parallel=False):
@@ -149,13 +162,13 @@ def simulate(cfg,sensor,out,*,measured=False,parallel=False):
                               "First send and last TX receipt use recorded nanoseconds",
                               "Within a 2 ms step, weight old and new efforts at the same state by duration"])
     if measured and cfg.v2:
-        summary["assumptions"].append("After tick 999 replay the first 200 XSoma timing groups for late settling only")
+        summary["assumptions"].append("After tick 999 replay the first 200 walking timing groups for late settling only")
     save(out/"transport.json",summary)
     return summary["passed"]
 
 
 class Rise:
-    """Use the trained rise and transfer models, then command zero velocity."""
+    """Keep one native supervisor and its separate policy histories alive across transfers."""
     def __init__(self,cfg,ctrl,pd):
         from motion_controller.core import Pad
         self.cfg,self.ctrl,self.pd=cfg,ctrl,pd
@@ -165,7 +178,7 @@ class Rise:
         self.last=None
         self.events=[]
 
-    def evaluate(self,i,sensor):
+    def evaluate(self,i,sensor,pad=None):
         state=self.model.estimate(sensor,i==0)
         q=self.cfg.kin.joints(sensor[:31])
         if i==0:
@@ -173,9 +186,10 @@ class Rise:
             self.last=q
         flags=[state[k] for k in ("supine","upright","stationary","hip_heel","hip_elbow")]
         waist=waist_rotation(body_rotation(sensor[62:]),q)
-        result=self.ctrl.step(sample(sensor,waist,self.last,flags,self.pad,i,i/50))
+        result=self.ctrl.step(sample(sensor,waist,self.last,flags,self.pad if pad is None else pad,i,i/50))
+        self.result=result
         mode=MODES[int(result.mode)]
-        require(mode in ("RISE","TRANSFER","VELOCITY") and not any(result.command),"Unexpected command")
+        require(mode=="VELOCITY" or not any(result.command),"Velocity outside walking control")
         if not self.events or mode!=self.events[-1][1]:
             self.events.append([i,mode])
         target=self.waist_guard.apply(sensor,np.array(result.bounded),mode)
@@ -184,24 +198,37 @@ class Rise:
         return int(result.mode),bool(state["upright"] and state["stationary"]),target
 
 
+def motion_request(tick,rx,state,imu,pad):
+    return REQUEST.pack(tick,rx,state,*imu,*pad.axes,pad.lt,pad.a,pad.connected,pad.stop)
+
+
+def motion_response(session,i,packet):
+    from motion_controller.core import Pad
+    seq,rx,data,*fields=REQUEST.unpack(packet)
+    require(seq==i and not fields[-1],"Unexpected sequence or stop")
+    stamp=HEADER.unpack_from(data)[4]
+    fresh(min(rx,stamp),clock())
+    sensor=np.r_[np.frombuffer(data,dtype="<f8",offset=32),fields[:7]]
+    pad=Pad(tuple(fields[7:10]),*fields[10:])
+    mode,settled,target=session.evaluate(i,sensor,pad)
+    result=session.result
+    fresh(min(rx,stamp),clock())
+    return RESULT.pack(i,mode,settled,int(result.armed),int(result.frame),*result.command,*target)
+
+
 def actor(cfg,fd):
     with socket.socket(fileno=fd) as pipe, Native(cfg) as ctrl, XSomaCheck(cfg) as pd:
         session=Rise(cfg,ctrl,pd)
         session.model.estimate(np.r_[cfg.kin.motors(np.zeros(31)),np.zeros(34),1.,0.,0.,0.])
+        # Complete startup collection before advertising readiness.
+        gc.collect()
         pipe.sendall(b"ready")
         i=0
         while True:
             packet=pipe.recv(REQUEST.size+1)
             if not packet:
                 return
-            seq,rx,data,*fields=REQUEST.unpack(packet)
-            require(seq==i and not fields[-1],"Unexpected sequence or stop")
-            stamp=HEADER.unpack_from(data)[4]
-            fresh(min(rx,stamp),clock())
-            sensor=np.r_[np.frombuffer(data,dtype="<f8",offset=32),fields[:7]]
-            mode,settled,target=session.evaluate(i,sensor)
-            fresh(min(rx,stamp),clock())
-            pipe.sendall(RESULT.pack(i,mode,settled,*target))
+            pipe.sendall(motion_response(session,i,packet))
             i+=1
 
 
@@ -215,26 +242,66 @@ def command(cfg,out,path,powered):
             "--ipc-socket",path,"--policy-joint-hash",str(order_hash(cfg.joints))]
 
 
+class DeadlineTrace:
+    """Bounded supervisor timing. No file access or logging in the control loop."""
+    def __init__(self):
+        self.current={}
+        self.worst={}
+        self.peak_ns=0
+        self.pauses=deque(maxlen=16)
+        self.started=None
+
+    def collect(self,phase,details):
+        if phase=="start":
+            self.started=time.monotonic_ns()
+        elif self.started is not None:
+            self.pauses.append((self.started,time.monotonic_ns(),details["generation"]))
+            self.started=None
+
+    def begin(self,n,stamp,rx,now):
+        self.current=dict(sample=n,feedback_ns=stamp,imu_ns=rx,received_ns=now,
+                          received_cpu_ns=time.thread_time_ns())
+
+    def mark(self,key,now):
+        self.current[key]=now
+        self.current[key+"_cpu"]=time.thread_time_ns()
+
+    def finish(self):
+        elapsed=self.current["validated_ns"]-self.current["feedback_ns"]
+        if elapsed>self.peak_ns:
+            self.peak_ns=elapsed
+            self.worst=self.current
+
+    def summary(self):
+        return dict(last=self.current,worst_completed=self.worst,peak_validated_ns=self.peak_ns,
+                    supervisor_gc_start_end_generation=list(self.pauses))
+
+
 def drive(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,notify=None,*,history=None):
     guard=MotionGuard(cfg,info,notify,require_torque=True)
     if history is None:
         history=deque(maxlen=1000)
+    timing=DeadlineTrace()
+    gc.callbacks.append(timing.collect)
     try:
-        return drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,history)
+        return drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,history,timing)
     except Exception as exc:
         phase=info["events"][-1][1] if info["events"] else "STARTUP"
         guard.stop(info.get("states",0)+1,phase,str(exc)[:300])
-        if history and history[-1][-1] is None:
-            history[-1][-3]=guard.status["level"]
+        if history and history[-1][9] is None:
+            history[-1][7]=guard.status["level"]
         raise
     finally:
+        gc.callbacks.remove(timing.collect)
+        info["timing"]=timing.summary()
         guard.status["recent_events"]=list(guard.events)
 
 
-def drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,history):
+def drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,history,timing):
     motors,joints=map(order_hash,(cfg.motors,cfg.joints))
     kp,kd=cfg.drive["kp"],cfg.drive["kd"]
     n=0
+    activity=info["xbox_motion"]=dict(armed_ticks=0,walking_ticks=0,dance_ticks=0,dances=0)
     old_stamp=0
     rx,imu=next(readings)
     while True:
@@ -253,6 +320,7 @@ def drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,hist
                 "CAN state sequence or order")
         old_stamp=stamp
         now=clock()
+        timing.begin(n,stamp,rx,now)
         fresh(stamp,now)
         fresh(rx,now)
         pad=xbox()
@@ -262,10 +330,10 @@ def drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,hist
             info["stop"]="operator"
             guard.stop(n,phase,"operator")
             history.append([n,stamp,rx,phase,np.frombuffer(data,dtype="<f8",offset=32),
-                            tuple(imu),pad,"operator_stop",None,None])
+                            tuple(imu),pad,"operator_stop",None,None,None])
             return
         sensor=np.frombuffer(data,dtype="<f8",offset=32)
-        row=[n,stamp,rx,phase,sensor,tuple(imu),pad,None,None,None]
+        row=[n,stamp,rx,phase,sensor,tuple(imu),pad,None,None,None,None]
         history.append(row)
         # Feedback belongs to the previously committed target.
         guard.observe(sensor[:62],n,stamp,phase,torque=sensor[62:])
@@ -276,22 +344,37 @@ def drive_loop(cfg,peer,pipe,sock,readings,xbox,q0,lease,info,powered,guard,hist
                     min(root[2,0],waist_rotation(root,target)[2,0])>=np.cos(np.pi/12),
                     "Pose or controller changed after preflight")
         else:
-            # The first test has no locomotion command. Pad loss keeps zero velocity.
             if not pad.connected:
                 info["missing_pad_samples"]+=1
             # Keep the actor ABI and trained observation dimensions unchanged.
             state=HEADER.pack(magic,1,kind,seq,stamp,order)+data[HEADER.size:STATE_BYTES]
-            pipe.sendall(REQUEST.pack(n-2,rx,state,*imu,0.,0.,0.,False,False,pad.connected,False))
-            i,mode,settled,*target=RESULT.unpack(pipe.recv(RESULT.size+1))
-            require(i==n-2 and mode in (0,1,2) and settled in (0,1),"Actor sequence")
+            request=motion_request(n-2,rx,state,imu,guard.requests(pad))
+            timing.mark("worker_request_ns",clock())
+            pipe.sendall(request)
+            response=pipe.recv(RESULT.size+1)
+            timing.mark("worker_reply_ns",clock())
+            i,mode,settled,armed,frame,vx,vy,yaw,*target=RESULT.unpack(response)
+            require(i==n-2 and mode<len(MODES) and settled in (0,1) and armed in (0,1),"Actor sequence")
+            velocity=(vx,vy,yaw)
+            require(all(map(math.isfinite,velocity)) and
+                    (MODES[mode]=="VELOCITY" or not (armed or any(velocity))),"Invalid motion state")
+            row[10]=(MODES[mode],armed,frame,*velocity)
+            activity["armed_ticks"]+=armed
+            activity["walking_ticks"]+=int(any(velocity))
+            if MODES[mode]=="DANCE":
+                activity["dance_ticks"]+=1
+                activity["dances"]+=int(frame==1)
             if not info["events"] or info["events"][-1][1]!=MODES[mode]:
                 info["events"].append([i,MODES[mode]])
+        timing.mark("preview_begin_ns",clock())
         cfg.check_preview(target, sensor[:31])
+        timing.mark("validated_ns",clock())
         stamp_out=clock()
         fresh(min(stamp,rx),stamp_out)
         peer.sendall(TARGET.pack(b"SPRT",1,2,n,stamp_out,joints,n,*target,*ZERO,
                                  *(ZERO if n==1 else kp),*(ZERO if n==1 else kd),*ZERO))
-        row[-3:]=guard.status["level"],stamp_out,target
+        timing.finish()
+        row[7:10]=guard.status["level"],stamp_out,target
         info["states"]=n
         if n>1:
             guard.finish_frame(n,stamp,MODES[mode],settled,pad)
@@ -419,7 +502,8 @@ def trial(cfg,sensor,out,powered,*,deadline=None):
     out.mkdir()
     prepare(cfg,out)
     q0=cfg.kin.joints(sensor[:31])
-    info=dict(powered=powered,imu={},lease={},events=[],states=0,missing_pad_samples=0,passed=False)
+    info=dict(powered=powered,walking_policy="MacMimic S49 100k" if cfg.mac_walk else "XSoma",
+              imu={},lease={},events=[],states=0,missing_pad_samples=0,passed=False)
     history=deque(maxlen=1000)
     try:
         with closing(Xbox("/dev/input/js0")) as xbox:
@@ -440,6 +524,7 @@ def trial(cfg,sensor,out,powered,*,deadline=None):
                 a.settimeout(15)
                 require(a.recv(64)==b"ready","Rise worker startup")
                 a.settimeout(.025)
+                gc.collect()
                 rt.configure_compute(proc.pid,info)
                 transport(cfg,a,xbox,q0,lease,out,info,powered,history,deadline)
                 a.close()
@@ -520,7 +605,8 @@ def main(cfg,mode,base,out):
         # The interactive terminal may be remote. The separate physical
         # confirmation must come from the verified controller on this Jetson.
         check_request(deadline)
-        print("Rise and balance only. No session timer. Hold LB+RB for 1 s to disable.")
+        print("Xbox walk and dance after rise. Center sticks and release LT before arming.")
+        print("Hold LT to walk, release to brake. Hold A at rest for 2 s to dance. LB+RB for 1 s disables.")
         print("Proceed only on battery with the robot face up, clear area, fall protection and a tested cutoff.")
         print("A fresh onsite Xbox Menu confirmation is also required. No automatic restart.")
         require(input("Type RISE BATTERY to request this single test: ")=="RISE BATTERY","Cancelled")

@@ -3,3 +3,4 @@
 /simdeps/
 !calibration/left_ankle.csv
 !calibration/right_ankle.csv
+/mac_mimic/

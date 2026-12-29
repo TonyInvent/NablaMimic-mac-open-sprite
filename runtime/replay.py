@@ -38,6 +38,24 @@ def stats(ms):
                 over_20ms=int(np.count_nonzero(np.asarray(ms) > 20)))
 
 
+def expected_targets(cfg, z):
+    """Retain the release golden targets for rise and dance on identical feedback."""
+    if not cfg.mac_walk:
+        return z["target"]
+    from motion_controller.core import Controller, Models, Feedback
+    from motion_controller.scenario import scripted
+    ref = Controller(Models(cfg.bundle))
+    targets = z["target"].copy()
+    for i, flags in enumerate(z["flags"]):
+        state = Feedback(z["qpos"][i, 7:], z["qvel"][i, 6:], z["qvel"][i, 3:6],
+                         z["root"][i], z["waist"][i], *map(bool, flags[:3]), *flags[3:])
+        target = ref.step(i/50, state, scripted(i), z["applied"][i])
+        require(ref.mode == z["mode"][i], f"Reference mode mismatch at {i}")
+        if ref.mode in ("TRANSFER", "VELOCITY"):
+            targets[i] = target
+    return targets
+
+
 def check_reference(cfg, z, outputs):
     from motion_controller.core import Controller, Models, Feedback
     from motion_controller.scenario import scripted
@@ -115,10 +133,10 @@ def replay(cfg, yaw=0):
         require(out.armed == z["armed"][i] and np.max(abs(np.asarray(out.command)-z["cmd"][i])) < 1e-9,
                 f"Xbox mismatch at {i}")
     require([o.model_frame for o in outputs if o.mode == 3] == list(range(960)), "Dance rows")
-    errors = np.max(abs(np.array([np.asarray(o.target) for o in outputs])-z["target"]), axis=1)
+    errors = np.max(abs(np.array([np.asarray(o.target) for o in outputs])-expected_targets(cfg, z)), axis=1)
     require(np.max(errors) <= .005, f"Target error {errors.max()} at {errors.argmax()}")
     policy = np.array([o.policy_ms for o in outputs])
-    report = dict(mode="offline", motor_io=False, ticks=len(outputs), yaw_rad=yaw, events=events,
+    report = dict(mode="offline", walking="MacMimic S49 100k" if cfg.mac_walk else "XSoma", motor_io=False, ticks=len(outputs), yaw_rad=yaw, events=events,
                   policy_ms=stats(policy), bridge_step_ms=stats(elapsed),
                   max_target_error_rad=float(errors.max()),
                   per_mode={m:dict(ticks=int((z["mode"]==m).sum()), policy_ms=stats(policy[z["mode"]==m]),

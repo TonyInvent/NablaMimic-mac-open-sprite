@@ -33,6 +33,9 @@ public:
             double x=axes[i];
             double goal=armed?std::copysign(std::max(0.,std::abs(x)-limits.deadzone)/
                                             (1-limits.deadzone)*scale[i],x):0;
+            // Brake translation to zero before accelerating in the opposite
+            // direction. A larger opposite stick request must not slow braking.
+            if(i!=2 && cmd[i]*goal<0) goal=0;
             double step=(i==2?limits.yaw_acceleration:
                 std::abs(goal)>std::abs(cmd[i])?limits.acceleration:limits.deceleration)/50;
             cmd[i]+=std::clamp(goal-cmd[i],-step,step);

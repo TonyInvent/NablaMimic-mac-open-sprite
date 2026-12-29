@@ -11,7 +11,8 @@ case "$mode" in
 esac
 sha256sum --quiet -c build/rise.sha256
 py="$HOME/open_sprite_runtime/.venv/bin/python"
-release="$HOME/opensprite-motion/releases/opensprite-motion-v2.1.1-tBcJ4JCN"
+release="$PWD/mac_mimic"
+echo "Walking and standing use MacMimic S49 100k. Recovery 09 and Pocket Funk use v2.1.1."
 export PYTHONPATH="$PWD/simdeps" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NABLA_RISE_THREADS=2
 exec 8>build/rise-session.lock
 flock -n 8 || { echo "Another test is running"; exit 1; }
