@@ -14,6 +14,7 @@ from pose_geometry import reconstruct
 from xsoma_check import XSomaCheck
 from wrist_feedback import WristFeedback
 from motion_guard import WaistRollGuard
+import standing_window
 
 
 def feedback(cfg, d):
@@ -71,16 +72,26 @@ def stop_loads(cfg, m, d, result, step):
 
 def split_delays(delays_ns):
     """Return the step of each commit and the fraction spent on its previous command."""
-    require(len(delays_ns) in (800,1200) and
+    require(len(delays_ns) in (800,1200,standing_window.V2_TICKS) and
             all(type(t) is int and 0 <= t < 20_000_000 for t in delays_ns),
-            "Expected 800 or 1200 sub-period delays in integer nanoseconds")
+            "Invalid sub-period delay schedule in integer nanoseconds")
     steps, residuals = zip(*(divmod(t, 2_000_000) for t in delays_ns))
     return steps, [r / 2_000_000 for r in residuals]
 
 
 def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=False, schedule=None,
-        delays_ns=None):
+        delays_ns=None, xbox_replay=False, runtime_feedback=False, pad_source=None):
     """Replay encoded motor commands in MuJoCo with optional measured CAN timing."""
+    require(pad_source is None or xbox_replay, "Virtual controller requires Xbox rollout")
+    require(not runtime_feedback or xbox_replay, "Runtime estimator comparison requires Xbox rollout")
+    if xbox_replay:
+        from feedback_geometry import ModelFeedback
+        estimator = ModelFeedback(cfg)
+        require(transport and encoded and wrist_stop_10ms and cfg.kin.geometry and
+                schedule is None and delays_ns is None, "Xbox rollout requires fixed-delay CAD transport")
+        from motion_controller.scenario import scripted
+        if pad_source is None:
+            pad_source = scripted
     fractions = None
     if delays_ns is not None:
         require(schedule is None and transport and encoded and delay == 0,
@@ -116,7 +127,7 @@ def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=Fal
     history = [applied.copy() for _ in range(delay)]
     require(not transport or encoded,"Transport replay needs encoded targets")
     if schedule is not None:
-        require(transport and delay==0 and len(schedule) in (800,1200) and
+        require(transport and delay==0 and len(schedule) in (800,1200,standing_window.V2_TICKS) and
                 all(type(t) is int and 0<=t<=10 for t in schedule) and
                 all(a<10+b for a,b in zip(schedule,schedule[1:])),"Invalid group schedule")
     pending=deque()
@@ -126,7 +137,7 @@ def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=Fal
     result = dict(model="encoded" if encoded else "bounded_release",delay_ms=2*delay,
                   events=[],passed=False,peak_speed_ratio=0.,min_feedback_margin_rad=1e6,
                   saturations=0,steps=0,first_upright_tick=None,near_limit=[],wrist_effort_clips=0,
-                  joint_stops={},final_stationary_ticks=0,waist_adjustments=0,
+                  joint_stops={},final_stationary_ticks=0,waist_adjustments=0,standing_window=[],
                   waist_peak_rad_s=0.,groups_applied=0,
                   wrist_stops={name:dict(solref=m.jnt_solref[j].tolist(),
                                          range_rad=m.jnt_range[j].tolist())
@@ -140,7 +151,10 @@ def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=Fal
         result.update(delay_ms=None,delays_ms=[2*t for t in schedule])
     try:
         with Native(cfg) as ctrl, XSomaCheck(cfg) as pd:
-            for i in range(1200 if cfg.v2 else 900):
+            if xbox_replay:
+                result.update(dance_frames=0, walking_ticks=[0, 0], forward_m_s=[[], []],
+                              feedback_source="runtime" if runtime_feedback else "scene", entry_checks=[])
+            for i in range(3500 if xbox_replay else (standing_window.V2_TICKS if cfg.v2 else 900)):
                 state = scene.feedback(d,i==0)
                 if state.upright and result["first_upright_tick"] is None:
                     result["first_upright_tick"] = i
@@ -161,16 +175,40 @@ def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=Fal
                     if k==0:
                         waist = waist_rotation(body_rotation(sensor[62:]),d.qpos[7:])
                         require(np.max(abs(waist-state.waist))<1e-6,"Waist transform mismatch")
-                        out=ctrl.step(sample(sensor,waist,applied,flags,Pad(),i,i/50))
+                        if xbox_replay:
+                            estimated=estimator.estimate(sensor, i==0)
+                            if 1500<=i<=1801 and not result["dance_frames"]:
+                                ground={g for contact in d.contact if scene.floor in contact.geom
+                                        for g in contact.geom if g!=scene.floor}
+                                result["entry_checks"].append(dict(
+                                    tick=i, both_feet=ground==scene.feet,
+                                    root_speed=float(np.linalg.norm(d.qvel[:3])),
+                                    angular_speed=float(np.linalg.norm(d.qvel[3:6])),
+                                    scene_still=bool(state.upright and state.stationary),
+                                    estimated_still=estimated["stationary"],
+                                    estimated_speed=estimated["foot_speed_m_s"]))
+                            if runtime_feedback:
+                                flags=[estimated[k] for k in ("supine","upright","stationary","hip_heel","hip_elbow")]
+                        pad=pad_source(i) if xbox_replay else Pad()
+                        out=ctrl.step(sample(sensor,waist,applied,flags,pad,i,i/50))
                         mode=MODES[int(out.mode)]
                         if not result["events"] or result["events"][-1][1]!=mode:
                             result["events"].append([i,mode])
-                        if mode=="VELOCITY" and state.upright and state.stationary and not any(out.command):
+                        if mode=="VELOCITY" and flags[1] and flags[2] and not any(out.command):
                             result["final_stationary_ticks"]+=1
                         else:
                             result["final_stationary_ticks"]=0
-                        if mode=="VELOCITY" and i-result["events"][-1][0]>=100:
-                            require(state.upright and state.stationary,"No settled standing support")
+                        if xbox_replay:
+                            if mode=="DANCE":
+                                result["dance_frames"]+=1
+                            if mode=="VELOCITY" and out.command[0]>0:
+                                result["walking_ticks"][int(i>=2610)]+=1
+                            if 950<=i<1000 or 3150<=i<3200:
+                                result["forward_m_s"][int(i>=2610)].append(float(state.root[:2,0]@d.qvel[:2]))
+                            require(mode=="RISE" or d.qpos[2]>=.33,"Low root after rise")
+                        elif (mode=="VELOCITY" and i-result["events"][-1][0]>=standing_window.WAIT_TICKS
+                              and standing_window.observe(result["standing_window"],
+                                  i-result["events"][-1][0],state.upright,state.stationary,out.command)):
                             if wrist_stop_10ms:
                                 require([v for _,v in result["events"]]==["RISE","TRANSFER","VELOCITY"]
                                         and not any(out.command),"Incomplete rise to stationary handoff")
@@ -245,7 +283,16 @@ def run(cfg, start, delay, encoded=True, *, transport=False, wrist_stop_10ms=Fal
                             result["near_limit"]=result["near_limit"][-12:]
                     result["steps"]+=1
                     require(not any(w.number for w in d.warning),"Physics warning")
-            result["reason"]="Handoff not observed"
+            if xbox_replay:
+                require([v for _,v in result["events"]]==["RISE","TRANSFER","VELOCITY","DANCE","TRANSFER","VELOCITY"]
+                        and result["dance_frames"]==960 and min(result["walking_ticks"])>0,
+                        "Incomplete walking and dance sequence")
+                result["forward_m_s"]=[float(np.mean(x)) for x in result["forward_m_s"]]
+                require(min(result["forward_m_s"])>0 and result["final_stationary_ticks"]>=20,
+                        "Walk or final balance failed")
+                result.update(passed=True,reason="Completed Xbox sequence")
+            else:
+                result["reason"]="Handoff not observed"
     except (ValueError,RuntimeError) as exc:
         result["reason"]=str(exc)
     return result

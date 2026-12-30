@@ -1,5 +1,6 @@
 /build/
 /last-capture/
 /simdeps/
+/landing-phase/
 !calibration/left_ankle.csv
 !calibration/right_ankle.csv

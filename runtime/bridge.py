@@ -15,6 +15,8 @@ SUMS = "ab552a376c21d3e84b23cfbc3dab327b3742c2cb4a666e225fe14ab233e4934a"
 V2_SUMS = "f278087b53b3f32303894fab43f47c294e3bddde86000d3d444fd0b722f5a7a3"
 V2_PROFILE = "157750910aa8da7698b1b6818bd51efc48338a8db2302350ddda800cad14d2fa"
 V211_SUMS = "7ab3f8ac56120ff1676f7edbd73825f53607e8cf27a9a22ace9262ef95a055bd"
+LANDING_SUMS = "6bbe85ede07da3af42af3709528436315b96343178b1fd4c416baf4e6cfb0a1a"
+MAC_WALK_SUMS = "3931acbb04581a6460ea836afbeb991f1ce37ccf1029b08354d7ac756e1595fb"
 V211_PROFILE = "2a47b90fc6aaf3f0f7fd2a59e7bd87b0d09dd818a08d52a39cb3d17132ee79bc"
 RECOVERY09 = "4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96"
 TABLES = {
@@ -47,12 +49,17 @@ class Config:
         sums = self.release / "SHA256SUMS"
         content = sums.read_bytes()
         digest = hashlib.sha256(content).hexdigest()
-        require(digest in (SUMS, V2_SUMS, V211_SUMS), "Unknown motion release checksum")
-        self.v211 = digest == V211_SUMS
+        require(digest in (SUMS, V2_SUMS, V211_SUMS, MAC_WALK_SUMS, LANDING_SUMS), "Unknown motion release checksum")
+        self.mac_walk = digest == MAC_WALK_SUMS
+        self.landing_phase = digest == LANDING_SUMS
+        self.walking_policy = {MAC_WALK_SUMS: "MacMimic S49 100k",
+                               LANDING_SUMS: "XSoma Landing Phase force80-100-80"}.get(digest, "XSoma")
+        self.changed_walk = self.mac_walk or self.landing_phase
+        self.v211 = self.changed_walk or digest == V211_SUMS
         self.v2 = self.v211 or digest == V2_SUMS
         self.rise_ticks = 600 if self.v2 else 400
         # Recorded scenario metadata only. Live transfer still depends on feedback.
-        self.transfer_tick = {SUMS: 481, V2_SUMS: 478, V211_SUMS: 480}[digest]
+        self.transfer_tick = {SUMS: 481, V2_SUMS: 478, V211_SUMS: 480, MAC_WALK_SUMS: 480, LANDING_SUMS: 480}[digest]
         for line in content.decode().splitlines():
             sha, path = line.split()
             verify(self.release / path, sha)
@@ -123,6 +130,8 @@ class Config:
         self.speed = column(motors, "deployment_velocity_max_rad_s")
         from ankle import Kinematics
         self.kin = Kinematics(self)
+        if self.landing_phase:
+            require(self.kin.geometry, "Landing Phase requires the FreeCAD ankle transmission")
         self.torque_axes = np.concatenate([np.arange(31)[m] for _,m in self.kin.blocks])
         require(np.all(column(motors, "poll_rate_hz")[self.torque_axes]==500),
                 "Expected 500 Hz ankle torque control")

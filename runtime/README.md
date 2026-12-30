@@ -2,7 +2,25 @@
 
 The **parallel ankle controller** solves the linkage at **500 Hz** while the supervisor updates the 31 joint targets at **50 Hz**. The [standalone test](#test-the-ankles-offline) runs on a development machine with a C++17 compiler. It needs no robot, model weights, FreeCAD installation or Python environment.
 
-This source snapshot covers the Jetson rise and stationary balance experiment with the 10 mm standing check. The separate [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1) supplies the three ONNX models, reference controller and offline replay data.
+## XSoma Landing Phase
+
+On OpenSprite, the operator reports that **Landing Phase resolved the hard foot strikes** observed with the earlier walking policy. The robot did not record calibrated foot contact forces. For numerical peak-force comparisons, see the [XSoma simulation study](https://github.com/TonyInvent/xsoma-opensprite/tree/d6b05b241072d995776f9a6867ff3b62e53581de/results/opensprite/landing-phase). Use Landing Phase as the walking baseline for the next training comparison.
+
+The [staging script](stage_walk.py) replaces the walking actor in a fresh copy of the [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1). It preserves Recovery 09, XMimic Pocket Funk and the shared v2.1.1 actuator profile. The [MacMimic walking branch](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/tree/v2.1.1-mac_mimic-walking) remains available for comparison.
+
+| Jetson role | Model | SHA-256 |
+| --- | --- | --- |
+| Rise | Recovery 09 | `4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96` |
+| Balance and Xbox walking | XSoma Landing Phase force80-100-80 | `672817421174597a970d75cedb7cdfbc2f629e90037b0f12e6ce77c957b96f83` |
+| Dance | XMimic Pocket Funk | `f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700` |
+
+The walking actor takes 993 inputs and returns 31 actions every 20 ms. The dance actor uses its own 1,050-value history. The walking contract differs from the shared runtime profile in shoulder yaw, elbow and wrist gains and wrist effort limits. Staging checks the model and contract hashes, joint order, observation layout, action scale and offsets. The [bridge](bridge.py) requires the nonlinear ankle solver for Landing Phase.
+
+### Hardware and replay checks
+
+Jetson 253 disabled qualification `cUrYqgjN` passed all 401 pose checks, normal XSoma operation and delay injection. The rehearsal recorded 600 command groups, zero missed deadlines, zero enable attempts and 31 disabled readbacks. The upper bound from oldest feedback to final driver dispatch was **14.55 ms P99** and **15.49 ms maximum**. Both measured schedules and fixed delays of 0, 6, 12 and 14 ms reached stable handoff in MuJoCo. These checks cover transport and simulated handoff. They do not measure landing forces.
+
+The [integrated replay](tests/motion_session.py) used 700 recorded frames and 2,800 release frames, including all 960 dance frames and LT rearming. The [rise regression](tests/rise_settling.py) matched 597 earlier targets exactly and continued through the old stop at 11.94 s. Synthetic inputs tested delayed rearming. MuJoCo checked delayed settling and loss of support in both phases. The recorded traces and machine-specific qualification stay on the Jetson.
 
 ## How each parallel ankle works
 
@@ -50,7 +68,7 @@ The [offline harness](tests/build_transport_offline.sh) creates a private build 
 
 ## Build the Jetson components
 
-Use a clean runtime directory and the extracted [v2.1.1 archive](../docs/jetson-253.md) containing `SHA256SUMS`. The lab build uses Python 3.10, NumPy, ONNX Runtime CPU 1.23.2 with matching C++ headers and shared library, and MuJoCo 3.17.0 for the simulation checks. Adjust `SPRITE_ORT_INCLUDE` and `SPRITE_ORT_LIBRARY` if installed outside the [build script defaults](build.sh).
+Use a clean runtime directory and the extracted [v2.1.1 archive](../docs/jetson-253.md) containing `SHA256SUMS`. Obtain `policy.onnx` and `contract.json` from the [pinned XSoma actor directory](https://github.com/TonyInvent/xsoma-opensprite/tree/d6b05b241072d995776f9a6867ff3b62e53581de/results/opensprite/landing-phase/actor). The lab build uses Python 3.10, NumPy, ONNX Runtime CPU 1.23.2 with matching C++ headers and shared library, and MuJoCo 3.17.0 for the simulation checks. Adjust `SPRITE_ORT_INCLUDE` and `SPRITE_ORT_LIBRARY` if installed outside the [build script defaults](build.sh).
 
 ```bash
 # From runtime/ on a provisioned lab host
@@ -58,15 +76,18 @@ export NABLA_ANKLE_GEOMETRY=1
 export SPRITE_PYTHON="$HOME/open_sprite_runtime/.venv/bin/python"
 export PYTHONPATH="$PWD:$PWD/simdeps"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NABLA_RISE_THREADS=2
-release=/path/to/extracted-v2.1.1
-bash build.sh "$release"
+base=/path/to/extracted-v2.1.1
+actor=/path/to/xsoma-opensprite/results/opensprite/landing-phase/actor
+"$SPRITE_PYTHON" -B stage_walk.py landing-phase "$base" "$actor" landing-phase
+echo "6bbe85ede07da3af42af3709528436315b96343178b1fd4c416baf4e6cfb0a1a  landing-phase/SHA256SUMS" | sha256sum -c -
+bash build.sh "$PWD/landing-phase"
 ```
 
 **Keep `NABLA_ANKLE_GEOMETRY=1` set for both builds.** The historical source default selects the cubic calibration. The [bridge](bridge.py) checks that the numerical libraries agree. The [linkage audits](calibration/LINKAGE.md#reproduction) run after the numerical build. On the provisioned Jetson, `bash build_rise.sh --qualification-only` also requires the pinned XSoma source and base profile under `$HOME/xsoma-opensprite/swing-1000-v2`. The separate powered geometry build requires explicit selection.
 
 ## Scope of the hardware launcher
 
-[The launcher](start-rise.sh) is specific to Jetson 253. Its site dependencies include a verified build manifest, native binaries, a disabled probe, a session profile, a prior capture, the staged release, the CPU frequency lease service and the installed CAN FD and IMU setup. This source checkout does not provision those dependencies or carry a qualification approval.
+The [site launcher](start-motion.sh) checks the pinned Jetson 253 build manifest before delegating to [start-rise.sh](start-rise.sh). This repository copy resolves the installation relative to the script so a checkout cannot silently redirect to an existing lab deployment. Site dependencies include native binaries, a disabled probe, a session profile, a prior capture, the staged release, the CPU frequency lease service and the installed CAN FD and IMU setup. This source checkout does not provision those dependencies or carry a qualification approval.
 
 | Mode | Scope |
 | --- | --- |
@@ -75,6 +96,10 @@ bash build.sh "$release"
 | `--qualify` | Disabled preflight with real sensors and zero-gain CAN traffic |
 | `--start` | Can enable motors after preflight and operator confirmation |
 
-The [powered session](rise_session.py) runs Recovery 09, transfer and XSoma **zero-velocity balance**. A fresh Xbox Menu hold for two seconds followed by release confirms the request. Holding LB and RB together for one second requests disable. This session keeps the velocity command at zero and ignores walking and dance inputs. The full walking and Pocket Funk sequence is demonstrated in simulation.
+The [session](rise_session.py) saves a successful disabled qualification locally. A fresh start verifies the evidence, current pose, IMU, Xbox and disabled drives. A changed supervisor requires a new qualification. Powered testing uses a battery, overhead fall restraint, a clear area and a tested external cutoff. The terminal request and a fresh two-second Xbox Menu hold and release are both required. Holding LB and RB together for one second requests disable.
+
+The [supervisor](native/controller.cpp) still requires confirmed upright support within 12 s of starting Recovery 09. It continues evaluating the rise policy for at least three seconds after confirmation. It needs 20 consecutive upright, stationary samples before blending into XSoma. After rising or dancing, the controller can continue balancing at zero requested velocity while upright and healthy. Walking stays disarmed during settling. Loss-of-support checks remain active.
+
+Center the sticks with LT released, then press LT to arm walking. Use the left stick to move and the right stick to turn. Translation reversals brake through zero. Releasing LT or losing the link requests braking during walking. Hold A for two seconds at rest to play Pocket Funk once. Link loss does not cancel an active dance. Release LT and rearm with centered sticks after settling.
 
 The [standing detector](feedback_geometry.py) requires each modeled foot gap to be below 10 mm relative to an inferred floor, together with posture and motion checks. It has no direct measurement of foot load. All six wrist axes use Kp 8 and Kd 0.35. See the [fault manager](native/fault_manager.hpp) and [third-party notices](../THIRD_PARTY_NOTICES.md#jetson-runtime-sources).

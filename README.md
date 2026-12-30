@@ -19,7 +19,7 @@ One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
 
 **[Parallel ankle control on Jetson 253](runtime/README.md)** uses the FreeCAD linkage geometry to recover pitch and roll from both encoders and map joint torques to motors A and B at **500 Hz**. [Run the C++ test](runtime/README.md#test-the-ankles-offline) against 25 measured poses per ankle or [inspect the Jacobian and Newton solver](runtime/calibration/LINKAGE.md).
 
-The v2.1.1 release archive and the demo above run offline. The separate [hardware runtime](runtime/start-rise.sh) supports a powered rise and stationary balance test. Xbox walking and dance are available in the simulation. The lab [reported wrist roll oscillation](results/controller-v2/hardware/00PvNakb/README.md) at the previous 10/0.50 gains.
+**[Jetson 253 hardware update](runtime/README.md#xsoma-landing-phase)** · The robot now uses **XSoma Landing Phase** for balance and Xbox walking between Recovery 09 and Pocket Funk. The operator reports that the new gait resolved the hard foot strikes seen during walking. This is a qualitative hardware result. The [XSoma study](https://github.com/TonyInvent/xsoma-opensprite/tree/d6b05b241072d995776f9a6867ff3b62e53581de/results/opensprite/landing-phase) reports landing forces in simulation. The v2.1.1 release archive and video above retain the original walking policy.
 
 **Simulation results.** v2.1.1 completed **120/120** randomized sequences and reached balance in **114/120** disturbed starts (v2.1 reached 116). All 720 standard sequences finished, with two self-contact exceptions. Simulated restarts at 5.2 and 5.4 seconds into the recorded failure still failed. [See wrist speed measurements and limitations](results/controller-v2.1.1/README.md).
 

@@ -33,6 +33,9 @@ public:
             double x=axes[i];
             double goal=armed?std::copysign(std::max(0.,std::abs(x)-limits.deadzone)/
                                             (1-limits.deadzone)*scale[i],x):0;
+            // Brake translation to zero before accelerating in the opposite
+            // direction. A larger opposite stick request must not slow braking.
+            if(i!=2 && cmd[i]*goal<0) goal=0;
             double step=(i==2?limits.yaw_acceleration:
                 std::abs(goal)>std::abs(cmd[i])?limits.acceleration:limits.deceleration)/50;
             cmd[i]+=std::clamp(goal-cmd[i],-step,step);
@@ -59,12 +62,14 @@ class Controller {
     Pad pad;
     std::int64_t tick=0, start=0, up=0;
     int still=0, streak=0, frame=0, duration=0;
+    bool returning_from_dance=false;
     double last=-1, heading=0, gap=.1, correction=0, elbow=0;
     Joints anchor{};
     Joints held_target{};
     unsigned substep=0;
 
     void transfer(const Sample& s,int length) {
+        returning_from_dance=(mode==DANCE);
         mode=TRANSFER;
         start=tick;
         duration=length;
@@ -110,15 +115,20 @@ class Controller {
             transfer(s,50);
         }
         still=s.upright && s.stationary?std::min(20,still+1):0;
-        if(mode==RISE && up && tick>=up+150) {
-            if(still>=20) transfer(s,50);
-            else check(tick<up+250,"Unstable stand");
-        }
+        // After confirmed rise, keep evaluating Recovery 09 with the pad
+        // disarmed until stationary. The upright check below stays active.
+        if(mode==RISE && up && tick>=up+150 && still>=20) transfer(s,50);
         if(mode==DANCE && frame==kPocketFrames) transfer(s,10);
         check(mode==RISE || root[8]>=.8,"Lost balance");
         if(mode==TRANSFER && tick-start>=duration+100) {
             if(still>=20) mode=VELOCITY;
-            else check(tick-start<duration+200,"Unstable transition");
+            else if(tick-start>=duration+200) {
+                // Both live handoffs can settle under zero-command XSoma.
+                // Keep the original deadline for the standing shadow test.
+                check(returning_from_dance || up!=0,"Unstable transition");
+                check(s.upright,returning_from_dance ?
+                      "Lost standing support after dance" : "Lost standing support after rise");
+            }
         }
         if(mode==VELOCITY && pad.update(s,still>=20)) {
             anchor=s.applied;

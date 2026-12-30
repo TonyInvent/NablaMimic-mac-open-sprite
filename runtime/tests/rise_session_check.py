@@ -146,23 +146,20 @@ class SessionTests(unittest.TestCase):
             lock=out/"test.lock"
             lock.touch()
             r.save(out/"report.json",dict(boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip()))
-            for tag in ("normal","delay"):
-                folder=out/"xsoma"/tag
-                folder.mkdir(parents=True)
-                r.save(folder/"report.json",dict(passed=True,attempts=0,disabled=31,
-                                                  tx={"passed":True},mode="--poll-disabled"))
-            (out/"rehearsal").mkdir()
-            r.save(out/"rehearsal/session.json",{})
+            (out/"capture.log").write_text(str(out.resolve())+"\n")
             original=r.trial
             def fake_trial(cfg,sensor,folder,powered,**kwargs):
+                self.assertTrue(powered, "Start repeated the disabled rehearsal")
                 if powered:
                     return original(cfg,sensor,folder,powered,**kwargs)
             with patch.dict(r.os.environ,{"SSH_CONNECTION":"test"}), patch.object(r,"LOCK",lock), \
+                    patch.object(r.qualification,"verified",return_value=(out,out)), \
                     patch.object(r,"baseline",return_value=sensor),patch.object(r,"prepare"), \
                     patch.object(r.os,"sched_getaffinity",return_value={3}), \
                     patch.object(r.sys.stdin,"isatty",return_value=True) as tty, \
                     patch.object(r.sys.stdout,"isatty",return_value=True), \
-                    patch.object(r,"simulate",return_value=True),patch.object(r,"trial",side_effect=fake_trial), \
+                    patch.object(r,"simulate",side_effect=AssertionError("Repeated simulations")), \
+                    patch.object(r,"trial",side_effect=fake_trial), \
                     patch("builtins.input",return_value="cancel") as phrase, \
                     patch("xbox.Xbox"),patch.object(r,"check_xbox",return_value={}), \
                     patch.object(r,"confirm_onsite",side_effect=ValueError("no physical confirmation")) as physical, \
@@ -314,8 +311,9 @@ class SessionTests(unittest.TestCase):
             with patch.object(timing,"measured_groups",side_effect=groups), \
                     patch.object(r.rise_loop,"run",side_effect=model) as run:
                 self.assertFalse(r.simulate(cfg,sensor,root,measured=True))
+            extra = 251 if cfg.rise_ticks == 600 else 0
             self.assertEqual([c.kwargs["delays_ns"] for c in run.call_args_list],
-                             [groups[0][j]+groups[1][j]+groups[1][j][:cfg.rise_ticks-400] for j in (0,1)]+[None,None,None])
+                             [groups[0][j]+groups[1][j]+groups[1][j][:extra] for j in (0,1)]+[None,None,None])
             summary=r.read(root/"transport.json")
             self.assertFalse(summary["measured_passed"])
             self.assertTrue(summary["fixed_passed"])
@@ -355,17 +353,46 @@ class SessionTests(unittest.TestCase):
                     patch.object(r.os,"sched_getaffinity",return_value={3}), \
                     patch.object(r.sys.stdin,"isatty",return_value=True), \
                     patch.object(r.sys.stdout,"isatty",return_value=True), \
-                    patch.object(r,"trial") as trial, patch.object(r,"simulate") as simulate:
-                for mode in ("--qualify","--qualify-stop10","--start"):
+                    patch.object(r,"trial") as trial, patch.object(r,"simulate") as simulate, \
+                    patch.object(r.qualification,"publish") as publish:
+                for mode in ("--qualify","--qualify-stop10"):
                     for passed in (False,True):
-                        if mode=="--start" and passed:
-                            continue
+                        publish.reset_mock()
                         trial.reset_mock()
                         simulate.reset_mock()
                         simulate.return_value=passed
                         self.assertEqual(r.main(cfg,mode,out,out),0 if passed else 2)
                         trial.assert_called_once_with(cfg,sensor,out/"rehearsal",False)
                         simulate.assert_called_once_with(cfg,sensor,out,measured=True,parallel=True)
+                        self.assertEqual(publish.called, passed and mode=="--qualify" and cfg.landing_phase)
+
+    def test_pose_change_requires_simulation_and_blocks_predicted_trip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            r.save(out/"report.json",{})
+            (out/"capture.log").write_text(str(out.resolve())+"\n")
+            previous=sensor.copy()
+            previous[0]+=.02
+            with patch.object(r.qualification,"verified",return_value=(out,out)), \
+                    patch.object(r,"baseline",return_value=previous), \
+                    patch.object(r,"simulate",return_value=False) as sim:
+                with self.assertRaisesRegex(ValueError,"Predicted feedback trip"):
+                    r.check_start_pose(cfg,sensor,out,out)
+                sim.assert_called_once_with(cfg,sensor,out,measured=True,parallel=True,timing_run=out)
+            with patch.object(r.time,"time",return_value=(out/"report.json").stat().st_mtime+121):
+                with self.assertRaisesRegex(ValueError,"expired"):
+                    r.check_start_pose(cfg,sensor,out,out)
+
+    def test_missing_and_mismatched_qualification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record=Path(tmp)/"qualified.json"
+            with patch.object(r.qualification,"RECORD",record):
+                with self.assertRaisesRegex(ValueError,"--qualify"):
+                    r.qualification.verified(cfg.release)
+                r.save(record,dict(run=tmp,capture=tmp,runtime="stale"))
+                with patch.object(r.qualification,"evidence",return_value={"runtime":"current"}):
+                    with self.assertRaisesRegex(ValueError,"--qualify"):
+                        r.qualification.verified(cfg.release)
 
     def test_parallel_models_reject_bad_or_missing_results(self):
         initial=np.zeros(38)
@@ -379,6 +406,25 @@ class SessionTests(unittest.TestCase):
         with patch.object(r.subprocess,"run",side_effect=r.subprocess.TimeoutExpired("case",120)), \
                 self.assertRaises(r.subprocess.TimeoutExpired):
             r.parallel_models(cfg,initial,cases)
+
+    def test_six_cases_share_five_cpus_and_preserve_order(self):
+        cpus={}
+        def worker(cmd,**kwargs):
+            job=r.json.loads(kwargs["input"])
+            i=job["index"]
+            cpus[i]=int(cmd[2])
+            case=dict(passed=i!=5,delay_ms=job["delay"]*2)
+            if job["schedule"] is not None:
+                case.update(delay_ms=None,delays_ms=[v/1e6 for v in job["schedule"]])
+            return SimpleNamespace(stdout=r.json.dumps(dict(index=i,case=case)))
+        profile=r.fixed_profile([14_617_512]*600)
+        cases=[("first_send",0,[100]),("last_receipt",0,[200])]
+        cases.extend(("fixed",ms//2,None) for ms in profile["fixed_ms"])
+        with patch.object(r.subprocess,"run",side_effect=worker):
+            models=r.parallel_models(cfg,np.zeros(38),cases)
+        self.assertEqual([m["delay_ms"] for m in models],[None,None,0,6,12,14])
+        self.assertEqual(cpus,{0:0,1:1,2:2,3:3,4:4,5:0})
+        self.assertFalse(models[-1]["passed"])
 
     def test_parallel_models_retain_negative_result(self):
         def worker(*args,**kwargs):
@@ -525,10 +571,10 @@ class SessionTests(unittest.TestCase):
                 self.tick=r.REQUEST.unpack(data)[0]
             def recv(self,size):
                 if self.tick==bad:
-                    return r.RESULT.pack(self.tick,0,0,*([100.]*31))
+                    return r.RESULT.pack(self.tick,0,0,0,0,0.,0.,0.,*([100.]*31))
                 # Static disabled feedback never transitions into standing.
                 mode=0 if stop is None or self.tick<430 else 1 if self.tick<480 else 2
-                return r.RESULT.pack(self.tick,mode,peer.n not in unsteady,*q)
+                return r.RESULT.pack(self.tick,mode,peer.n not in unsteady,0,0,0.,0.,0.,*q)
         def readings():
             for n in range(count+1):
                 yield epoch+n*20000000,sensor[62:]
@@ -831,7 +877,9 @@ class SessionTests(unittest.TestCase):
             left.shutdown(r.socket.SHUT_WR)
             r.actor(cfg,right.detach())
             self.assertEqual(left.recv(32),b"ready")
-            tick,mode,settled,*target=r.RESULT.unpack(left.recv(r.RESULT.size+1))
+            tick,mode,settled,armed,frame,*values=r.RESULT.unpack(left.recv(r.RESULT.size+1))
+            self.assertEqual((armed,frame,*values[:3]),(0,0,0.,0.,0.))
+            target=values[3:]
             self.assertEqual((tick,mode,settled),(0,0,0))
             cfg.check_preview(target,sensor[:31])
 
@@ -925,6 +973,26 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.info["events"],[[0,"RISE"]])
         self.assertFalse(any(r.TARGET.unpack(self.peer.packets[0])[38:]))
         self.assertEqual(self.info["stop"],"disabled preview complete")
+
+    def test_late_preview_is_traced_and_never_sent(self):
+        check=cfg.check_preview
+        callbacks=list(r.gc.callbacks)
+        def delayed(*args):
+            value=check(*args)
+            if self.peer.n==4:
+                r.clock.side_effect=lambda:epoch+4*20000000+21000000
+            return value
+        with patch.object(cfg,"check_preview",side_effect=delayed):
+            with self.assertRaisesRegex(ValueError,"Feedback outside 20 ms deadline"):
+                self.run_frames(12,stop=12)
+        timing=self.info["timing"]
+        last=timing["last"]
+        self.assertEqual(last["sample"],4)
+        self.assertEqual(last["validated_ns"]-last["feedback_ns"],21000000)
+        self.assertEqual(last["worker_reply_ns"]-last["feedback_ns"],500000)
+        self.assertEqual(timing["worst_completed"]["sample"],1)
+        self.assertEqual(len(self.peer.packets),3)
+        self.assertEqual(list(r.gc.callbacks),callbacks)
 
     def test_no_session_expiry(self):
         self.run_frames(15100,drop=15001,stop=15100)
