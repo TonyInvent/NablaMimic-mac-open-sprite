@@ -1,6 +1,6 @@
 <h1 align="center">OpenSprite Motion Controller v2.1.1 with MacMimic Xbox Toe Clearance V1</h1>
 
-**Jetson 253 hardware test** · The operator reported that the full controller ran well on OpenSprite with [MacMimic Xbox Toe Clearance V1](runtime/README.md#stage-macmimic-walking) handling balance, walking and turns. Recovery 09 and XMimic Pocket Funk retain their v2.1.1 weights. The 500 Hz parallel ankle controller uses the FreeCAD linkage geometry. See the [hardware report](runtime/README.md#toe-clearance-v1-on-opensprite) and [native and simulation checks](runtime/README.md#toe-clearance-v1-validation).
+**[Jetson 253 powered test](runtime/README.md#toe-clearance-v1-on-opensprite)** · OpenSprite rose with Recovery 09, walked with [MacMimic Xbox Toe Clearance V1](runtime/README.md#stage-macmimic-walking), completed **two full Pocket Funk dances** and returned to walking mode after each. The 8 min 24 s session recorded zero missed deadlines. The operator stopped the run and all 31 drives confirmed disable. The 500 Hz parallel ankle controller used the FreeCAD linkage geometry. See the [native and simulation checks](runtime/README.md#toe-clearance-v1-validation).
 
 The video, release download and benchmark results below describe the original XSoma release.
 

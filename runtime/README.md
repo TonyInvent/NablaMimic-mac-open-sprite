@@ -44,9 +44,33 @@ The integrated replay completed 3,500 frames. With the runtime support estimator
 
 ## Toe Clearance V1 on OpenSprite
 
-The operator reported that the full controller ran well in a powered test on Jetson 253 with [runtime revision 8214b7b](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/commit/8214b7b75b2de17a8f188e4fd03e2b9b31f06fb7). The powered log was unavailable for review. The observation covers the integrated controller and gives no numerical estimate of toe clearance or landing force.
+### Powered run oYE6vAqT
 
-Before that test, **disabled qualification** `fSWwbTUc` passed with the Toe Clearance V1 package and nonlinear ankle solver. The following results come from that qualification.
+On 31 December 2026, Jetson 253 recorded **504.33 seconds of powered operation** with [runtime revision 8214b7b](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/commit/8214b7b75b2de17a8f188e4fd03e2b9b31f06fb7). Both the supervisor and CAN reports passed. The operator ended the run with the Xbox stop command in velocity mode. All 31 drives confirmed disable. The logs show zero drive faults, native errors or missed deadlines.
+
+The deployed ONNX hashes matched the three models listed above. The session used MacMimic Xbox Toe Clearance V1 for walking and balance, with nonlinear parallel ankle geometry enabled. Each of the four ankle motors recorded 252,003 or 252,004 nominal sends over 25,200 action groups, consistent with the 500 Hz ankle loop and 50 Hz supervisor.
+
+| Supervisor time | Recorded event |
+| ---: | --- |
+| 0.00 s | Recovery 09 started from the face-up pose |
+| 9.48 s | Transfer to MacMimic balance began |
+| 13.80 s | Velocity mode began |
+| 159.26–178.46 s | First Pocket Funk dance, all 960 frames |
+| 180.72 s | Returned to velocity mode |
+| 301.88–321.08 s | Second Pocket Funk dance, all 960 frames |
+| 323.28 s | Returned to velocity mode again |
+
+Times use the recorded supervisor tick divided by 50 Hz. The controller issued nonzero translation or yaw commands for 15,982 ticks (319.64 s), including braking. The final 1,000 supervisor samples contain 176 nonzero forward-axis commands, confirming renewed walking input after the second dance. No Xbox samples were missing. Commands alone do not establish distance traveled, toe clearance or foot contact force.
+
+**Timing.** The maximum interval from the oldest feedback sample to native target acceptance was **18.815 ms** against a 20 ms deadline. This interval excludes motor execution. The timing CSV retained only the final 626 rows, so the report uses the CAN summary's full-run maximum and omits a powered P99. Inference ran on CPUs 4 and 5 at SCHED_RR priority 1 with both frequency bounds set to 1.344 GHz. CAN ran on CPU 2 at SCHED_FIFO priority 50.
+
+**Warnings.** CAN feedback exceeded the 0.8 N·m wrist rating in 16 episodes across the four wrist pitch and roll motors. Right wrist roll recorded the largest peak by magnitude at **−3.305 N·m**. Its maximum one-second and ten-second RMS readings were 1.383 and 0.461 N·m respectively. The fault manager recorded zero command limitations and zero motor-triggered stops. The IMU logged 24 clipped accelerometer samples, with a longest interval of 3.75 ms and a maximum sample gap of 1.25 ms.
+
+The evidence comes from `active/session.json`, `active/can.json`, `active/supervisor.csv` and `active/can.json.timing.csv` under `rise-run-oYE6vAqT` on Jetson 253. The raw logs remain on the Jetson.
+
+### Disabled qualification
+
+The powered run referenced qualification `fSWwbTUc`, which passed with the Toe Clearance V1 package and nonlinear ankle solver. The following results come from that disabled test.
 
 | Check | Result |
 | --- | --- |
