@@ -5,6 +5,7 @@ import json
 from statistics import quantiles
 
 from bridge import load_table, require
+from standing_window import V2_TICKS
 
 
 def fixed_profile(driver_ns):
@@ -82,8 +83,7 @@ def handoff_schedules_ns(root, rise_ticks=400):
         traces.append(dict(source=source,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                            first_send_ns=early,last_receipt_ns=late,driver_upper_ns=driver))
     if rise_ticks==600:
-        # A late stand can take up to 249+249+100 ticks to settle and hand off.
-        # Reuse measured XSoma timings only beyond the 1,000 collected groups.
+        # Continue the existing XSoma replay for the extra settling window.
         for label in schedules:
-            schedules[label].extend(traces[1][label+"_ns"][:200])
+            schedules[label].extend(traces[1][label+"_ns"][:V2_TICKS-1000])
     return schedules,traces

@@ -4,3 +4,5 @@
 !calibration/left_ankle.csv
 !calibration/right_ankle.csv
 /mac_mimic/
+/toe-v1/
+/landing-phase/

@@ -53,7 +53,7 @@ def check(cfg, trace):
             require(tick == i and np.array_equal(target,session.last),"IPC changed the policy target")
             if i < 700 and phase == "RISE":
                 measured_rise += 1
-            if i < 700 and (phase == "RISE" or not cfg.mac_walk):
+            if i < 700 and (phase == "RISE" or not cfg.changed_walk):
                 target_diff = max(target_diff,float(np.max(np.abs(sent[i]-target))))
             if i >= 700:
                 require(phase == z["mode"][i] and armed == z["armed"][i] and

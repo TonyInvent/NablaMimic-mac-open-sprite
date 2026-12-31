@@ -11,8 +11,11 @@ case "$mode" in
 esac
 sha256sum --quiet -c build/rise.sha256
 py="$HOME/open_sprite_runtime/.venv/bin/python"
-release="$PWD/mac_mimic"
-echo "Walking and standing use MacMimic S49 100k. Recovery 09 and Pocket Funk use v2.1.1."
+release="$PWD/toe-v1"
+echo "10912c96ecbc5c73853c6eff0ed746bbf76dcc9b3b92ef5bdf897404a1d537a3  $release/SHA256SUMS" | sha256sum --quiet -c -
+# This hash identifies the Jetson powered build with NABLA_ANKLE_GEOMETRY.
+echo "020eeabf576e3765777b20e2f71dc4c3c114f20b5b89bca3a6e1977655626ad1  build/rise_can" | sha256sum --quiet -c -
+echo "Recovery 09 / MacMimic Xbox Toe Clearance V1 / Pocket Funk. FreeCAD ankles, powered-capable build."
 export PYTHONPATH="$PWD/simdeps" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NABLA_RISE_THREADS=2
 exec 8>build/rise-session.lock
 flock -n 8 || { echo "Another test is running"; exit 1; }
@@ -39,14 +42,27 @@ if [[ $mode == --check-operator ]]; then
     exec taskset -c 3 "$py" -B rise_session.py "$mode" "$release" last-capture "$out"
 fi
 if [[ $mode == --start ]]; then
-    echo "Interactive start requires a fresh Xbox Menu hold and release on this Jetson after preflight."
+    if [[ ! -s build/qualified.json ]]; then
+        echo "No saved qualification. Run --qualify first." >&2
+        exit 1
+    fi
+else
+    # A failed or interrupted qualification must not leave a stale pass.
+    "$py" -B -c 'from pathlib import Path; Path("build/qualified.json").unlink(missing_ok=True)'
 fi
 if [[ $(ulimit -r) != 50 ]]; then sudo prlimit --pid "$$" --rtprio=50:50; fi
 taskset -c 2 chrt --fifo 50 true
-echo "Disabled preflight. Keep the robot face up and the Xbox neutral."
-taskset -c 3 "$py" -B capture_supine.py "$release" --poll-disabled | tee "$out/capture.log"
+echo "Checking IMU, Xbox and disabled drives. Keep the robot face up and controls neutral."
+if [[ $mode == --start ]]; then
+    taskset -c 3 "$py" -B capture_supine.py "$release" --poll-disabled > "$out/capture.log"
+else
+    taskset -c 3 "$py" -B capture_supine.py "$release" --poll-disabled | tee "$out/capture.log"
+fi
 capture=$(grep -m1 "^$PWD/build/supine-" "$out/capture.log")
 "$py" -B tests/audit_supine.py "$capture" > "$out/baseline-audit.log"
-"$py" -B pose_geometry.py "$release" --capture "$capture" --out "$capture/geometry.json"
-taskset -c 3 "$py" -B qualify_xsoma.py --poll-disabled "$release" "$capture" "$out/xsoma" | tee "$out/qualify.log"
+"$py" -B pose_geometry.py "$release" --capture "$capture" --out "$capture/geometry.json" | tee "$out/geometry.log" > /dev/null
+if [[ $mode != --start ]]; then
+    cat "$out/geometry.log"
+    taskset -c 3 "$py" -B qualify_xsoma.py --poll-disabled "$release" "$capture" "$out/xsoma" | tee "$out/qualify.log"
+fi
 exec taskset -c 3 "$py" -B rise_session.py "$mode" "$release" "$capture" "$out"

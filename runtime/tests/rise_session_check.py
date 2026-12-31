@@ -146,23 +146,20 @@ class SessionTests(unittest.TestCase):
             lock=out/"test.lock"
             lock.touch()
             r.save(out/"report.json",dict(boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip()))
-            for tag in ("normal","delay"):
-                folder=out/"xsoma"/tag
-                folder.mkdir(parents=True)
-                r.save(folder/"report.json",dict(passed=True,attempts=0,disabled=31,
-                                                  tx={"passed":True},mode="--poll-disabled"))
-            (out/"rehearsal").mkdir()
-            r.save(out/"rehearsal/session.json",{})
+            (out/"capture.log").write_text(str(out.resolve())+"\n")
             original=r.trial
             def fake_trial(cfg,sensor,folder,powered,**kwargs):
+                self.assertTrue(powered, "Start repeated the disabled rehearsal")
                 if powered:
                     return original(cfg,sensor,folder,powered,**kwargs)
             with patch.dict(r.os.environ,{"SSH_CONNECTION":"test"}), patch.object(r,"LOCK",lock), \
+                    patch.object(r.qualification,"verified",return_value=(out,out)), \
                     patch.object(r,"baseline",return_value=sensor),patch.object(r,"prepare"), \
                     patch.object(r.os,"sched_getaffinity",return_value={3}), \
                     patch.object(r.sys.stdin,"isatty",return_value=True) as tty, \
                     patch.object(r.sys.stdout,"isatty",return_value=True), \
-                    patch.object(r,"simulate",return_value=True),patch.object(r,"trial",side_effect=fake_trial), \
+                    patch.object(r,"simulate",side_effect=AssertionError("Repeated simulations")), \
+                    patch.object(r,"trial",side_effect=fake_trial), \
                     patch("builtins.input",return_value="cancel") as phrase, \
                     patch("xbox.Xbox"),patch.object(r,"check_xbox",return_value={}), \
                     patch.object(r,"confirm_onsite",side_effect=ValueError("no physical confirmation")) as physical, \
@@ -314,8 +311,9 @@ class SessionTests(unittest.TestCase):
             with patch.object(timing,"measured_groups",side_effect=groups), \
                     patch.object(r.rise_loop,"run",side_effect=model) as run:
                 self.assertFalse(r.simulate(cfg,sensor,root,measured=True))
+            extra = 251 if cfg.rise_ticks == 600 else 0
             self.assertEqual([c.kwargs["delays_ns"] for c in run.call_args_list],
-                             [groups[0][j]+groups[1][j]+groups[1][j][:cfg.rise_ticks-400] for j in (0,1)]+[None,None,None])
+                             [groups[0][j]+groups[1][j]+groups[1][j][:extra] for j in (0,1)]+[None,None,None])
             summary=r.read(root/"transport.json")
             self.assertFalse(summary["measured_passed"])
             self.assertTrue(summary["fixed_passed"])
@@ -355,17 +353,46 @@ class SessionTests(unittest.TestCase):
                     patch.object(r.os,"sched_getaffinity",return_value={3}), \
                     patch.object(r.sys.stdin,"isatty",return_value=True), \
                     patch.object(r.sys.stdout,"isatty",return_value=True), \
-                    patch.object(r,"trial") as trial, patch.object(r,"simulate") as simulate:
-                for mode in ("--qualify","--qualify-stop10","--start"):
+                    patch.object(r,"trial") as trial, patch.object(r,"simulate") as simulate, \
+                    patch.object(r.qualification,"publish") as publish:
+                for mode in ("--qualify","--qualify-stop10"):
                     for passed in (False,True):
-                        if mode=="--start" and passed:
-                            continue
+                        publish.reset_mock()
                         trial.reset_mock()
                         simulate.reset_mock()
                         simulate.return_value=passed
                         self.assertEqual(r.main(cfg,mode,out,out),0 if passed else 2)
                         trial.assert_called_once_with(cfg,sensor,out/"rehearsal",False)
                         simulate.assert_called_once_with(cfg,sensor,out,measured=True,parallel=True)
+                        self.assertEqual(publish.called, passed and mode=="--qualify" and (cfg.toe_v1 or cfg.landing_phase))
+
+    def test_pose_change_requires_simulation_and_blocks_predicted_trip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            r.save(out/"report.json",{})
+            (out/"capture.log").write_text(str(out.resolve())+"\n")
+            previous=sensor.copy()
+            previous[0]+=.02
+            with patch.object(r.qualification,"verified",return_value=(out,out)), \
+                    patch.object(r,"baseline",return_value=previous), \
+                    patch.object(r,"simulate",return_value=False) as sim:
+                with self.assertRaisesRegex(ValueError,"Predicted feedback trip"):
+                    r.check_start_pose(cfg,sensor,out,out)
+                sim.assert_called_once_with(cfg,sensor,out,measured=True,parallel=True,timing_run=out)
+            with patch.object(r.time,"time",return_value=(out/"report.json").stat().st_mtime+121):
+                with self.assertRaisesRegex(ValueError,"expired"):
+                    r.check_start_pose(cfg,sensor,out,out)
+
+    def test_missing_and_mismatched_qualification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record=Path(tmp)/"qualified.json"
+            with patch.object(r.qualification,"RECORD",record):
+                with self.assertRaisesRegex(ValueError,"--qualify"):
+                    r.qualification.verified(cfg.release)
+                r.save(record,dict(run=tmp,capture=tmp,runtime="stale"))
+                with patch.object(r.qualification,"evidence",return_value={"runtime":"current"}):
+                    with self.assertRaisesRegex(ValueError,"--qualify"):
+                        r.qualification.verified(cfg.release)
 
     def test_parallel_models_reject_bad_or_missing_results(self):
         initial=np.zeros(38)

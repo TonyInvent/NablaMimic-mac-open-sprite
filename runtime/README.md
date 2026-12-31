@@ -1,33 +1,50 @@
-# OpenSprite v2.1.1 with MacMimic walking on Jetson 253
+# OpenSprite v2.1.1 with MacMimic Xbox Toe Clearance V1 on Jetson 253
 
 The **parallel ankle controller** solves the linkage at **500 Hz** while the supervisor updates the 31 joint targets at **50 Hz**. The [standalone test](#test-the-ankles-offline) runs on a development machine with a C++17 compiler. It needs no robot, model weights, FreeCAD installation or Python environment.
 
-MacMimic S49 handles zero-command balance and Xbox walking, including both transfers back to balance. The XSoma transport still handles CAN FD and the motor calculations. The separate [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1) supplies the three ONNX models, reference controller and offline replay data.
+MacMimic Xbox Toe Clearance V1 handles zero-command balance and Xbox walking, including both transfers back to balance. The XSoma transport still handles CAN FD and the motor calculations. The separate [v2.1.1 release](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.1.1) supplies the three ONNX models, reference controller and offline replay data.
 
 ## Stage MacMimic walking
 
-From the repository root, use the extracted [v2.1.1 archive](../docs/jetson-253.md) as the base. Obtain the [walking model and contract](https://github.com/TonyInvent/MacMimic/tree/e6fb7a69f761a00fe34857e2cd0af5d7015e1988/policies/opensprite-velocity-100k) at the pinned revision. See the upstream package for model provenance, evaluations and dataset terms. The generated bundle stays outside Git.
+From the repository root, use the extracted [v2.1.1 archive](../docs/jetson-253.md) as the base. Obtain the [walking model and contract](https://github.com/TonyInvent/MacMimic/tree/5d3fa0dffda6e9a7d476c321a08717caa68ccfcd/policies/opensprite-velocity-clearance-v1) at the pinned revision. See the upstream package for model provenance, evaluations and dataset terms. The generated bundle stays outside Git.
 
 ```bash
 cd runtime
 base=/path/to/extracted-v2.1.1
 mac=/path/to/MacMimic
-git -C "$mac" rev-parse HEAD  # e6fb7a69f761a00fe34857e2cd0af5d7015e1988
-python3 stage_mac_walk.py "$base" "$mac/policies/opensprite-velocity-100k" mac_mimic
-(cd mac_mimic && sha256sum -c SHA256SUMS)
+git -C "$mac" rev-parse HEAD  # 5d3fa0dffda6e9a7d476c321a08717caa68ccfcd
+python3 stage_walk.py toe-v1 "$base" "$mac/policies/opensprite-velocity-clearance-v1" toe-v1
+(cd toe-v1 && sha256sum -c SHA256SUMS)
 ```
 
-The [builder](stage_mac_walk.py) checks both packages, joint order, default pose, observation layout and action scaling. It requires an empty output directory. The resulting SHA256SUMS digest is `3931acbb04581a6460ea836afbeb991f1ce37ccf1029b08354d7ac756e1595fb`. The Jetson launcher uses this local directory. The original release, top-level Python controller and demo retain XSoma.
+The [builder](stage_walk.py) checks both packages, joint order, default pose, observation layout and action scaling. It requires an empty output directory. The resulting SHA256SUMS digest is `10912c96ecbc5c73853c6eff0ed746bbf76dcc9b3b92ef5bdf897404a1d537a3`. The Jetson launcher uses this local directory. The original release, top-level Python controller and demo retain XSoma.
 
 | Policy | Input | ONNX SHA-256 |
 | --- | --- | --- |
 | Recovery 09 | 10 x 99 history, waist orientation, frame | `4395aa42e5bcae1a94ad404c09c5fa98cb1852b945cb3192d868f62cef7cde96` |
-| MacMimic S49 | 993 values including the current velocity command | `2ab5220171e9119028194ce6f0e0700beecfa87deb1af0d8b882340a3ae2de34` |
+| MacMimic Xbox Toe Clearance V1 | 993 values including the current velocity command | `6ac73696520499aaaa27c309086c6bf57f687e32a0adf3527e0fdcbc033dcec4` |
 | XMimic Pocket Funk | 10 x 105 history, frame | `f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700` |
 
 The [native loader](native/actors.hpp) reads MacMimic's output named `actions`. Each actor has its own history. Reversing a translation command brakes to zero before acceleration in the new direction. The shared v2.1.1 gains and effort settings remain in place, including differences from the standalone MacMimic shoulder yaw, elbow and wrist profile. The original recording supplies feedback for replay. The [replay check](replay.py) compares walking and transfer targets with the MacMimic Python reference and retains the release comparisons for rise and dance.
 
-## Hardware test
+## Toe Clearance V1 validation
+
+This integration starts from [the MacMimic walking branch](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/tree/e4bf28b28bd5f8c03003dec0299ea9493179f76c) and carries over the [Jetson settling and qualification changes](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/commit/484c0d7485d364a04359e418e6f3919db82ed427). The ONNX graph already applies its swing correction. The native actor stores all 31 final raw actions in walking history, exactly once per tick. The ankle Jacobian continues to map joint torques to the A/B motors at measured positions.
+
+The [native test](tests/toe_v1_actor.cpp) checks previous-action history on every tick. The [comparison](tests/toe_v1_replay.py) verified 1,700 upstream frames on 253 with a maximum absolute action difference of 5.49e-6 or less. Run it after building the numerical libraries, using the same ONNX Runtime headers and library as the build.
+
+```bash
+inc=${SPRITE_ORT_INCLUDE:-"$HOME/open_sprite_runtime/build/policy_native_stage2/include"}
+lib=$(readlink -f build/libonnxruntime.so.1)
+g++ -std=c++17 -DNABLA_ANKLE_GEOMETRY -O3 -isystem "$inc" tests/toe_v1_actor.cpp "$lib" -Wl,-rpath,'$ORIGIN' -o build/toe_v1_actor
+"$SPRITE_PYTHON" -B tests/toe_v1_replay.py toe-v1 "$mac/policies/opensprite-velocity-clearance-v1/clearance_replay.npz" build/toe_v1_actor
+```
+
+The integrated replay completed 3,500 frames. With the runtime support estimator and fixed transport delays of 0, 12 and 14 ms, [closed-loop MuJoCo](tests/landing_motion.py) completed rise, walking, 960 dance frames and walking again in all three cases. These tests do not measure toe clearance or contact forces on the robot.
+
+## Earlier S49 hardware test
+
+The following run used the original S49 walking policy before Toe Clearance V1.
 
 One powered session on Jetson 253 lasted 373.39 seconds. The controller entered velocity mode, processed the Xbox commands, played all 960 dance frames and returned to velocity mode. The operator ended the session. All 31 drives confirmed disabled. The CAN log recorded zero deadline misses and a maximum of 17.78 ms from oldest feedback to target acceptance. This timing excludes physical motor execution. The run did not measure ground contact forces.
 
@@ -85,7 +102,7 @@ export NABLA_ANKLE_GEOMETRY=1
 export SPRITE_PYTHON="$HOME/open_sprite_runtime/.venv/bin/python"
 export PYTHONPATH="$PWD:$PWD/simdeps"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NABLA_RISE_THREADS=2
-release="$PWD/mac_mimic"
+release="$PWD/toe-v1"
 bash build.sh "$release"
 ```
 
@@ -93,7 +110,7 @@ bash build.sh "$release"
 
 ## Scope of the hardware launcher
 
-[The launcher](start-rise.sh) is specific to Jetson 253. Its site dependencies include a verified build manifest, native binaries, a disabled probe, a session profile, a prior capture, the staged release, the CPU frequency lease service and the installed CAN FD and IMU setup. This source checkout does not provision those dependencies or carry a qualification approval.
+[The launcher](start-motion.sh) checks the pinned manifest and delegates to [start-rise.sh](start-rise.sh) on Jetson 253. A fresh disabled qualification is required for the new model. The previous Landing Phase qualification cannot authorize a start. Its site dependencies include a verified build manifest, native binaries, a disabled probe, a session profile, a prior capture, the staged release, the CPU frequency lease service and the installed CAN FD and IMU setup. This source checkout does not provision those dependencies or carry a qualification approval.
 
 | Mode | Scope |
 | --- | --- |

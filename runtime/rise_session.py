@@ -25,6 +25,7 @@ from qualify_sling import child, clock, imu_stream
 from qualify_xsoma import BUSES, TARGET, ZERO, prepare
 from rise_preflight import neutral, read_neutral
 import rise_loop
+import qualified_start as qualification
 import rise_schedule as rt
 from shadow import HEADER, STATE_BYTES, TORQUE_STATE_BYTES, fresh, order_hash
 from sling_feedback import LOCK, KCAN, can_snapshot, check_link, check_xbox
@@ -115,12 +116,14 @@ def parallel_models(cfg,initial,cases):
     return results
 
 
-def simulate(cfg,sensor,out,*,measured=False,parallel=False):
+def simulate(cfg,sensor,out,*,measured=False,parallel=False,timing_run=None):
     from motion_controller.simulation import Scene
     q=cfg.kin.joints(sensor[:31])
     initial=rise_loop.reconstruct(Scene(cfg.bundle),q,body_rotation(sensor[62:])).qpos.copy()
     results=[]
-    schedules,traces=handoff_schedules_ns(out, cfg.rise_ticks) if measured else ({},[])
+    schedules,traces=handoff_schedules_ns(timing_run or out, cfg.rise_ticks) if measured else ({},[])
+    if timing_run is not None:
+        require(traces==read(timing_run/"transport.json")["traces"],"Qualified timing data changed")
     cases=[(key,0,ns) for key,ns in schedules.items()]
     profile=None
     if measured:
@@ -162,7 +165,7 @@ def simulate(cfg,sensor,out,*,measured=False,parallel=False):
                               "First send and last TX receipt use recorded nanoseconds",
                               "Within a 2 ms step, weight old and new efforts at the same state by duration"])
     if measured and cfg.v2:
-        summary["assumptions"].append("After tick 999 replay the first 200 walking timing groups for late settling only")
+        summary["assumptions"].append("After tick 999 reuse walking timing groups for late settling only")
     save(out/"transport.json",summary)
     return summary["passed"]
 
@@ -502,7 +505,8 @@ def trial(cfg,sensor,out,powered,*,deadline=None):
     out.mkdir()
     prepare(cfg,out)
     q0=cfg.kin.joints(sensor[:31])
-    info=dict(powered=powered,walking_policy="MacMimic S49 100k" if cfg.mac_walk else "XSoma",
+    info=dict(powered=powered,walking_policy=cfg.walking_policy,
+              ankle_geometry=cfg.kin.geometry,
               imu={},lease={},events=[],states=0,missing_pad_samples=0,passed=False)
     history=deque(maxlen=1000)
     try:
@@ -560,6 +564,23 @@ def trial(cfg,sensor,out,powered,*,deadline=None):
             save(out/"session.json",info)
 
 
+def check_start_pose(cfg,sensor,base,out):
+    deadline=qualification.deadline(base)
+    require((out/"capture.log").read_text().splitlines().count(str(base.resolve()))==1,
+            "Live capture does not match this startup")
+    run,reference=qualification.verified(cfg.release)
+    saved=baseline(cfg,reference)
+    match=qualification.same_pose(cfg,sensor,saved)
+    save(out/"start-check.json",dict(qualification=str(run),capture=str(base),
+                                     matching_pose=match))
+    print(f"Qualification {run.name} verified. Live pose, Xbox and 31 disabled drives checked.",flush=True)
+    if not match:
+        print("Pose changed. Checking this pose using qualified timing traces.",flush=True)
+        require(simulate(cfg,sensor,out,measured=True,parallel=True,timing_run=run),
+                "Predicted feedback trip for current pose. Start blocked.")
+    return deadline
+
+
 def main(cfg,mode,base,out):
     require(mode in ("--check","--check-operator","--qualify","--qualify-stop10","--start"),"Unexpected operation")
     if mode=="--check-operator":
@@ -588,20 +609,22 @@ def main(cfg,mode,base,out):
     require(os.geteuid()!=0 and sys.stdin.isatty() and sys.stdout.isatty() and
             os.sched_getaffinity(0)=={3} and read(base/"report.json")["boot"]==
             Path("/proc/sys/kernel/random/boot_id").read_text().strip(),"Operator preflight")
-    for tag in ("normal","delay"):
-        prior=read(out/"xsoma"/tag/"report.json")
-        require(prior["passed"] and prior["attempts"]==0 and prior["disabled"]==31 and
-                prior["tx"]["passed"] and prior["mode"]=="--poll-disabled","Incomplete XSoma preflight")
     with LOCK.open("r+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        trial(cfg,sensor,out/"rehearsal",False)
-        deadline=time.monotonic()+120
-        if not simulate(cfg,sensor,out,measured=True,parallel=True):
-            print("Disabled rehearsal complete. Predicted feedback trip. Start blocked.",file=sys.stderr)
-            return 2
         if mode!="--start":
+            for tag in ("normal","delay"):
+                prior=read(out/"xsoma"/tag/"report.json")
+                require(prior["passed"] and prior["attempts"]==0 and prior["disabled"]==31 and
+                        prior["tx"]["passed"] and prior["mode"]=="--poll-disabled","Incomplete XSoma preflight")
+            trial(cfg,sensor,out/"rehearsal",False)
+            if not simulate(cfg,sensor,out,measured=True,parallel=True):
+                print("Disabled rehearsal complete. Predicted feedback trip. Start blocked.",file=sys.stderr)
+                return 2
+            if mode=="--qualify" and (cfg.toe_v1 or cfg.landing_phase):
+                qualification.publish(out,base,cfg.release)
             print("Rehearsal complete. No powered start requested.")
             return 0
+        deadline=check_start_pose(cfg,sensor,base,out)
         # The interactive terminal may be remote. The separate physical
         # confirmation must come from the verified controller on this Jetson.
         check_request(deadline)
@@ -609,9 +632,10 @@ def main(cfg,mode,base,out):
         print("Hold LT to walk, release to brake. Hold A at rest for 2 s to dance. LB+RB for 1 s disables.")
         print("Proceed only on battery with the robot face up, clear area, fall protection and a tested cutoff.")
         print("A fresh onsite Xbox Menu confirmation is also required. No automatic restart.")
+        print(f"Live check expires in {int(deadline-time.monotonic())} s, including Xbox confirmation and calibration.")
         require(input("Type RISE BATTERY to request this single test: ")=="RISE BATTERY","Cancelled")
         check_request(deadline)
-        require(0<=time.time()-(out/"rehearsal/session.json").stat().st_mtime<120,"Stale rehearsal")
+        qualification.deadline(base)
         trial(cfg,sensor,out/"active",True,deadline=deadline)
     return 0
 

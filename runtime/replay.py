@@ -40,7 +40,7 @@ def stats(ms):
 
 def expected_targets(cfg, z):
     """Retain the release golden targets for rise and dance on identical feedback."""
-    if not cfg.mac_walk:
+    if not cfg.changed_walk:
         return z["target"]
     from motion_controller.core import Controller, Models, Feedback
     from motion_controller.scenario import scripted
@@ -136,7 +136,7 @@ def replay(cfg, yaw=0):
     errors = np.max(abs(np.array([np.asarray(o.target) for o in outputs])-expected_targets(cfg, z)), axis=1)
     require(np.max(errors) <= .005, f"Target error {errors.max()} at {errors.argmax()}")
     policy = np.array([o.policy_ms for o in outputs])
-    report = dict(mode="offline", walking="MacMimic S49 100k" if cfg.mac_walk else "XSoma", motor_io=False, ticks=len(outputs), yaw_rad=yaw, events=events,
+    report = dict(mode="offline", walking=cfg.walking_policy, motor_io=False, ticks=len(outputs), yaw_rad=yaw, events=events,
                   policy_ms=stats(policy), bridge_step_ms=stats(elapsed),
                   max_target_error_rad=float(errors.max()),
                   per_mode={m:dict(ticks=int((z["mode"]==m).sum()), policy_ms=stats(policy[z["mode"]==m]),
