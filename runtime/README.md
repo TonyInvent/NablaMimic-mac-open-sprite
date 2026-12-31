@@ -42,6 +42,23 @@ g++ -std=c++17 -DNABLA_ANKLE_GEOMETRY -O3 -isystem "$inc" tests/toe_v1_actor.cpp
 
 The integrated replay completed 3,500 frames. With the runtime support estimator and fixed transport delays of 0, 12 and 14 ms, [closed-loop MuJoCo](tests/landing_motion.py) completed rise, walking, 960 dance frames and walking again in all three cases. These tests do not measure toe clearance or contact forces on the robot.
 
+## Toe Clearance V1 on OpenSprite
+
+The operator reported that the full controller ran well in a powered test on Jetson 253 with [runtime revision 8214b7b](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/commit/8214b7b75b2de17a8f188e4fd03e2b9b31f06fb7). The powered log was unavailable for review. The observation covers the integrated controller and gives no numerical estimate of toe clearance or landing force.
+
+Before that test, **disabled qualification** `fSWwbTUc` passed with the Toe Clearance V1 package and nonlinear ankle solver. The following results come from that qualification.
+
+| Check | Result |
+| --- | --- |
+| Face-up geometry | 401 of 401 samples passed |
+| Injected delay | Discarded the stale result after 60.03 ms |
+| Rehearsal | 600 command groups, zero missed deadlines |
+| Oldest feedback to final driver dispatch, upper bound | 13.58 ms P99, 16.16 ms maximum |
+| Motor state | Zero enable attempts, 31 disabled readbacks |
+| MuJoCo rise to balance | Stable handoff with both measured schedules and fixed delays of 0, 6 and 12 ms |
+
+The earlier [MacMimic S49 branch](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/tree/v2.1.1-mac_mimic-walking) and the [XSoma Landing Phase revision](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/tree/484c0d7485d364a04359e418e6f3919db82ed427) remain available for comparison.
+
 ## Earlier S49 hardware test
 
 The following run used the original S49 walking policy before Toe Clearance V1.
