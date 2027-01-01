@@ -1,0 +1,285 @@
+{
+  "balance": {
+    "baseline": {
+      "n": 120,
+      "status": {
+        "balance": 95,
+        "Rise timeout": 24,
+        "Lost standing support": 1
+      },
+      "hip_behind_20cm": 25,
+      "speed_flags": 38,
+      "wrist_flags": 20,
+      "feedback_used": null
+    },
+    "fixed": {
+      "n": 120,
+      "status": {
+        "balance": 117,
+        "Rise timeout": 3
+      },
+      "hip_behind_20cm": 2,
+      "speed_flags": 15,
+      "wrist_flags": 2,
+      "feedback_used": null
+    },
+    "feedback": {
+      "n": 120,
+      "status": {
+        "balance": 114,
+        "Rise timeout": 6
+      },
+      "hip_behind_20cm": 4,
+      "speed_flags": 35,
+      "wrist_flags": 6,
+      "feedback_used": 120
+    },
+    "adaptive": {
+      "n": 120,
+      "status": {
+        "balance": 119,
+        "Rise timeout": 1
+      },
+      "hip_behind_20cm": 1,
+      "speed_flags": 6,
+      "wrist_flags": 0,
+      "feedback_used": 118
+    }
+  },
+  "sequence": {
+    "baseline": {
+      "n": 120,
+      "status": {
+        "sequence": 120
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0,
+      "feedback_used": null
+    },
+    "fixed": {
+      "n": 120,
+      "status": {
+        "sequence": 120
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0,
+      "feedback_used": null
+    },
+    "feedback": {
+      "n": 120,
+      "status": {
+        "sequence": 120
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0,
+      "feedback_used": 3
+    },
+    "adaptive": {
+      "n": 120,
+      "status": {
+        "sequence": 120
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0,
+      "feedback_used": 10
+    }
+  },
+  "repeat": {
+    "baseline": {
+      "n": 240,
+      "status": {
+        "balance": 188,
+        "Rise timeout": 51,
+        "Lost standing support": 1
+      },
+      "hip_behind_20cm": 49,
+      "speed_flags": 75,
+      "wrist_flags": 45,
+      "feedback_used": null
+    },
+    "fixed": {
+      "n": 240,
+      "status": {
+        "balance": 227,
+        "Rise timeout": 12,
+        "Lost standing support": 1
+      },
+      "hip_behind_20cm": 12,
+      "speed_flags": 33,
+      "wrist_flags": 10,
+      "feedback_used": null
+    },
+    "preparation": {
+      "n": 240,
+      "status": {
+        "balance": 234,
+        "Rise timeout": 5,
+        "Lost standing support": 1
+      },
+      "hip_behind_20cm": 4,
+      "speed_flags": 13,
+      "wrist_flags": 4,
+      "feedback_used": null
+    },
+    "adaptive": {
+      "n": 240,
+      "status": {
+        "balance": 236,
+        "Rise timeout": 4
+      },
+      "hip_behind_20cm": 2,
+      "speed_flags": 10,
+      "wrist_flags": 3,
+      "feedback_used": 235
+    }
+  },
+  "forward": {
+    "baseline": {
+      "n": 120,
+      "status": {
+        "balance": 111,
+        "Rise timeout": 7,
+        "Lost standing support": 2
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 3,
+      "wrist_flags": 1,
+      "feedback_used": null
+    },
+    "fixed": {
+      "n": 120,
+      "status": {
+        "balance": 115,
+        "Rise timeout": 2,
+        "Lost standing support": 3
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0,
+      "feedback_used": null
+    },
+    "adaptive": {
+      "n": 120,
+      "status": {
+        "Rise timeout": 5,
+        "balance": 113,
+        "Lost standing support": 2
+      },
+      "hip_behind_20cm": 0,
+      "speed_flags": 6,
+      "wrist_flags": 2,
+      "feedback_used": 90
+    }
+  },
+  "base": {
+    "standard_passed": 120,
+    "max_joint_excursion_deg": 1.1167677050011016,
+    "timing": {
+      "balance": 120
+    },
+    "restarts": {
+      "210": 9,
+      "220": 9,
+      "230": 6,
+      "240": 9,
+      "250": 5,
+      "260": 0,
+      "270": 0
+    }
+  },
+  "candidate": {
+    "standard_passed": 120,
+    "max_joint_excursion_deg": 1.1167677050011016,
+    "timing": {
+      "balance": 120
+    },
+    "restarts": {
+      "210": 9,
+      "220": 9,
+      "230": 6,
+      "240": 9,
+      "250": 5,
+      "260": 0,
+      "270": 0
+    }
+  },
+  "endurance": {
+    "index": 0,
+    "events": [
+      [
+        0,
+        "RISE"
+      ],
+      [
+        480,
+        "TRANSFER"
+      ],
+      [
+        630,
+        "VELOCITY"
+      ],
+      [
+        1650,
+        "DANCE"
+      ],
+      [
+        2610,
+        "TRANSFER"
+      ],
+      [
+        2720,
+        "VELOCITY"
+      ],
+      [
+        16900,
+        "DANCE"
+      ],
+      [
+        17860,
+        "TRANSFER"
+      ],
+      [
+        17970,
+        "VELOCITY"
+      ]
+    ],
+    "dance": 1920,
+    "peak": 0.8678656837148121,
+    "wrist_initial_deg": 0.0,
+    "wrist_peak_deg": 0.0,
+    "wrist_after_entry_deg": 0.0,
+    "wrist_target_deg": 0.0,
+    "joint_peak_deg": 0.03121967672198503,
+    "joint_after_entry_deg": 0.0,
+    "worst_joint": "left_shoulder_yaw_joint",
+    "depth": 0.0,
+    "torque": 26.000000000000114,
+    "forward": 0.36922182965823935,
+    "after": 0.3603666920154593,
+    "stable": 239,
+    "late": 0.35970697364184673
+  },
+  "replay": {
+    "mode": "offline",
+    "ticks": 3500,
+    "max_target_error_rad": 0.0,
+    "policy_ms_p50_p99_max": [
+      0.209,
+      0.32304101,
+      0.362042
+    ],
+    "policy_over_20ms": 0,
+    "motor_io": false
+  },
+  "sha256": {
+    "adaptive-rise-offline.tar.gz": "52bc4249626161d3ed329a934af0cf42ef283c661ecea9f98981c9e9e0d4dc92",
+    "adaptive-rise.mp4": "e9b9242d79dc6799e58665ab58cad8d5673f82217f1d74a2c013d81ef2e491cd",
+    "dance.onnx": "f7462a086458bae7dc7dbc641070df074131371c1305b38379c4184732d27700",
+    "rise.onnx": "e76accaf1f90f528f16b28ddab1e1aafd19ef315563743ba16c81f3965f8220c",
+    "velocity.onnx": "6ac73696520499aaaa27c309086c6bf57f687e32a0adf3527e0fdcbc033dcec4"
+  }
+}

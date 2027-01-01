@@ -1,0 +1,119 @@
+{
+  "balance-fresh": {
+    "base": {
+      "status": {
+        "unsettled": 11,
+        "balance": 83,
+        "Rise timeout": 26
+      },
+      "velocity": 94,
+      "hip_over_20cm_back": 26,
+      "com_over_5cm_back": 29,
+      "speed_flags": 46,
+      "wrist_flags": 23
+    },
+    "candidate": {
+      "status": {
+        "balance": 96,
+        "unsettled": 14,
+        "Rise timeout": 10
+      },
+      "velocity": 110,
+      "hip_over_20cm_back": 9,
+      "com_over_5cm_back": 10,
+      "speed_flags": 19,
+      "wrist_flags": 10
+    }
+  },
+  "sequence-fresh": {
+    "base": {
+      "status": {
+        "incomplete": 58,
+        "sequence": 57,
+        "Lost balance": 5
+      },
+      "velocity": 120,
+      "hip_over_20cm_back": 0,
+      "com_over_5cm_back": 0,
+      "speed_flags": 0,
+      "wrist_flags": 0
+    },
+    "candidate": {
+      "status": {
+        "sequence": 50,
+        "incomplete": 63,
+        "Lost balance": 7
+      },
+      "velocity": 120,
+      "hip_over_20cm_back": 0,
+      "com_over_5cm_back": 0,
+      "speed_flags": 2,
+      "wrist_flags": 0
+    }
+  },
+  "timing": {
+    "base": {
+      "status": {
+        "balance": 115,
+        "unsettled": 5
+      },
+      "mean_foot_impulse_Ns": -0.8881785153267162
+    },
+    "candidate": {
+      "status": {
+        "balance": 112,
+        "unsettled": 8
+      },
+      "mean_foot_impulse_Ns": 0.11833168409144548
+    }
+  },
+  "restarts": {
+    "base": {
+      "210": 9,
+      "220": 9,
+      "230": 6,
+      "240": 8,
+      "250": 5,
+      "260": 0,
+      "270": 0
+    },
+    "candidate": {
+      "210": 9,
+      "220": 8,
+      "230": 6,
+      "240": 9,
+      "250": 5,
+      "260": 0,
+      "270": 0
+    }
+  },
+  "base-standard": {
+    "base": {
+      "completed": 81,
+      "failures": [],
+      "empty_dance": 39,
+      "self_contact": 1
+    }
+  },
+  "candidate-standard": {
+    "candidate": {
+      "completed": 81,
+      "failures": [
+        {
+          "index": 95,
+          "completed": false,
+          "error": "Invalid simulation at 857",
+          "delay_ms": 8,
+          "friction": 1.12
+        }
+      ],
+      "empty_dance": 38,
+      "self_contact": 0
+    }
+  },
+  "artifacts": {
+    "push-off.mp4": "f36ccc11929f215a13969340db435e55e1c3903589460caca64498a54046bbb0",
+    "angles-deg.json": "e258b7427cf0ef8d7cb7c329171c8295e03d410da4c639d0406c4cdbbb8924de",
+    "pushoff-offline.tar.gz": "c55228037e0aa0841996a22c76c67e52283f7d07c4d8b7f1abe6f66fea0608a6"
+  }
+}

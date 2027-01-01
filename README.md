@@ -1,4 +1,24 @@
-<h1 align="center">OpenSprite Motion Controller v2.1.1</h1>
+<h1 align="center">OpenSprite Motion Controller · Adaptive Rise</h1>
+
+<p align="center"><b>Can OpenSprite keep its balance as its hands leave the floor?</b><br>
+Watch three controllers face the same backward disturbance at 4.82 seconds in MuJoCo.</p>
+
+<p align="center">
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2.2-rc1/adaptive-rise.mp4">
+    <img src="results/adaptive-rise/adaptive-rise.jpg" width="940" alt="Recovery 09, fixed and adaptive rise at 5.44 seconds. The adaptive controller on the right keeps the hips higher.">
+  </a>
+</p>
+<p align="center">
+  <b><a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/download/opensprite-motion-v2.2-rc1/adaptive-rise.mp4">▶ Download the three-way comparison</a></b> ·
+  <a href="https://github.com/TonyInvent/NablaMimic-mac-open-sprite/releases/tag/opensprite-motion-v2.2-rc1">v2.2-rc1 models and offline bundle</a> ·
+  <a href="results/adaptive-rise/README.md">Results and replay instructions</a>
+</p>
+
+**Adaptive Rise reached balance in 355 of 360 simulated backward disturbances (98.6%).** Recovery 09 reached balance in 283 and the [fixed correction](results/rise-pushoff/README.md) in 344. The new model adjusts hip, knee and ankle targets as the robot shifts its weight from hands to feet. All three used MacMimic Toe Clearance V1 for walking and XMimic Pocket Funk for dancing.
+
+**Offline prerelease.** Five rises timed out. The adaptive model also finished behind the fixed correction in forward disturbances (113/120 vs. 115/120). Hardware performance is unknown. The [lab's powered Toe Clearance V1 run](https://github.com/TonyInvent/NablaMimic-mac-open-sprite/blob/e7e83b778ed2dee1d7d4f084adf8cf6e97ab62cf/runtime/README.md) used Recovery 09. This prerelease leaves the native runtime and wrist gains (8/0.35) unchanged.
+
+<h2 align="center">Stable release · OpenSprite Motion Controller v2.1.1</h2>
 
 <p align="center"><b>Stand up from the floor. Walk with Xbox. Hold A to dance. Walk again.</b><br>
 One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
@@ -19,7 +39,7 @@ One continuous MuJoCo run with three policies and a virtual Xbox controller.</p>
 
 **[Parallel ankle control on Jetson 253](runtime/README.md)** uses the FreeCAD linkage geometry to recover pitch and roll from both encoders and map joint torques to motors A and B at **500 Hz**. [Run the C++ test](runtime/README.md#test-the-ankles-offline) against 25 measured poses per ankle or [inspect the Jacobian and Newton solver](runtime/calibration/LINKAGE.md).
 
-**[Jetson 253 hardware update](runtime/README.md#xsoma-landing-phase)** · The robot now uses **XSoma Landing Phase** for balance and Xbox walking between Recovery 09 and Pocket Funk. The operator reports that the new gait resolved the hard foot strikes seen during walking. This is a qualitative hardware result. The [XSoma study](https://github.com/TonyInvent/xsoma-opensprite/tree/d6b05b241072d995776f9a6867ff3b62e53581de/results/opensprite/landing-phase) reports landing forces in simulation. The v2.1.1 release archive and video above retain the original walking policy.
+**[Jetson 253 runtime on main](runtime/README.md#xsoma-landing-phase)** uses **XSoma Landing Phase** for balance and Xbox walking between Recovery 09 and Pocket Funk. The operator reported that the gait resolved the hard foot strikes seen during walking. This is a qualitative hardware result. The [XSoma study](https://github.com/TonyInvent/xsoma-opensprite/tree/d6b05b241072d995776f9a6867ff3b62e53581de/results/opensprite/landing-phase) reports landing forces in simulation. The v2.1.1 release archive and video above retain the original walking policy.
 
 **Simulation results.** v2.1.1 completed **120/120** randomized sequences and reached balance in **114/120** disturbed starts (v2.1 reached 116). All 720 standard sequences finished, with two self-contact exceptions. Simulated restarts at 5.2 and 5.4 seconds into the recorded failure still failed. [See wrist speed measurements and limitations](results/controller-v2.1.1/README.md).
 

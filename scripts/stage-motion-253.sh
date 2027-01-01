@@ -5,7 +5,13 @@ umask 077
 tag=opensprite-motion-v1
 asset=opensprite-motion-253.tar.gz
 sha=bb9b68c03b4fce35af7f90cc66bd3db01e1dbba5f47b50df2f17c2e2d79b1a9e
-if [[ ${1:-} == --v2.1.1 ]]; then
+if [[ ${1:-} == --adaptive-rise ]]; then
+    tag=opensprite-motion-v2.2-rc1
+    asset=adaptive-rise-offline.tar.gz
+    sha=52bc4249626161d3ed329a934af0cf42ef283c661ecea9f98981c9e9e0d4dc92
+    echo "Adaptive rise with MacMimic Toe Clearance V1. Offline replay only."
+    shift
+elif [[ ${1:-} == --v2.1.1 ]]; then
     tag=opensprite-motion-v2.1.1
     asset=opensprite-motion-v2.1.1.tar.gz
     sha=3b7766d50e3a18e90ba98cf33bae7f64b31604ba8811e32a4a0dc00091f07f3b
@@ -30,7 +36,7 @@ export SPRITE_PYTHON="${SPRITE_PYTHON:-$HOME/open_sprite_runtime/.venv/bin/pytho
 unset SPRITE_BUNDLE PYTHONPATH
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 if (( $# != 0 )) && [[ $# != 2 || $1 != --archive ]]; then
-    echo "Usage: bash scripts/stage-motion-253.sh [--v2|--v2.1|--v2.1.1] [--archive FILE]" >&2
+    echo "Usage: bash scripts/stage-motion-253.sh [--v2|--v2.1|--v2.1.1|--adaptive-rise] [--archive FILE]" >&2
     exit 2
 fi
 if [[ "$SPRITE_PYTHON" != /* || ! -x "$SPRITE_PYTHON" ]]; then
